@@ -73,3 +73,23 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# =============================================================================
+#  Agregados para FinalDiseño2D
+# =============================================================================
+
+# Sistema operativo
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Rider / VS Code
+.idea/
+.vscode/
+
+# Claude Code: la configuración personal de cada PC no se sube
+.claude/settings.local.json
+
+# Affinity: copias de recuperación / autoguardado
+*.autosave
+*~lock~*

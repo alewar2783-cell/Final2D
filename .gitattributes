@@ -1,5 +1,25 @@
-# Auto detect text files and perform LF normalization
+# =============================================================================
+#  .gitattributes — FinalDiseño2D (Unity 6)
+#  Los binarios pesados van por Git LFS. Requiere `git lfs install` en cada PC.
+# =============================================================================
+
+# Normalización de fin de línea para archivos de texto
 * text=auto
+
+# --- Archivos YAML de Unity: usar UnityYAMLMerge si está configurado ---------
+# (ver docs/CONFIGURAR_OTRA_PC.md; si no está configurado, git usa su merge normal)
+*.unity       merge=unityyamlmerge
+*.prefab      merge=unityyamlmerge
+*.asset       merge=unityyamlmerge
+*.anim        merge=unityyamlmerge
+*.controller  merge=unityyamlmerge
+*.mat         merge=unityyamlmerge
+*.mixer       merge=unityyamlmerge
+*.overrideController merge=unityyamlmerge
+*.physicsMaterial2D  merge=unityyamlmerge
+*.meta        merge=unityyamlmerge
+
+# --- Imágenes y arte (Git LFS) ----------------------------------------------
 *.psd filter=lfs diff=lfs merge=lfs -text
 *.psb filter=lfs diff=lfs merge=lfs -text
 *.png filter=lfs diff=lfs merge=lfs -text
@@ -12,21 +32,30 @@
 *.bmp filter=lfs diff=lfs merge=lfs -text
 *.exr filter=lfs diff=lfs merge=lfs -text
 *.hdr filter=lfs diff=lfs merge=lfs -text
+
+# --- Affinity (Git LFS) ------------------------------------------------------
+*.afdesign filter=lfs diff=lfs merge=lfs -text
+*.afphoto filter=lfs diff=lfs merge=lfs -text
+*.afpub filter=lfs diff=lfs merge=lfs -text
+*.af filter=lfs diff=lfs merge=lfs -text
+
+# --- Audio (Git LFS) ---------------------------------------------------------
 *.wav filter=lfs diff=lfs merge=lfs -text
 *.mp3 filter=lfs diff=lfs merge=lfs -text
 *.ogg filter=lfs diff=lfs merge=lfs -text
 *.aif filter=lfs diff=lfs merge=lfs -text
 *.aiff filter=lfs diff=lfs merge=lfs -text
 *.flac filter=lfs diff=lfs merge=lfs -text
+
+# --- Video (Git LFS) ---------------------------------------------------------
 *.mp4 filter=lfs diff=lfs merge=lfs -text
 *.mov filter=lfs diff=lfs merge=lfs -text
 *.webm filter=lfs diff=lfs merge=lfs -text
+
+# --- Fuentes, 3D y comprimidos (Git LFS) -------------------------------------
 *.ttf filter=lfs diff=lfs merge=lfs -text
 *.otf filter=lfs diff=lfs merge=lfs -text
 *.fbx filter=lfs diff=lfs merge=lfs -text
 *.blend filter=lfs diff=lfs merge=lfs -text
-*.afdesign filter=lfs diff=lfs merge=lfs -text
-*.afphoto filter=lfs diff=lfs merge=lfs -text
-*.afpub filter=lfs diff=lfs merge=lfs -text
-*.af filter=lfs diff=lfs merge=lfs -text
 *.zip filter=lfs diff=lfs merge=lfs -text
+*.pdf filter=lfs diff=lfs merge=lfs -text
