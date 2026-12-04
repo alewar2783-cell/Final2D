@@ -47,10 +47,10 @@ Tu configuración personal de Claude para ese proyecto (`.claude/settings.local.
 
 ## 6. MCP de Unity (para que Claude controle el Editor)
 
-El servidor `unity-mcp` usa el relay `%USERPROFILE%\.unity\relay\relay_win.exe`, que instala el paquete **Unity AI Assistant** (`com.unity.ai.assistant`). En la PC original ese paquete está en otro proyecto (versión `2.21.0-pre.2`), **pero todavía no está en FinalDiseño2D**.
+El servidor `unity-mcp` usa el relay `%USERPROFILE%\.unity\relay\relay_win.exe`, que instala el paquete **Unity AI Assistant** (`com.unity.ai.assistant`). El paquete **ya está incluido en el proyecto** (versión `2.21.0-pre.2`, en `Packages/manifest.json`), así que Unity lo descarga solo al abrir el proyecto.
 
-1. En Unity, abre **Window > Package Manager > + > Add package by name…** y escribe `com.unity.ai.assistant`. Al ser un paquete preview, puede pedir iniciar sesión con tu cuenta de Unity y aceptar sus términos.
-2. Con el paquete instalado y el proyecto abierto, comprueba que exista `%USERPROFILE%\.unity\relay\relay_win.exe`.
+1. Abre el proyecto en Unity. Al ser un paquete preview, puede pedir iniciar sesión con tu cuenta de Unity y aceptar sus términos.
+2. Con el proyecto abierto, comprueba que exista `%USERPROFILE%\.unity\relay\relay_win.exe`.
 3. En el panel de Unity AI / MCP, habilita la conexión de clientes externos (MCP) si el paquete lo requiere.
 4. Abre Claude Code en la carpeta del proyecto y aprueba el servidor `unity-mcp`. Con el CLI puedes comprobarlo con `claude mcp list`.
 
