@@ -20,7 +20,7 @@ git lfs pull
 
 Verificación: `git lfs ls-files` tiene que listar los `.psd`, `.psb` y `.png`. Si un PSD pesa menos de 1 KB, LFS no lo descargó.
 
-> El repositorio es **privado**. La cuenta de GitHub de esa PC necesita acceso (`gh auth login` o iniciar sesión cuando Git lo pida).
+> El repositorio es **público**: cualquiera puede clonarlo. Para hacer **push** desde esa PC necesitas iniciar sesión con tu cuenta de GitHub (`gh auth login` o cuando Git lo pida).
 
 ## 3. Abrir en Unity
 
@@ -60,9 +60,10 @@ Si prefieres registrarlo solo para tu usuario en vez de usar `.mcp.json`:
 claude mcp add unity-mcp --scope user -- "$env:USERPROFILE\.unity\relay\relay_win.exe" --mcp
 ```
 
-## 7. Archivos de Affinity
+## 7. Archivos de arte (Affinity y Photoshop)
 
-Están en `Arte/` y se descargan con LFS. Ábrelos con Affinity (Designer/Photo o Affinity 2/3). Exporta los PSD/PSB para Unity en `Assets/_Project/Sprites/`.
+- Los `.af` de `Arte/` **solo se abren con Affinity**; Photoshop no los lee. Affinity (de Canva) es gratuito y se puede instalar en esa PC si quieres editarlos.
+- Los `.psd`/`.psb` de `Assets/_Project/Sprites/` se pueden editar **directamente con Photoshop**. Unity los reimporta al guardar y mantiene el rig si conservas los nombres de las capas.
 
 ## Rutina diaria
 
