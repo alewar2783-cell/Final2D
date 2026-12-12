@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
@@ -23,6 +25,9 @@ public class UIManager : MonoBehaviour
     [Header("Overlay Panels")]
     [SerializeField] private GameObject optionsPanel;
     [SerializeField] private GameObject pausePanel;
+    [SerializeField] private GameObject tutorialPanel;
+    [Tooltip("Confirmación que aparece si Nueva Partida va a borrar la partida actual.")]
+    [SerializeField] private GameObject confirmNewGamePanel;
 
     [Header("Special Buttons")]
     [Tooltip("'Continue' button on the Main Menu. Automatically disabled " +
@@ -55,13 +60,26 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
+        if (GameManager.Instance == null) return;
+
+        switch (MenuNavigation.Resolve(GameManager.Instance.CurrentState, IsOverlayOpen()))
+        {
+            case EscAction.CloseOverlay: CloseOverlays(); break;
+            case EscAction.Pause: GameManager.Instance.ChangeState(GameManager.GameState.Pause); break;
+            case EscAction.Resume: GameManager.Instance.ResumeFromPause(); break;
+        }
+    }
+
     // -------------------------------------------------------------------------
     // FSM Event Handler
     // -------------------------------------------------------------------------
     private void HandleStateChanged(GameManager.GameState newState)
     {
-        // Cleanup: close any overlay panels (e.g. options) on every state transition.
-        CloseOptionsPanel();
+        // Al cambiar de estado no debe quedar ninguna ventana abierta.
+        CloseOverlays();
 
         switch (newState)
         {
@@ -139,18 +157,57 @@ public class UIManager : MonoBehaviour
         victoryPanel?.SetActive(true);
     }
 
-    private void CloseOptionsPanel()
+    private bool IsOverlayOpen()
+    {
+        return IsActive(optionsPanel) || IsActive(tutorialPanel) || IsActive(confirmNewGamePanel);
+    }
+
+    private static bool IsActive(GameObject panel) => panel != null && panel.activeSelf;
+
+    private void CloseOverlays()
     {
         optionsPanel?.SetActive(false);
+        tutorialPanel?.SetActive(false);
+        confirmNewGamePanel?.SetActive(false);
+        SetBackgroundInteractable(true);
+    }
+
+    private void OpenOverlay(GameObject panel)
+    {
+        if (panel == null) return;
+
+        SetBackgroundInteractable(false);
+        panel.SetActive(true);
+
+        // La selección pasa a la ventana: teclado y flechas no llegan a lo tapado.
+        var first = panel.GetComponentInChildren<Selectable>();
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(first != null ? first.gameObject : null);
+    }
+
+    private void CloseOverlay(GameObject panel)
+    {
+        panel?.SetActive(false);
+        if (!IsOverlayOpen()) SetBackgroundInteractable(true);
+    }
+
+    private void SetBackgroundInteractable(bool value)
+    {
+        SetInteractable(mainMenuPanel, value);
+        SetInteractable(pausePanel, value);
+    }
+
+    private static void SetInteractable(GameObject panel, bool value)
+    {
+        if (panel == null) return;
+        if (!panel.TryGetComponent(out CanvasGroup group)) group = panel.AddComponent<CanvasGroup>();
+        group.interactable = value;
     }
 
     // -------------------------------------------------------------------------
     // Public Button Callbacks (UI Event Triggers)
     // -------------------------------------------------------------------------
 
-    /// <summary>
-    /// Bound to the 'Play' or 'New Game' button on the Main Menu.
-    /// </summary>
     /// <summary>
     /// Bound to the 'Continue' button on the Main Menu.
     /// Only interactable when <see cref="GameManager.HasActiveSession"/> is true.
@@ -160,9 +217,34 @@ public class UIManager : MonoBehaviour
         GameManager.Instance.ContinueGame();
     }
 
-    public void OnPlayClicked()
+    /// <summary>Botón 'Nueva Partida': pide confirmación si hay una partida en curso.</summary>
+    public void OnNewGameClicked()
     {
+        if (GameManager.Instance.HasActiveSession && confirmNewGamePanel != null)
+            OpenOverlay(confirmNewGamePanel);
+        else
+            GameManager.Instance.StartNewGame();
+    }
+
+    public void OnConfirmNewGameClicked()
+    {
+        CloseOverlays();
         GameManager.Instance.StartNewGame();
+    }
+
+    public void OnCancelNewGameClicked()
+    {
+        CloseOverlay(confirmNewGamePanel);
+    }
+
+    public void OnTutorialClicked()
+    {
+        OpenOverlay(tutorialPanel);
+    }
+
+    public void OnCloseTutorialClicked()
+    {
+        CloseOverlay(tutorialPanel);
     }
 
     /// <summary>Bound to the 'Resume' button inside the Pause menu.</summary>
@@ -191,12 +273,12 @@ public class UIManager : MonoBehaviour
 
     public void OnOptionsClicked()
     {
-        optionsPanel?.SetActive(true);
+        OpenOverlay(optionsPanel);
     }
 
     public void OnCloseOptionsClicked()
     {
-        CloseOptionsPanel();
+        CloseOverlay(optionsPanel);
     }
 
     /// <summary>Bound to the 'Quit' button on the Main Menu.</summary>

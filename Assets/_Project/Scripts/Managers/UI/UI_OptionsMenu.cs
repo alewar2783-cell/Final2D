@@ -41,6 +41,12 @@ public class UI_OptionsMenu : MonoBehaviour
         "Min Value must be 0.0001, Max Value must be 1.")]
     [SerializeField] private Slider _sfxSlider;
 
+    [Header("Pantalla")]
+    [Tooltip("Casilla de pantalla completa.")]
+    [SerializeField] private Toggle _fullscreenToggle;
+
+    private const string PREF_KEY_FULLSCREEN = "Fullscreen";
+
 
     // -------------------------------------------------------------------------
     // Unity Lifecycle
@@ -76,6 +82,15 @@ public class UI_OptionsMenu : MonoBehaviour
         if (_sfxSlider != null)
             _sfxSlider.onValueChanged.AddListener(OnSFXSliderChanged);
 
+        // --- Pantalla completa ------------------------------------------------
+        bool fullscreen = PlayerPrefs.GetInt(PREF_KEY_FULLSCREEN, Screen.fullScreen ? 1 : 0) == 1;
+        Screen.fullScreen = fullscreen;
+
+        if (_fullscreenToggle != null)
+        {
+            _fullscreenToggle.SetIsOnWithoutNotify(fullscreen);
+            _fullscreenToggle.onValueChanged.AddListener(OnFullscreenChanged);
+        }
     }
 
     /// <summary>
@@ -91,6 +106,14 @@ public class UI_OptionsMenu : MonoBehaviour
         if (_sfxSlider != null)
             _sfxSlider.onValueChanged.RemoveListener(OnSFXSliderChanged);
 
+        if (_fullscreenToggle != null)
+            _fullscreenToggle.onValueChanged.RemoveListener(OnFullscreenChanged);
+    }
+
+    private void OnFullscreenChanged(bool value)
+    {
+        Screen.fullScreen = value;
+        PlayerPrefs.SetInt(PREF_KEY_FULLSCREEN, value ? 1 : 0);
     }
 
     // -------------------------------------------------------------------------
