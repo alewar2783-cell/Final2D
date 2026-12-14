@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6d950490ab6b2449956e6111724faa0, type: 3}
+  m_Name: HeroeMangual
+  m_EditorClassIdentifier: FinalDiseno2D::CombatantData
+  displayName: Mangual
+  stats:
+    maxHp: 55
+    speed: 3
+    accuracy: 85
+    crit: 5
+    damageMin: 9
+    damageMax: 15
+    protection: 10
+  abilities:
+  - {fileID: 11400000, guid: 944b998a498658149876a63b8c3c9ad6, type: 2}
+  - {fileID: 11400000, guid: 5b54cc85f6a39504eb37dfd9842bd052, type: 2}
+  - {fileID: 11400000, guid: da397d671d0045e45a94ab6fb928247c, type: 2}
+  - {fileID: 11400000, guid: dec4d242b06fc6449ac40efb3ab54b1c, type: 2}
+  - {fileID: 11400000, guid: 15cf581a92462c44f89d0fbab7d73b3a, type: 2}
+  - {fileID: 11400000, guid: 2b6e08875f3acb54785f88e7ac8ec107, type: 2}
+  idleState: Animacion_Idle_Jugador1

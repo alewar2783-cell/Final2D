@@ -1,0 +1,43 @@
+using System;
+using System.Collections.Generic;
+
+/// <summary>Estado de un combatiente durante una pelea. Sin dependencias de escena.</summary>
+public class Combatant
+{
+    public string Name { get; }
+    public bool IsHero { get; }
+    public Stats Stats { get; }
+    public IReadOnlyList<Ability> Abilities { get; }
+    public int Hp { get; private set; }
+    public bool IsAlive => Hp > 0;
+
+    public int PoisonTurns { get; internal set; }
+    public int PoisonDamage { get; internal set; }
+    public int StunTurns { get; internal set; }
+    public int MarkRounds { get; internal set; }
+    public int BuffRounds { get; internal set; }
+    public int BuffPercent { get; internal set; }
+    public bool Guarding { get; internal set; }
+
+    internal readonly Dictionary<Ability, int> Cooldowns = new Dictionary<Ability, int>();
+
+    public Combatant(string name, bool isHero, Stats stats, IReadOnlyList<Ability> abilities)
+    {
+        Name = name;
+        IsHero = isHero;
+        Stats = stats;
+        Abilities = abilities;
+        Hp = stats.maxHp;
+    }
+
+    public void TakeDamage(int amount) => Hp = Math.Max(0, Hp - Math.Max(0, amount));
+
+    /// <summary>Cura y devuelve lo curado. No revive.</summary>
+    public int Heal(int amount)
+    {
+        if (!IsAlive) return 0;
+        int before = Hp;
+        Hp = Math.Min(Stats.maxHp, Hp + Math.Max(0, amount));
+        return Hp - before;
+    }
+}
