@@ -118,7 +118,7 @@ public class UIManager : MonoBehaviour
         // Enable the Continue button only when there is an ongoing session to return to.
         if (continueButton != null)
             continueButton.interactable = GameManager.Instance != null &&
-                                          GameManager.Instance.HasActiveSession;
+                                          GameManager.Instance.HasProgress;
     }
 
     private void ShowPlayingHUD()
@@ -220,7 +220,7 @@ public class UIManager : MonoBehaviour
     /// <summary>Botón 'Nueva Partida': pide confirmación si hay una partida en curso.</summary>
     public void OnNewGameClicked()
     {
-        if (GameManager.Instance.HasActiveSession && confirmNewGamePanel != null)
+        if (GameManager.Instance.HasProgress && confirmNewGamePanel != null)
             OpenOverlay(confirmNewGamePanel);
         else
             GameManager.Instance.StartNewGame();
@@ -256,7 +256,7 @@ public class UIManager : MonoBehaviour
     /// <summary>Bound to the 'Retry' button on the Game Over screen.</summary>
     public void OnRestartButtonClicked()
     {
-        GameManager.Instance.StartNewGame();
+        GameManager.Instance.ContinueGame();
     }
 
     /// <summary>Bound to the 'Return to Menu' button from Pause or Game Over screens.</summary>

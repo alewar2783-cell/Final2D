@@ -27,6 +27,7 @@ public class LevelController : MonoBehaviour
     private List<Combatant> _heroes;
     private float[] _baseY;
     private bool _busy;
+    private SaveFile _save;
     private float _bob;
 
     public static bool CanWalk(GameManager.GameState state, bool busy)
@@ -40,7 +41,35 @@ public class LevelController : MonoBehaviour
         _heroes = _heroViews.Select(v => CombatController.CreateCombatant(v.Data, true)).ToList();
         _progress = new LevelProgress(_points, _length, _zoneStarts);
         _baseY = _heroViews.Select(v => v.Position.y).ToArray();
+
+        _save = SaveSystem.Load();
+        if (_save != null) Load(_save.current);
+        // Sin partida solo se guarda si se está empezando una, no al abrir el juego.
+        else if (GameManager.Instance != null && GameManager.Instance.CurrentState == GameManager.GameState.Playing)
+            Save();
+
         Refresh();
+    }
+
+    // Deja al grupo y la cámara donde estaban.
+    private void Load(LevelSnapshot snapshot)
+    {
+        _progress.Restore(snapshot, _heroes);
+        Vector3 offset = Vector3.right * _progress.Position;
+        _cameraRig.position += offset;
+        foreach (var view in _heroViews) view.Position += offset;
+    }
+
+    private void Save()
+    {
+        var now = _progress.Capture(_heroes);
+        var checkpoint = _save?.checkpoint;
+        // La primera vez que se pisa una zona queda como punto de reintento.
+        if (checkpoint == null || _progress.ZoneAt(now.position) > _progress.ZoneAt(checkpoint.position))
+            checkpoint = now;
+
+        _save = new SaveFile { current = now, checkpoint = checkpoint };
+        SaveSystem.Write(_save);
     }
 
     private void OnEnable() => _hud.Interact += Use;
@@ -83,6 +112,7 @@ public class LevelController : MonoBehaviour
         {
             PartyEffects.LeaveZone(_heroes);
             _hud.Announce(ExplorationHUD.ZoneName(_progress.Zone));
+            if (_save == null || _progress.Zone > _progress.ZoneAt(_save.checkpoint.position)) Save();
         }
 
         if (moved != 0f) Refresh();
@@ -108,6 +138,12 @@ public class LevelController : MonoBehaviour
 
         if (_combat.LastOutcome == CombatOutcome.Defeat)
         {
+            // Reintentar y Continuar cargan el inicio de la zona.
+            if (_save != null)
+            {
+                _save.current = _save.checkpoint;
+                SaveSystem.Write(_save);
+            }
             GameManager.Instance.ChangeState(GameManager.GameState.GameOver);
             yield break;
         }
@@ -116,12 +152,14 @@ public class LevelController : MonoBehaviour
         foreach (var hero in _heroes) hero.EndBattle();
         if (point.kind == PointKind.Boss)
         {
+            SaveSystem.Delete();
             GameManager.Instance.ChangeState(GameManager.GameState.Victory);
             yield break;
         }
 
         foreach (var enemy in enemies) Destroy(enemy.gameObject);
         _busy = false;
+        Save();
         Refresh();
     }
 
@@ -163,6 +201,7 @@ public class LevelController : MonoBehaviour
                 _hud.Announce("Fogata: el grupo se recupera");
                 break;
         }
+        Save();
         Refresh();
     }
 

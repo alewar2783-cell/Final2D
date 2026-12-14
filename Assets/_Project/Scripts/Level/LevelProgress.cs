@@ -23,7 +23,9 @@ public class LevelProgress
         _zoneStarts = zoneStarts;
     }
 
-    public int Zone => Math.Max(0, Array.FindLastIndex(_zoneStarts, start => Position >= start));
+    public int Zone => ZoneAt(Position);
+
+    public int ZoneAt(float x) => Math.Max(0, Array.FindLastIndex(_zoneStarts, start => x >= start));
 
     public float EnemyDamageMultiplier => Torch < 25f ? 1.30f : Torch < 50f ? 1.15f : 1f;
 
@@ -57,6 +59,33 @@ public class LevelProgress
 
         Position = target;
         return fight;
+    }
+
+    public LevelSnapshot Capture(IReadOnlyList<Combatant> heroes) => new LevelSnapshot
+    {
+        position = Position,
+        furthest = Furthest,
+        torch = Torch,
+        resolved = _resolved.Select(p => p.id).ToArray(),
+        heroHp = heroes.Select(h => h.Hp).ToArray(),
+        damageBonus = heroes.Count > 0 ? heroes.Max(h => h.DamageBonusPercent) : 0,
+    };
+
+    public void Restore(LevelSnapshot snapshot, IReadOnlyList<Combatant> heroes)
+    {
+        Position = Math.Max(0f, Math.Min(_length, snapshot.position));
+        Furthest = Math.Max(Position, Math.Min(_length, snapshot.furthest));
+        Torch = Math.Max(0f, Math.Min(100f, snapshot.torch));
+
+        _resolved.Clear();
+        var ids = snapshot.resolved ?? new string[0];
+        foreach (var point in _points.Where(p => ids.Contains(p.id))) _resolved.Add(point);
+
+        for (int i = 0; i < heroes.Count && i < snapshot.heroHp.Length; i++)
+        {
+            heroes[i].SetHp(snapshot.heroHp[i]);
+            heroes[i].DamageBonusPercent = snapshot.damageBonus;
+        }
     }
 
     /// <summary>Objeto sin usar al alcance, o null.</summary>

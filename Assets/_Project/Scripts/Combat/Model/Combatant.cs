@@ -33,6 +33,9 @@ public class Combatant
         Hp = stats.maxHp;
     }
 
+    /// <summary>Fija la vida al cargar una partida.</summary>
+    public void SetHp(int hp) => Hp = Math.Max(0, Math.Min(Stats.maxHp, hp));
+
     /// <summary>Revive y cura todo.</summary>
     public void Restore() => Hp = Stats.maxHp;
 

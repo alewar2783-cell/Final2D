@@ -102,6 +102,9 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public bool HasActiveSession { get; private set; }
 
+    /// <summary>Hay algo para continuar: la partida abierta o una guardada.</summary>
+    public bool HasProgress => HasActiveSession || SaveSystem.Load() != null;
+
     // -------------------------------------------------------------------------
     // Unity Lifecycle
     // -------------------------------------------------------------------------
@@ -237,11 +240,17 @@ public class GameManager : MonoBehaviour
         // la lógica de activación asíncrona de Unity no quede bloqueada.
         Time.timeScale = 1f;
 
+        SaveSystem.Delete();
+
+        Debug.Log("[GameManager] Reloading scene for a new game (Normal mode)...");
+        ReloadScene();
+    }
+
+    private void ReloadScene()
+    {
         // Marcar el reinicio ANTES de LoadScene para que OnSceneLoaded se
         // dispare correctamente incluso en escenas que cargan en un solo frame.
         _pendingRestart = true;
-
-        Debug.Log("[GameManager] Reloading scene for a new game (Normal mode)...");
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
@@ -267,18 +276,25 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Resumes an in-progress run from the Main Menu without reloading the scene.
-    /// Only valid when <see cref="HasActiveSession"/> is true.
+    /// Reanuda la partida abierta; si no hay, recarga la escena y carga la guardada.
+    /// También es "Reintentar": tras una derrota lo guardado es el inicio de la zona.
     /// </summary>
     public void ContinueGame()
     {
-        if (!HasActiveSession)
+        if (HasActiveSession)
         {
-            Debug.LogWarning("[GameManager] ContinueGame called with no active session. Ignored.");
+            ChangeState(GameState.Playing);
             return;
         }
 
-        ChangeState(GameState.Playing);
+        if (SaveSystem.Load() == null)
+        {
+            Debug.LogWarning("[GameManager] ContinueGame sin partida para continuar. Ignorado.");
+            return;
+        }
+
+        Time.timeScale = 1f;
+        ReloadScene();
     }
 
     /// <summary>
