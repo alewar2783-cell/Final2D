@@ -108,7 +108,8 @@ public partial class Combat
         int roll = actor.Stats.damageMin + Math.Min(range - 1, (int)(Roll() * range));
         crit = Roll() < actor.Stats.crit / 100f;
 
-        double value = roll * (double)ability.damageMultiplier * (1 + actor.BuffPercent / 100.0);
+        double value = roll * (double)ability.damageMultiplier * (1 + (actor.BuffPercent + actor.DamageBonusPercent) / 100.0);
+        if (!actor.IsHero) value *= _enemyDamageMultiplier;
         if (crit) value *= 1.5;
         if (target.MarkRounds > 0) value *= 1.25;
         if (target.Guarding) value *= 0.5;

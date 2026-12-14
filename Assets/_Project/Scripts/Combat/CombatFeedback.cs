@@ -36,6 +36,8 @@ public class CombatFeedback : MonoBehaviour
         string animationState, CombatHUD hud)
     {
         Transform body = actor.transform;
+        // El fondo oscuro acompaña a la cámara por el nivel.
+        _dim.transform.position = new Vector3(_camera.transform.position.x, _camera.transform.position.y, 0f);
         Vector3 startPosition = actor.Position;
         Vector3 startScale = body.localScale;
         Vector3 center = actor.WorldBounds().center;

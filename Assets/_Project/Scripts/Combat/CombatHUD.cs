@@ -52,6 +52,21 @@ public class CombatHUD : MonoBehaviour
         }
     }
 
+    /// <summary>Muestra u oculta todo lo que es propio de la pelea.</summary>
+    public void SetFighting(bool fighting)
+    {
+        foreach (var button in _skillButtons) button.gameObject.SetActive(fighting);
+        foreach (var item in new Component[] { _name, _hp, _stats, _info, _round })
+            item.gameObject.SetActive(fighting);
+
+        if (fighting) return;
+        foreach (var bar in _bars) bar.gameObject.SetActive(false);
+        foreach (var target in _targets) target.gameObject.SetActive(false);
+        _turnMarker.gameObject.SetActive(false);
+        _camera = null;
+        _turnIndex = -1;
+    }
+
     /// <summary>Coloca barras y zonas de clic sobre cada personaje.</summary>
     public void Bind(IReadOnlyList<CombatantView> views, IReadOnlyList<Combatant> combatants, Camera camera)
     {

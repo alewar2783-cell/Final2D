@@ -1,0 +1,183 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+/// <summary>Mueve al grupo y la cámara por el nivel y dispara lo que hay en el camino.</summary>
+public class LevelController : MonoBehaviour
+{
+    [Header("Referencias")]
+    [SerializeField] private Transform _cameraRig;
+    [SerializeField] private CombatantView[] _heroViews;
+    [SerializeField] private CombatController _combat;
+    [SerializeField] private ExplorationHUD _hud;
+
+    [Header("Recorrido")]
+    [SerializeField] private float _length = 140f;
+    [SerializeField] private float[] _zoneStarts = { 0f, 40f, 100f };
+    [SerializeField] private float _walkSpeed = 6f;
+    [SerializeField] private float _useRange = 3f;
+
+    [Header("Puntos (los objetos van en el mismo orden; vacío en las peleas)")]
+    [SerializeField] private LevelPoint[] _points;
+    [SerializeField] private SpriteRenderer[] _pointObjects;
+
+    private LevelProgress _progress;
+    private List<Combatant> _heroes;
+    private float[] _baseY;
+    private bool _busy;
+    private float _bob;
+
+    public static bool CanWalk(GameManager.GameState state, bool busy)
+        => !busy && state == GameManager.GameState.Playing;
+
+    private bool Ready =>
+        GameManager.Instance != null && CanWalk(GameManager.Instance.CurrentState, _busy);
+
+    private void Start()
+    {
+        _heroes = _heroViews.Select(v => CombatController.CreateCombatant(v.Data, true)).ToList();
+        _progress = new LevelProgress(_points, _length, _zoneStarts);
+        _baseY = _heroViews.Select(v => v.Position.y).ToArray();
+        Refresh();
+    }
+
+    private void OnEnable() => _hud.Interact += Use;
+
+    private void OnDisable() => _hud.Interact -= Use;
+
+    private void Update()
+    {
+        var keyboard = Keyboard.current;
+        if (keyboard == null || !Ready) return;
+
+        if (keyboard.eKey.wasPressedThisFrame) Use();
+        if (_busy) return;
+
+        float direction = 0f;
+        if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed) direction += 1f;
+        if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed) direction -= 1f;
+        Walk(direction * _walkSpeed * Time.deltaTime);
+    }
+
+    private void Walk(float delta)
+    {
+        float before = _progress.Position;
+        int zone = _progress.Zone;
+        LevelPoint fight = _progress.Move(delta);
+        float moved = _progress.Position - before;
+
+        // Balanceo provisorio hasta que haya animación de caminar.
+        _bob = moved != 0f ? _bob + Time.deltaTime * 9f : 0f;
+        _cameraRig.position += Vector3.right * moved;
+
+        for (int i = 0; i < _heroViews.Length; i++)
+        {
+            Vector3 position = _heroViews[i].Position + Vector3.right * moved;
+            position.y = _baseY[i] + Mathf.Abs(Mathf.Sin(_bob + i)) * (moved != 0f ? 0.12f : 0f);
+            _heroViews[i].Position = position;
+        }
+
+        if (_progress.Zone != zone)
+        {
+            PartyEffects.LeaveZone(_heroes);
+            _hud.Announce(ExplorationHUD.ZoneName(_progress.Zone));
+        }
+
+        if (moved != 0f) Refresh();
+        if (fight != null) StartCoroutine(Fight(fight));
+    }
+
+    private IEnumerator Fight(LevelPoint point)
+    {
+        _busy = true;
+        for (int i = 0; i < _heroViews.Length; i++)
+        {
+            var position = _heroViews[i].Position;
+            position.y = _baseY[i];
+            _heroViews[i].Position = position;
+        }
+
+        var enemies = Spawn(point);
+        _hud.SetExploring(false);
+        yield return null;
+
+        yield return _combat.Fight(_heroes, _heroViews, enemies, _progress.EnemyDamageMultiplier);
+        yield return new WaitUntil(() => GameManager.Instance.CurrentState == GameManager.GameState.Playing);
+
+        if (_combat.LastOutcome == CombatOutcome.Defeat)
+        {
+            GameManager.Instance.ChangeState(GameManager.GameState.GameOver);
+            yield break;
+        }
+
+        _progress.Resolve(point);
+        foreach (var hero in _heroes) hero.EndBattle();
+        if (point.kind == PointKind.Boss)
+        {
+            GameManager.Instance.ChangeState(GameManager.GameState.Victory);
+            yield break;
+        }
+
+        foreach (var enemy in enemies) Destroy(enemy.gameObject);
+        _busy = false;
+        Refresh();
+    }
+
+    // Los enemigos aparecen en el mismo lugar de la pantalla, esté donde esté la cámara.
+    private CombatantView[] Spawn(LevelPoint point)
+    {
+        var views = new CombatantView[point.enemies.Length];
+        for (int i = 0; i < views.Length; i++)
+        {
+            var prefab = point.enemies[i].prefab;
+            Vector3 position = prefab.transform.position;
+            position.x += _cameraRig.position.x + (views.Length == 1 ? 0f : i == 0 ? -1.7f : 2.8f);
+            views[i] = Instantiate(prefab, position, prefab.transform.rotation);
+        }
+        return views;
+    }
+
+    private void Use()
+    {
+        if (!Ready) return;
+        var point = _progress.Usable(_useRange);
+        if (point == null) return;
+
+        _progress.Resolve(point);
+        switch (point.kind)
+        {
+            case PointKind.Chest:
+                PartyEffects.Chest(_heroes);
+                _progress.AddTorch(25f);
+                _hud.Announce("Cofre: el grupo recupera vida y antorcha");
+                break;
+            case PointKind.Altar:
+                bool blessed = PartyEffects.Altar(_heroes, Random.value);
+                _hud.Announce(blessed ? "El altar bendice: +20% de daño" : "El altar maldice: pierden vida");
+                break;
+            case PointKind.Bonfire:
+                PartyEffects.Bonfire(_heroes);
+                _progress.AddTorch(100f);
+                _hud.Announce("Fogata: el grupo se recupera");
+                break;
+        }
+        Refresh();
+    }
+
+    private void Refresh()
+    {
+        for (int i = 0; i < _heroViews.Length; i++)
+        {
+            _heroViews[i].SetDown(!_heroes[i].IsAlive);
+            _heroViews[i].SetVisible(_heroes[i].IsAlive);
+        }
+
+        for (int i = 0; i < _points.Length; i++)
+            if (i < _pointObjects.Length && _pointObjects[i] != null && _progress.IsResolved(_points[i]))
+                _pointObjects[i].color = new Color(0.3f, 0.3f, 0.3f, 1f);
+
+        _hud.Show(_progress, _progress.Usable(_useRange), _heroes);
+    }
+}

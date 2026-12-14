@@ -8,6 +8,9 @@ public class CombatantData : ScriptableObject
     public Stats stats = new Stats();
     public AbilityData[] abilities;
 
+    [Tooltip("Cómo se ve al aparecer en una pelea (solo enemigos).")]
+    public CombatantView prefab;
+
     [Tooltip("Estado de reposo del Animator.")]
     public string idleState;
 }

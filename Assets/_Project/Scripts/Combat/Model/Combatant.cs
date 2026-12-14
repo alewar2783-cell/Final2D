@@ -19,6 +19,9 @@ public class Combatant
     public int BuffPercent { get; internal set; }
     public bool Guarding { get; internal set; }
 
+    /// <summary>Bonificación que dura fuera de la pelea (altar).</summary>
+    public int DamageBonusPercent { get; internal set; }
+
     internal readonly Dictionary<Ability, int> Cooldowns = new Dictionary<Ability, int>();
 
     public Combatant(string name, bool isHero, Stats stats, IReadOnlyList<Ability> abilities)
@@ -28,6 +31,17 @@ public class Combatant
         Stats = stats;
         Abilities = abilities;
         Hp = stats.maxHp;
+    }
+
+    /// <summary>Revive y cura todo.</summary>
+    public void Restore() => Hp = Stats.maxHp;
+
+    /// <summary>Borra lo que solo dura una pelea. La vida se conserva.</summary>
+    public void EndBattle()
+    {
+        PoisonTurns = StunTurns = MarkRounds = BuffRounds = BuffPercent = 0;
+        Guarding = false;
+        Cooldowns.Clear();
     }
 
     public void TakeDamage(int amount) => Hp = Math.Max(0, Hp - Math.Max(0, amount));

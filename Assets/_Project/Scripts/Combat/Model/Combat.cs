@@ -19,8 +19,12 @@ public partial class Combat
         !Enemies.Any(e => e.IsAlive) ? CombatOutcome.Victory :
         CombatOutcome.Ongoing;
 
-    public Combat(IReadOnlyList<Combatant> heroes, IReadOnlyList<Combatant> enemies, Func<float> random)
+    private readonly float _enemyDamageMultiplier;
+
+    public Combat(IReadOnlyList<Combatant> heroes, IReadOnlyList<Combatant> enemies, Func<float> random,
+        float enemyDamageMultiplier = 1f)
     {
+        _enemyDamageMultiplier = enemyDamageMultiplier;
         Heroes = heroes;
         Enemies = enemies;
         _random = random;

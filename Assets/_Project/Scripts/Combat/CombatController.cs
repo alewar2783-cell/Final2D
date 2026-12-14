@@ -7,10 +7,6 @@ using UnityEngine.InputSystem;
 /// <summary>Recorre los turnos de la pelea y une las reglas con la pantalla.</summary>
 public class CombatController : MonoBehaviour
 {
-    [Header("Combatientes")]
-    [SerializeField] private CombatantView[] _heroes;
-    [SerializeField] private CombatantView[] _enemies;
-
     [Header("Referencias")]
     [SerializeField] private CombatHUD _hud;
     [SerializeField] private CombatFeedback _feedback;
@@ -36,6 +32,9 @@ public class CombatController : MonoBehaviour
     private bool CanAct =>
         GameManager.Instance != null && AcceptsInput(GameManager.Instance.CurrentState, _waiting);
 
+    // Fuera de una pelea no se muestra nada de combate.
+    private void Start() => _hud.SetFighting(false);
+
     private void OnEnable()
     {
         _hud.SkillChosen += SelectSkill;
@@ -48,33 +47,40 @@ public class CombatController : MonoBehaviour
         _hud.TargetChosen -= SelectTarget;
     }
 
-    private IEnumerator Start()
+    public CombatOutcome LastOutcome { get; private set; }
+
+    public static Combatant CreateCombatant(CombatantData data, bool isHero)
+        => new Combatant(data.displayName, isHero, data.stats, data.abilities.Select(a => a.ability).ToList());
+
+    /// <summary>Resuelve una pelea completa. No cambia el estado del juego.</summary>
+    public IEnumerator Fight(IReadOnlyList<Combatant> heroes, IReadOnlyList<CombatantView> heroViews,
+        IReadOnlyList<CombatantView> enemyViews, float enemyDamageMultiplier)
     {
-        var heroes = _heroes.Select(v => Create(v, true)).ToList();
-        var enemies = _enemies.Select(v => Create(v, false)).ToList();
-        _combat = new Combat(heroes, enemies, () => Mathf.Min(Random.value, 0.999999f));
+        _views.Clear();
+        for (int i = 0; i < heroes.Count; i++) _views[heroes[i]] = heroViews[i];
+
+        var enemies = new List<Combatant>();
+        foreach (var view in enemyViews)
+        {
+            var enemy = CreateCombatant(view.Data, false);
+            enemies.Add(enemy);
+            _views[enemy] = view;
+        }
+
+        _combat = new Combat(heroes, enemies, () => Mathf.Min(Random.value, 0.999999f), enemyDamageMultiplier);
         _combat.PoisonTicked += ShowPoison;
         _combat.TurnSkipped += ShowStunned;
 
-        // La pantalla recién existe cuando se empieza a jugar.
-        yield return new WaitUntil(() => IsPlaying);
-        yield return null;
-
         var all = heroes.Concat(enemies).ToList();
+        _hud.SetFighting(true);
         _hud.Bind(all.Select(c => _views[c]).ToList(), all, _camera);
         _hud.ClearTurn();
         _hud.Refresh(_combat);
 
         yield return Run();
-    }
 
-    private Combatant Create(CombatantView view, bool isHero)
-    {
-        var data = view.Data;
-        var combatant = new Combatant(data.displayName, isHero, data.stats,
-            data.abilities.Select(a => a.ability).ToList());
-        _views[combatant] = view;
-        return combatant;
+        LastOutcome = _combat.Outcome;
+        _hud.SetFighting(false);
     }
 
     private IEnumerator Run()
@@ -117,10 +123,6 @@ public class CombatController : MonoBehaviour
 
         _hud.ClearTurn();
         yield return new WaitForSeconds(0.8f);
-        yield return new WaitUntil(() => IsPlaying);
-        GameManager.Instance.ChangeState(_combat.Outcome == CombatOutcome.Victory
-            ? GameManager.GameState.Victory
-            : GameManager.GameState.GameOver);
     }
 
     private string StateFor(Combatant actor, Ability ability)

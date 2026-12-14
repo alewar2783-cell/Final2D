@@ -82,6 +82,11 @@ public class CombatantView : MonoBehaviour
         if (!down) PlayIdle();
     }
 
+    public void SetVisible(bool visible)
+    {
+        foreach (var r in _renderers) r.enabled = visible;
+    }
+
     public void Tint(Color color)
     {
         for (int i = 0; i < _renderers.Length; i++) _renderers[i].color = _colors[i] * color;

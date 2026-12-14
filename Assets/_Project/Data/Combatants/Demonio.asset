@@ -24,4 +24,5 @@ MonoBehaviour:
   abilities:
   - {fileID: 11400000, guid: 5c0fbbc7c2c0e5044a45674826742a11, type: 2}
   - {fileID: 11400000, guid: 6b61d40e924fb6b41920604953501e9f, type: 2}
+  prefab: {fileID: 9219545947478529992, guid: d25f30d616663394aaa7cc5e6c72dc98, type: 3}
   idleState: Animacion_Idle_Enemigo

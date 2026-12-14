@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6d950490ab6b2449956e6111724faa0, type: 3}
+  m_Name: EnemigoBosque
+  m_EditorClassIdentifier: FinalDiseno2D::CombatantData
+  displayName: Acechador
+  stats:
+    maxHp: 45
+    speed: 5
+    accuracy: 80
+    crit: 5
+    damageMin: 5
+    damageMax: 9
+    protection: 0
+  abilities:
+  - {fileID: 11400000, guid: b777fb259ee4ad84aa4bb709b9b8f149, type: 2}
+  prefab: {fileID: 3993075087339472306, guid: 886b5dbacebd1144ba7619818855b07a, type: 3}
+  idleState: 
