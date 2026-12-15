@@ -73,14 +73,16 @@ public static class PlanideraRig
         EditorUtility.SetDirty(data);
         AssetDatabase.SaveAssets();
 
-        PonerEnPelea(data);
+        PonerEnPelea();
         Debug.Log("PlanideraRig listo");
     }
 
     // La segunda pelea del Bosque Profundo pasa a ser Ciervo Hueco + Plañidera.
-    static void PonerEnPelea(CombatantData data)
+    public static void PonerEnPelea()
     {
         var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+        // La ficha se carga después de abrir la escena: la referencia de antes queda inválida al cambiar de escena.
+        var data = AssetDatabase.LoadAssetAtPath<CombatantData>(DataPath);
         var level = Object.FindFirstObjectByType<LevelController>(FindObjectsInactive.Include);
         if (level == null) { Debug.LogWarning("No hay LevelController en la escena"); return; }
         var so = new SerializedObject(level);

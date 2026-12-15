@@ -10160,7 +10160,7 @@ MonoBehaviour:
     x: 85
     enemies:
     - {fileID: 11400000, guid: 7ec4ffebaf89c3c4f839518b1b25d2ea, type: 2}
-    - {fileID: 0}
+    - {fileID: 11400000, guid: 1f7c30283737165428018ef6c2e48719, type: 2}
   - id: fogata
     kind: 3
     x: 112
