@@ -110,7 +110,7 @@ ScriptedImporter:
     spriteID: 6f04bfcbcee9c4d46a3246105572d385
     spriteBone:
     - name: H_Brazo_Der
-      guid: f5d1319552c9c1c4f80d97a50fcd5fc4
+      guid: 46c5eaa7bddd46d41b5b800466c79180
       position: {x: 82, y: 141, z: 0}
       rotation: {x: 0, y: 0, z: -0.85463893, w: 0.5192228}
       length: 117.18362
@@ -185,7 +185,7 @@ ScriptedImporter:
     spriteID: fa1b771b1acc5c2479ef3e5ba9eaa93d
     spriteBone:
     - name: H_Antebrazo_Der
-      guid: d80434b91bae5ed4c9c44906d48074c8
+      guid: 69baf10f37933574087e2505220f06a6
       position: {x: 125, y: 230, z: 0}
       rotation: {x: 0, y: 0, z: -0.8462652, w: 0.53276193}
       length: 161.91356
@@ -260,7 +260,7 @@ ScriptedImporter:
     spriteID: cb282ea014381e94fa3dbf4da40ac3a0
     spriteBone:
     - name: H_Muslo_Der
-      guid: e1ceafd428e08d24aad0c9ae6866418a
+      guid: 68ee14ea2a3ae8541ae7cc4d611dc951
       position: {x: 64, y: 158, z: 0}
       rotation: {x: 0, y: 0, z: -0.7917426, w: 0.61085486}
       length: 126.12692
@@ -335,7 +335,7 @@ ScriptedImporter:
     spriteID: a58ce9af6c683a94abeb2d0d1a7c0b2c
     spriteBone:
     - name: H_Pata_Der
-      guid: d9da3143bd001a74eaaa38d60ced7125
+      guid: 984cbdbecd3b911499d0aeba39a054ab
       position: {x: 28, y: 185, z: 0}
       rotation: {x: 0, y: 0, z: -0.66017365, w: 0.751113}
       length: 171.41762
@@ -410,7 +410,7 @@ ScriptedImporter:
     spriteID: 318313ec94075654d99dbe2a4a4ff41d
     spriteBone:
     - name: H_Cabeza
-      guid: 5e2b996e9119ac24083aa177f6d63a2c
+      guid: 8651f37c97b14c6478044447e0e60d1d
       position: {x: 185, y: 108, z: 0}
       rotation: {x: 0, y: 0, z: -0.9863939, w: 0.16439888}
       length: 148
@@ -485,7 +485,7 @@ ScriptedImporter:
     spriteID: e27678a2c65d5534798d42267346bea1
     spriteBone:
     - name: H_Cuello
-      guid: 3bec1cf533249b94abc2a76a85670226
+      guid: 60cb11453fb644a4d9e3da47e79465a3
       position: {x: 75, y: 33, z: 0}
       rotation: {x: 0, y: 0, z: 0.9024603, w: 0.43077302}
       length: 87.458565
@@ -560,7 +560,7 @@ ScriptedImporter:
     spriteID: 2f1cbfd177545af4c8472a140c31b254
     spriteBone:
     - name: H_Torso
-      guid: dfacb386802950041abd9ba10455d52d
+      guid: a88ed43f6c52eda4a887b7d27b9060e5
       position: {x: 149, y: 52, z: 0}
       rotation: {x: 0, y: 0, z: 0.8506508, w: 0.52573115}
       length: 201.24612
@@ -635,7 +635,7 @@ ScriptedImporter:
     spriteID: 6a43734f311fc7443bec8e307983999d
     spriteBone:
     - name: H_Cornamenta
-      guid: 4487f308bf66ab34599ea4860a70b6ce
+      guid: eaea5bb98215d224b856ec3c8fe83c24
       position: {x: 118, y: 62, z: 0}
       rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
       length: 120
@@ -710,7 +710,7 @@ ScriptedImporter:
     spriteID: f548b9b9725b2a24da377d2dc0abc9c2
     spriteBone:
     - name: H_Muslo_Izq
-      guid: 0aa813fcee3891b4391c99b2de5a1bba
+      guid: a63a7a639799a5c478c5507250603388
       position: {x: 45, y: 150, z: 0}
       rotation: {x: 0, y: 0, z: -0.70710677, w: 0.70710677}
       length: 126
@@ -785,7 +785,7 @@ ScriptedImporter:
     spriteID: 54c85f29b7975ed40b73f6ab06111ab1
     spriteBone:
     - name: H_Pata_Izq
-      guid: c083d168bd85ee449979648c4325447d
+      guid: 08fde4d46862e754388ffc1213bf9598
       position: {x: 27, y: 187, z: 0}
       rotation: {x: 0, y: 0, z: -0.66973907, w: 0.7425965}
       length: 174.92856
@@ -860,7 +860,7 @@ ScriptedImporter:
     spriteID: 12455076ff5d6c4438b91051222da8e4
     spriteBone:
     - name: H_Brazo_Izq
-      guid: 0a8683580288da04eb5957760ec0d9a4
+      guid: 243bda9691d998743a349018f8d3f865
       position: {x: 32, y: 141, z: 0}
       rotation: {x: 0, y: 0, z: -0.6805988, w: 0.7326563}
       length: 122.33152
@@ -935,7 +935,7 @@ ScriptedImporter:
     spriteID: f34fa6b06678f2e4d9d5b1b8ae028417
     spriteBone:
     - name: H_Antebrazo_Izq
-      guid: dfda9f5c709f0464da39bdea61339f61
+      guid: b13a5aadd81364849af148423b68fe7d
       position: {x: 99, y: 217, z: 0}
       rotation: {x: 0, y: 0, z: -0.82670075, w: 0.5626419}
       length: 152.64337
@@ -1009,7 +1009,7 @@ ScriptedImporter:
   characterData:
     bones:
     - name: H_Cadera
-      guid: f9c0899c816345345a3dfd5d48e57951
+      guid: 307c661b1ff64314fbd575509cc57a8b
       position: {x: 430, y: 400, z: 0}
       rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
       length: 30
@@ -1018,7 +1018,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Torso
-      guid: dfacb386802950041abd9ba10455d52d
+      guid: a88ed43f6c52eda4a887b7d27b9060e5
       position: {x: 9.999999, y: 0.00000059604645, z: 0}
       rotation: {x: 0, y: 0, z: 0.22975288, w: 0.973249}
       length: 201.24612
@@ -1027,7 +1027,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Cuello
-      guid: 3bec1cf533249b94abc2a76a85670226
+      guid: 60cb11453fb644a4d9e3da47e79465a3
       position: {x: 190.06578, y: 0.000015199184, z: 0}
       rotation: {x: 0, y: 0, z: 0.10801413, w: 0.9941494}
       length: 87.458565
@@ -1036,7 +1036,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Cabeza
-      guid: 5e2b996e9119ac24083aa177f6d63a2c
+      guid: 8651f37c97b14c6478044447e0e60d1d
       position: {x: 87.45855, y: 0.000012457371, z: 0}
       rotation: {x: 0, y: 0, z: -0.57327527, w: -0.8193628}
       length: 148
@@ -1045,7 +1045,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Cornamenta
-      guid: 4487f308bf66ab34599ea4860a70b6ce
+      guid: eaea5bb98215d224b856ec3c8fe83c24
       position: {x: -26.324312, y: -45.94595, z: 0}
       rotation: {x: 0, y: 0, z: 0.8137335, w: -0.58123815}
       length: 120
@@ -1054,7 +1054,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Brazo_Der
-      guid: f5d1319552c9c1c4f80d97a50fcd5fc4
+      guid: 46c5eaa7bddd46d41b5b800466c79180
       position: {x: 201.24612, y: 0.000016093254, z: 0}
       rotation: {x: 0, y: 0, z: -0.8909875, w: -0.45402777}
       length: 117.18362
@@ -1063,7 +1063,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Antebrazo_Der
-      guid: d80434b91bae5ed4c9c44906d48074c8
+      guid: 69baf10f37933574087e2505220f06a6
       position: {x: 117.183624, y: 0.000017762184, z: 0}
       rotation: {x: 0, y: 0, z: 0.015918905, w: 0.9998733}
       length: 161.91356
@@ -1072,7 +1072,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Brazo_Izq
-      guid: 0a8683580288da04eb5957760ec0d9a4
+      guid: 243bda9691d998743a349018f8d3f865
       position: {x: 174.86052, y: -48.299053, z: 0}
       rotation: {x: 0, y: 0, z: -0.9810467, w: -0.19377166}
       length: 122.33152
@@ -1081,7 +1081,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Antebrazo_Izq
-      guid: dfda9f5c709f0464da39bdea61339f61
+      guid: b13a5aadd81364849af148423b68fe7d
       position: {x: 122.33152, y: 0.0000030994415, z: 0}
       rotation: {x: 0, y: 0, z: -0.22275409, w: 0.9748747}
       length: 152.64337
@@ -1090,7 +1090,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Muslo_Der
-      guid: e1ceafd428e08d24aad0c9ae6866418a
+      guid: 68ee14ea2a3ae8541ae7cc4d611dc951
       position: {x: 31.999994, y: 51, z: 0}
       rotation: {x: 0, y: 0, z: -0.9917862, w: -0.12790704}
       length: 126.12692
@@ -1099,7 +1099,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Pata_Der
-      guid: d9da3143bd001a74eaaa38d60ced7125
+      guid: 984cbdbecd3b911499d0aeba39a054ab
       position: {x: 126.12693, y: 0.000008821487, z: 0}
       rotation: {x: 0, y: 0, z: 0.19141789, w: 0.9815086}
       length: 171.41762
@@ -1108,7 +1108,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Muslo_Izq
-      guid: 0aa813fcee3891b4391c99b2de5a1bba
+      guid: a63a7a639799a5c478c5507250603388
       position: {x: 40, y: -17.999996, z: 0}
       rotation: {x: 0, y: 0, z: -1, w: -0.00000004371139}
       length: 126
@@ -1117,7 +1117,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Pata_Izq
-      guid: c083d168bd85ee449979648c4325447d
+      guid: 08fde4d46862e754388ffc1213bf9598
       position: {x: 125.99999, y: -0.0000075101852, z: 0}
       rotation: {x: 0, y: 0, z: 0.051518004, w: 0.99867207}
       length: 174.92856
@@ -1127,39 +1127,39 @@ ScriptedImporter:
         rgba: 4283484415
     parts:
     - spritePosition:
-        x: 258
-        y: 449
-        width: 121
-        height: 171
-      spriteId: 6f04bfcbcee9c4d46a3246105572d385
-      bones: 05000000
+        x: 363
+        y: 447
+        width: 66
+        height: 168
+      spriteId: 12455076ff5d6c4438b91051222da8e4
+      bones: 07000000
       parentGroup: -1
       order: 0
     - spritePosition:
-        x: 161
-        y: 256
-        width: 154
-        height: 259
-      spriteId: fa1b771b1acc5c2479ef3e5ba9eaa93d
-      bones: 06000000
+        x: 305
+        y: 249
+        width: 120
+        height: 253
+      spriteId: f34fa6b06678f2e4d9d5b1b8ae028417
+      bones: 08000000
       parentGroup: -1
       order: 1
     - spritePosition:
-        x: 315
-        y: 274
-        width: 113
-        height: 197
-      spriteId: cb282ea014381e94fa3dbf4da40ac3a0
-      bones: 09000000
+        x: 403
+        y: 290
+        width: 92
+        height: 187
+      spriteId: f548b9b9725b2a24da377d2dc0abc9c2
+      bones: 0b000000
       parentGroup: -1
       order: 2
     - spritePosition:
-        x: 319
-        y: 125
-        width: 92
-        height: 213
-      spriteId: a58ce9af6c683a94abeb2d0d1a7c0b2c
-      bones: 0a000000
+        x: 421
+        y: 127
+        width: 80
+        height: 216
+      spriteId: 54c85f29b7975ed40b73f6ab06111ab1
+      bones: 0c000000
       parentGroup: -1
       order: 3
     - spritePosition:
@@ -1199,39 +1199,39 @@ ScriptedImporter:
       parentGroup: -1
       order: 7
     - spritePosition:
-        x: 403
-        y: 290
-        width: 92
-        height: 187
-      spriteId: f548b9b9725b2a24da377d2dc0abc9c2
-      bones: 0b000000
+        x: 315
+        y: 274
+        width: 113
+        height: 197
+      spriteId: cb282ea014381e94fa3dbf4da40ac3a0
+      bones: 09000000
       parentGroup: -1
       order: 8
     - spritePosition:
-        x: 421
-        y: 127
-        width: 80
-        height: 216
-      spriteId: 54c85f29b7975ed40b73f6ab06111ab1
-      bones: 0c000000
+        x: 319
+        y: 125
+        width: 92
+        height: 213
+      spriteId: a58ce9af6c683a94abeb2d0d1a7c0b2c
+      bones: 0a000000
       parentGroup: -1
       order: 9
     - spritePosition:
-        x: 363
-        y: 447
-        width: 66
-        height: 168
-      spriteId: 12455076ff5d6c4438b91051222da8e4
-      bones: 07000000
+        x: 258
+        y: 449
+        width: 121
+        height: 171
+      spriteId: 6f04bfcbcee9c4d46a3246105572d385
+      bones: 05000000
       parentGroup: -1
       order: 10
     - spritePosition:
-        x: 305
-        y: 249
-        width: 120
-        height: 253
-      spriteId: f34fa6b06678f2e4d9d5b1b8ae028417
-      bones: 08000000
+        x: 161
+        y: 256
+        width: 154
+        height: 259
+      spriteId: fa1b771b1acc5c2479ef3e5ba9eaa93d
+      bones: 06000000
       parentGroup: -1
       order: 11
     dimension: {x: 800, y: 880}
@@ -1267,43 +1267,43 @@ ScriptedImporter:
   resliceFromLayer: 0
   pSDLayerImportSetting: []
   psdLayers:
-  - name: Brazo-Der
-    spriteName: Brazo-Der
+  - name: Brazo-Izq
+    spriteName: Brazo-Izq
     isGroup: 0
     parentIndex: -1
-    spriteID: 6f04bfcbcee9c4d46a3246105572d385
-    layerID: 111
-    mosaicPosition: {x: 264, y: 551}
+    spriteID: 12455076ff5d6c4438b91051222da8e4
+    layerID: 23
+    mosaicPosition: {x: 260, y: 755}
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: Antebrazo-Der
-    spriteName: Antebrazo-Der
+  - name: Antebrazo-Izq
+    spriteName: Antebrazo-Izq
     isGroup: 0
     parentIndex: -1
-    spriteID: fa1b771b1acc5c2479ef3e5ba9eaa93d
-    layerID: 102
-    mosaicPosition: {x: 265, y: 4}
+    spriteID: f34fa6b06678f2e4d9d5b1b8ae028417
+    layerID: 14
+    mosaicPosition: {x: 4, y: 755}
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: Muslo-Der
-    spriteName: Muslo-Der
+  - name: Muslo-Izq
+    spriteName: Muslo-Izq
     isGroup: 0
     parentIndex: -1
-    spriteID: cb282ea014381e94fa3dbf4da40ac3a0
-    layerID: 93
-    mosaicPosition: {x: 268, y: 301}
+    spriteID: f548b9b9725b2a24da377d2dc0abc9c2
+    layerID: 41
+    mosaicPosition: {x: 393, y: 551}
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: Pata-Der
-    spriteName: Pata-Der
+  - name: Pata-Izq
+    spriteName: Pata-Izq
     isGroup: 0
     parentIndex: -1
-    spriteID: a58ce9af6c683a94abeb2d0d1a7c0b2c
-    layerID: 84
-    mosaicPosition: {x: 389, y: 301}
+    spriteID: 54c85f29b7975ed40b73f6ab06111ab1
+    layerID: 32
+    mosaicPosition: {x: 427, y: 4}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -1347,43 +1347,43 @@ ScriptedImporter:
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: Muslo-Izq
-    spriteName: Muslo-Izq
+  - name: Muslo-Der
+    spriteName: Muslo-Der
     isGroup: 0
     parentIndex: -1
-    spriteID: f548b9b9725b2a24da377d2dc0abc9c2
-    layerID: 41
-    mosaicPosition: {x: 393, y: 551}
+    spriteID: cb282ea014381e94fa3dbf4da40ac3a0
+    layerID: 93
+    mosaicPosition: {x: 268, y: 301}
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: Pata-Izq
-    spriteName: Pata-Izq
+  - name: Pata-Der
+    spriteName: Pata-Der
     isGroup: 0
     parentIndex: -1
-    spriteID: 54c85f29b7975ed40b73f6ab06111ab1
-    layerID: 32
-    mosaicPosition: {x: 427, y: 4}
+    spriteID: a58ce9af6c683a94abeb2d0d1a7c0b2c
+    layerID: 84
+    mosaicPosition: {x: 389, y: 301}
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: Brazo-Izq
-    spriteName: Brazo-Izq
+  - name: Brazo-Der
+    spriteName: Brazo-Der
     isGroup: 0
     parentIndex: -1
-    spriteID: 12455076ff5d6c4438b91051222da8e4
-    layerID: 23
-    mosaicPosition: {x: 260, y: 755}
+    spriteID: 6f04bfcbcee9c4d46a3246105572d385
+    layerID: 111
+    mosaicPosition: {x: 264, y: 551}
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: Antebrazo-Izq
-    spriteName: Antebrazo-Izq
+  - name: Antebrazo-Der
+    spriteName: Antebrazo-Der
     isGroup: 0
     parentIndex: -1
-    spriteID: f34fa6b06678f2e4d9d5b1b8ae028417
-    layerID: 14
-    mosaicPosition: {x: 4, y: 755}
+    spriteID: fa1b771b1acc5c2479ef3e5ba9eaa93d
+    layerID: 102
+    mosaicPosition: {x: 265, y: 4}
     flatten: 0
     isImported: 1
     isVisible: 1

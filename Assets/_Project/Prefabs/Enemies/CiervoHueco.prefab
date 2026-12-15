@@ -145,7 +145,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 9
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7505902920489419275, guid: 2dd558c5fdd8fca459670e3a2932e8c4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -369,7 +369,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 12
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6410678851903639168, guid: 2dd558c5fdd8fca459670e3a2932e8c4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -593,7 +593,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 2
+  m_SortingOrder: 12
   m_MaskInteraction: 0
   m_Sprite: {fileID: -8526262804677489960, guid: 2dd558c5fdd8fca459670e3a2932e8c4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -736,7 +736,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 9
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2214727190736191274, guid: 2dd558c5fdd8fca459670e3a2932e8c4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -946,7 +946,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 11
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2690212601090720937, guid: 2dd558c5fdd8fca459670e3a2932e8c4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1090,7 +1090,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1239923934570347875, guid: 2dd558c5fdd8fca459670e3a2932e8c4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1377,7 +1377,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 6238059353198343690, guid: 2dd558c5fdd8fca459670e3a2932e8c4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1471,18 +1471,18 @@ Transform:
   m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4407685555165258116}
-  - {fileID: 1071342600128976231}
-  - {fileID: 112357754034757364}
-  - {fileID: 6270628928919519774}
+  - {fileID: 1252259912385058044}
+  - {fileID: 2143897530458982470}
+  - {fileID: 748050814969754133}
+  - {fileID: 2682542656306820457}
   - {fileID: 223119791564871925}
   - {fileID: 8189522604366269008}
   - {fileID: 8391395792868352701}
   - {fileID: 5303338828136106241}
-  - {fileID: 748050814969754133}
-  - {fileID: 2682542656306820457}
-  - {fileID: 1252259912385058044}
-  - {fileID: 2143897530458982470}
+  - {fileID: 112357754034757364}
+  - {fileID: 6270628928919519774}
+  - {fileID: 4407685555165258116}
+  - {fileID: 1071342600128976231}
   - {fileID: 482438133898766776}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1521,6 +1521,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: FinalDiseno2D::CombatantView
   _data: {fileID: 11400000, guid: 7ec4ffebaf89c3c4f839518b1b25d2ea, type: 2}
+  _activeStep: 0.25
+  _activeBreath: 0.035
+  _breathSpeed: 1.4
+  _activeBlendSpeed: 6
+  _hoverPulse: 0.06
+  _hoverPulseSpeed: 2.5
+  _knockback: 0.35
+  _knockbackTime: 0.35
+  _knockbackWithClip: 0.35
+  _jitter: 0.05
+  _deathTime: 0.9
+  _deathSink: 0.45
+  _deathTilt: 7
+  _deathColor: {r: 0.3, g: 0.3, b: 0.35, a: 0.3}
 --- !u!1 &7548235314060536568
 GameObject:
   m_ObjectHideFlags: 0
@@ -1601,7 +1615,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 10
+  m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5935665300968192016, guid: 2dd558c5fdd8fca459670e3a2932e8c4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
