@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mockup — La Cripta del Bosque (estado de los assets)</title>
+<style>
+  body { margin: 0; background: #151313; color: #e8e0d4; font: 15px/1.5 Georgia, serif; }
+  main { max-width: 1240px; margin: 0 auto; padding: 32px 24px 80px; }
+  h1 { font-size: 30px; margin: 0 0 4px; color: #f0d9a8; }
+  h2 { font-size: 21px; margin: 44px 0 6px; color: #f0d9a8; border-bottom: 1px solid #3a2e28; padding-bottom: 6px; }
+  p.sub { color: #a8998a; margin: 0 0 18px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  figure { margin: 0; background: #1e1a19; border: 1px solid #332a26; border-radius: 6px; overflow: hidden; }
+  figure img { display: block; width: 100%; }
+  figcaption { padding: 8px 12px 10px; font-size: 14px; color: #cbbfb1; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; margin-left: 6px; font-family: system-ui, sans-serif; }
+  .ok { background: #23402a; color: #a9e0b2; } .rev { background: #4a3a17; color: #f3d48a; } .falta { background: #4d1d1d; color: #f2a4a4; }
+  /* escena de combate armada con piezas sueltas (16:9) */
+  .escena { position: relative; aspect-ratio: 16/9; overflow: hidden; background: #000; border: 1px solid #332a26; border-radius: 6px; }
+  .escena .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .escena .pj { position: absolute; bottom: 33%; }
+  .escena .hud { position: absolute; left: 0; right: 0; bottom: 0; height: 36.6%; background: url(img/ui_hud.png) bottom / 100% auto no-repeat; }
+  .escena .ciervo { -webkit-mask-image: radial-gradient(ellipse 48% 50% at 52% 48%, #000 62%, transparent 76%); mask-image: radial-gradient(ellipse 48% 50% at 52% 48%, #000 62%, transparent 76%); }
+  ul.lista { margin: 6px 0 0; padding-left: 20px; } ul.lista li { margin: 4px 0; }
+  .obj { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .obj figure img { background: #2a2421; object-fit: contain; height: 230px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>La Cripta del Bosque — estado de los assets</h1>
+  <p class="sub">Mockup rápido armado con las vistas previas de Photoshop (15/12). No es Unity: las escenas están compuestas a mano para ver el conjunto.</p>
+
+  <h2>1 · Menú principal <span class="tag ok">listo</span></h2>
+  <figure><img src="img/ui_menu.png" alt="Menú principal"><figcaption>El título "La Cripta del Bosque" es una propuesta (capa de texto editable).</figcaption></figure>
+
+  <h2>2 · Combate en el Bosque Profundo <span class="tag rev">armado a mano</span></h2>
+  <div class="escena">
+    <img class="bg" src="img/psd_BosqueProfundo.png" alt="">
+    <img class="pj" src="img/heroe1.png" style="left:13%; height:42%" alt="">
+    <img class="pj" src="img/heroe2.png" style="left:29%; height:42%" alt="">
+    <img class="pj ciervo" src="img/ciervo.png" style="left:58%; height:58%; bottom:29%" alt="">
+    <div class="hud"></div>
+  </div>
+  <p class="sub">Fondo Bosque Profundo + los dos héroes de Alejo + el Ciervo Hueco (A) + la barra inferior del HUD. El Ciervo todavía tiene fondo propio (acá está recortado con una máscara); en Unity va sin fondo y con huesos.</p>
+
+  <h2>3 · Combate en la Cripta (HUD completo) <span class="tag rev">revisar</span></h2>
+  <figure><img src="img/ui_hud.png" alt="HUD de combate"><figcaption>
+    <ul class="lista">
+      <li>Los iconos de habilidad todavía son los vectoriales (estrella, cruz, mira, "2"): se están rehaciendo con fotos.</li>
+      <li>Tiene botón <b>Huir</b>, pero el diseño dice que no hay huida. Y muestra <b>Esquiva</b> donde el diseño dice <b>Protección</b>.</li>
+    </ul></figcaption></figure>
+
+  <h2>4 · Pausa / opciones <span class="tag ok">listo</span></h2>
+  <figure><img src="img/ui_pausa.png" alt="Pausa"></figure>
+
+  <h2>5 · Kit de UI, victoria y derrota <span class="tag rev">iconos a cambiar</span></h2>
+  <figure><img src="img/ui_kit.png" alt="Kit de UI"><figcaption>Botones en 4 estados, panel estirable, barras, marcadores, retratos, iconos (a rehacer con fotos) y pantallas de victoria y derrota.</figcaption></figure>
+
+  <h2>6 · Enemigos</h2>
+  <div class="grid3">
+    <figure><img src="img/ciervoFinal.png" alt=""><figcaption>A · El Ciervo Hueco <span class="tag rev">en curso</span><br>Collage por partes. Falta: correr las piernas hacia el centro, exportar el PSB bien y riggearlo en Unity.</figcaption></figure>
+    <figure><img src="img/psd_Concept_C_Planidera.png" alt=""><figcaption>C · La Plañidera <span class="tag falta">falta collage</span><br>Esto es el concept vectorial. Las fotos y el script de la versión collage ya están; falta generarla.</figcaption></figure>
+    <figure><img src="img/demonio.png" alt="" style="background:#2a2421"><figcaption>Demonio de la Cripta (jefe, de Alejo) <span class="tag ok">en Unity</span></figcaption></figure>
+  </div>
+
+  <h2>7 · Héroes (de Alejo)</h2>
+  <div class="grid2">
+    <figure><img src="img/heroe1.png" alt="" style="background:#2a2421; height:340px; object-fit:contain"><figcaption>Mangual <span class="tag ok">en Unity</span></figcaption></figure>
+    <figure><img src="img/heroe2.png" alt="" style="background:#2a2421; height:340px; object-fit:contain"><figcaption>Arponera <span class="tag ok">en Unity</span></figcaption></figure>
+  </div>
+
+  <h2>8 · Fondos</h2>
+  <div class="grid2">
+    <figure><img src="img/psd_Bosque.png" alt=""><figcaption>Bosque <span class="tag rev">revisar estilo</span></figcaption></figure>
+    <figure><img src="img/psd_BosqueProfundo.png" alt=""><figcaption>Bosque Profundo <span class="tag rev">revisar estilo</span></figcaption></figure>
+  </div>
+  <p class="sub">Los dos fondos se ven más dibujados que collage de fotos: los árboles tienen contorno y relleno plano.</p>
+
+  <h2>9 · Objetos del mapa</h2>
+  <div class="obj">
+    <figure><img src="img/psd_Cofre.png" alt=""><figcaption>Cofre <span class="tag rev">revisar estilo</span></figcaption></figure>
+    <figure><img src="img/psd_Altar.png" alt=""><figcaption>Altar</figcaption></figure>
+    <figure><img src="img/psd_Fogata.png" alt=""><figcaption>Fogata</figcaption></figure>
+  </div>
+
+  <h2>Qué falta</h2>
+  <ul class="lista">
+    <li><b>Enemigo A:</b> piernas al centro, PSB correcto, rig y animaciones (reposo y ataque) en Unity, y reemplazar al "Acechador" provisorio.</li>
+    <li><b>Enemigo C:</b> generar la versión collage (PSD + PSB) y después su rig.</li>
+    <li><b>Iconos:</b> 12 de habilidad y 6 de mapa con fotos; regenerar el Kit y el HUD.</li>
+    <li><b>Pantalla de mapa / exploración:</b> no hay mockup propio todavía (solo el minimapa dentro del HUD).</li>
+    <li><b>Exportar PNG para Unity</b> de fondos, objetos y UI.</li>
+    <li>Memoria descriptiva y video de 30 a 60 s.</li>
+  </ul>
+</main>
+</body>
+</html>
