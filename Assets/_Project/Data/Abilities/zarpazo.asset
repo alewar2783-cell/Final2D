@@ -23,4 +23,4 @@ MonoBehaviour:
     duration: 0
     cooldown: 0
   icon: {fileID: 0}
-  animationState: 
+  animationState: Ataque

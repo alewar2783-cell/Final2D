@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6d950490ab6b2449956e6111724faa0, type: 3}
   m_Name: EnemigoBosque
   m_EditorClassIdentifier: FinalDiseno2D::CombatantData
-  displayName: Acechador
+  displayName: Ciervo Hueco
   stats:
     maxHp: 45
     speed: 5
@@ -23,5 +23,5 @@ MonoBehaviour:
     protection: 0
   abilities:
   - {fileID: 11400000, guid: b777fb259ee4ad84aa4bb709b9b8f149, type: 2}
-  prefab: {fileID: 3993075087339472306, guid: 886b5dbacebd1144ba7619818855b07a, type: 3}
-  idleState: 
+  prefab: {fileID: 2325297818603115836, guid: 3ff3fb8f6ffed8549807d461628f0f96, type: 3}
+  idleState: Idle
