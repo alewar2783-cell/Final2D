@@ -22,12 +22,12 @@ public static class PlanideraRig
     // Flota: la falda es la raíz; el torso sale de la cintura; el farol cuelga de la mano derecha.
     static readonly Hueso[] Huesos =
     {
-        H(Doc, "H_Falda", null, 457, 549, 457, 789, "Piernas"),
-        H(Doc, "H_Torso", "H_Falda", 446, 549, 446, 274, "Torso"),
-        H(Doc, "H_Cabeza", "H_Torso", 423, 263, 423, 80, "Cabeza"),
-        H(Doc, "H_Brazo_Der", "H_Torso", 446, 286, 217, 400, "Brazo-Der"),
+        H(Doc, "H_Falda", null, 441, 530, 441, 790, "Piernas"),
+        H(Doc, "H_Torso", "H_Falda", 441, 550, 441, 240, "Torso"),
+        H(Doc, "H_Cabeza", "H_Torso", 440, 262, 420, 60, "Cabeza"),
+        H(Doc, "H_Brazo_Der", "H_Torso", 432, 286, 222, 378, "Brazo-Der"),
         H(Doc, "H_Farol", "H_Brazo_Der", 160, 515, 160, 789, "Farol"),
-        H(Doc, "H_Brazo_Izq", "H_Torso", 377, 377, 269, 480, "Brazo-Izq"),
+        H(Doc, "H_Brazo_Izq", "H_Torso", 548, 300, 460, 440, "Brazo-Izq"),
     };
 
     static readonly ClipDef[] Clips =
