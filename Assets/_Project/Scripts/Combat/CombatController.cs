@@ -13,7 +13,14 @@ public class CombatController : MonoBehaviour
     [SerializeField] private Camera _camera;
 
     [Header("Ritmo")]
+    [Tooltip("Cuánto piensa el enemigo antes de actuar.")]
     [SerializeField] private float _enemyDelay = 0.6f;
+    [Tooltip("Pausa después de cada acción, para que se lea qué pasó.")]
+    [SerializeField] private float _afterActionDelay = 0.35f;
+    [Tooltip("Pausa después de una acción en la que alguien cayó: se ve la muerte.")]
+    [SerializeField] private float _afterDeathDelay = 0.9f;
+    [Tooltip("Pausa al terminar la pelea, antes de la pantalla siguiente.")]
+    [SerializeField] private float _endDelay = 1.3f;
 
     private Combat _combat;
     private readonly Dictionary<Combatant, CombatantView> _views = new Dictionary<Combatant, CombatantView>();
@@ -39,12 +46,14 @@ public class CombatController : MonoBehaviour
     {
         _hud.SkillChosen += SelectSkill;
         _hud.TargetChosen += SelectTarget;
+        _hud.TargetHovered += HoverTarget;
     }
 
     private void OnDisable()
     {
         _hud.SkillChosen -= SelectSkill;
         _hud.TargetChosen -= SelectTarget;
+        _hud.TargetHovered -= HoverTarget;
     }
 
     public CombatOutcome LastOutcome { get; private set; }
@@ -57,7 +66,11 @@ public class CombatController : MonoBehaviour
         IReadOnlyList<CombatantView> enemyViews, float enemyDamageMultiplier)
     {
         _views.Clear();
-        for (int i = 0; i < heroes.Count; i++) _views[heroes[i]] = heroViews[i];
+        for (int i = 0; i < heroes.Count; i++)
+        {
+            _views[heroes[i]] = heroViews[i];
+            heroViews[i].SetFacing(1f);
+        }
 
         var enemies = new List<Combatant>();
         foreach (var view in enemyViews)
@@ -65,6 +78,7 @@ public class CombatController : MonoBehaviour
             var enemy = CreateCombatant(view.Data, false);
             enemies.Add(enemy);
             _views[enemy] = view;
+            view.SetFacing(-1f);
         }
 
         _combat = new Combat(heroes, enemies, () => Mathf.Min(Random.value, 0.999999f), enemyDamageMultiplier);
@@ -94,6 +108,7 @@ public class CombatController : MonoBehaviour
             if (_actor == null) break;
 
             _hud.ShowTurn(_actor, _combat);
+            _views[_actor].SetActive(true);
             Ability ability;
             Combatant target;
 
@@ -115,14 +130,21 @@ public class CombatController : MonoBehaviour
 
             var hits = _combat.Use(_actor, ability, target);
             _hud.ClearTurn();
+            ClearHover();
+            _views[_actor].SetActive(false);
 
             var targets = hits.Select(h => _views[h.Target]).ToList();
             yield return _feedback.Play(_views[_actor], targets, hits, StateFor(_actor, ability), _hud);
+
+            bool someoneDied = _views.Any(pair => !pair.Key.IsAlive && !pair.Value.IsDown);
             SyncViews();
+            yield return new WaitForSeconds(CombatFeel.PauseAfterAction(someoneDied, _afterActionDelay, _afterDeathDelay));
         }
 
         _hud.ClearTurn();
-        yield return new WaitForSeconds(0.8f);
+        ClearHover();
+        foreach (var view in _views.Values) view.SetActive(false);
+        yield return new WaitForSeconds(_endDelay);
     }
 
     private string StateFor(Combatant actor, Ability ability)
@@ -135,7 +157,10 @@ public class CombatController : MonoBehaviour
     }
 
     private void ShowPoison(Combatant target, int damage)
-        => _feedback.ShowNumber(_views[target], _hud, damage.ToString(), new Color(0.6f, 0.9f, 0.2f), 50f);
+    {
+        _feedback.ShowNumber(_views[target], _hud, damage.ToString(), new Color(0.6f, 0.9f, 0.2f), 50f);
+        _views[target].PlayHurt(0f, 0.6f);
+    }
 
     private void ShowStunned(Combatant target)
         => _feedback.ShowNumber(_views[target], _hud, "Aturdido", new Color(0.6f, 0.8f, 1f), 50f);
@@ -158,7 +183,21 @@ public class CombatController : MonoBehaviour
         if (!_combat.CanUse(_actor, ability)) return;
 
         _selected = ability;
+        ClearHover();
         _hud.ShowSelection(ability, _combat.ValidTargets(_actor, ability));
+    }
+
+    // Late el objetivo válido que está bajo el mouse.
+    private void HoverTarget(Combatant target, bool hovered)
+    {
+        if (!_views.TryGetValue(target, out var view)) return;
+        bool valid = hovered && CanAct && _selected != null && _combat.ValidTargets(_actor, _selected).Contains(target);
+        view.SetHovered(valid);
+    }
+
+    private void ClearHover()
+    {
+        foreach (var view in _views.Values) view.SetHovered(false);
     }
 
     private void SelectTarget(Combatant target)

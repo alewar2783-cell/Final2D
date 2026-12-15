@@ -25,3 +25,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b777fb259ee4ad84aa4bb709b9b8f149, type: 2}
   prefab: {fileID: 8731215928877525938, guid: 85c2ad7e918715648b8c506b2308804b, type: 3}
   idleState: Idle
+  hurtState: Danio
+  deathState: Muerte

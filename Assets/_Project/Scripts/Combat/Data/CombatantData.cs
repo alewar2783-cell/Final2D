@@ -13,4 +13,10 @@ public class CombatantData : ScriptableObject
 
     [Tooltip("Estado de reposo del Animator.")]
     public string idleState;
+
+    [Tooltip("Estado del Animator al recibir daño. Si el rig no lo tiene, retrocede por código.")]
+    public string hurtState = "Danio";
+
+    [Tooltip("Estado del Animator al caer. Si el rig no lo tiene, se queda quieto en la última pose.")]
+    public string deathState = "Muerte";
 }

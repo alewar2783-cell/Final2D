@@ -35,6 +35,11 @@ public class CombatHUD : MonoBehaviour
     public event Action<int> SkillChosen;
     public event Action<Combatant> TargetChosen;
 
+    /// <summary>El mouse entró (true) o salió (false) de la zona de un personaje.</summary>
+    public event Action<Combatant, bool> TargetHovered;
+
+    private TargetHoverRelay[] _hoverRelays;
+
     private void Awake()
     {
         for (int i = 0; i < _skillButtons.Length; i++)
@@ -42,6 +47,8 @@ public class CombatHUD : MonoBehaviour
             int index = i;
             _skillButtons[i].onClick.AddListener(() => SkillChosen?.Invoke(index));
         }
+
+        _hoverRelays = new TargetHoverRelay[_targets.Length];
         for (int i = 0; i < _targets.Length; i++)
         {
             int index = i;
@@ -49,6 +56,15 @@ public class CombatHUD : MonoBehaviour
             {
                 if (index < _combatants.Count) TargetChosen?.Invoke(_combatants[index]);
             });
+
+            // Se agrega por código si la zona de clic no lo tiene.
+            var relay = _targets[i].GetComponent<TargetHoverRelay>();
+            if (relay == null) relay = _targets[i].gameObject.AddComponent<TargetHoverRelay>();
+            relay.Hovered += on =>
+            {
+                if (index < _combatants.Count) TargetHovered?.Invoke(_combatants[index], on);
+            };
+            _hoverRelays[i] = relay;
         }
     }
 
@@ -186,6 +202,10 @@ public class CombatHUD : MonoBehaviour
             _targets[i].interactable = on;
             _targets[i].targetGraphic.raycastTarget = on;
             _targets[i].targetGraphic.enabled = on;
+
+            // Si el mouse ya estaba encima al elegir la habilidad, no llega un «entró»: se avisa acá.
+            if (on && _hoverRelays != null && i < _hoverRelays.Length && _hoverRelays[i] != null && _hoverRelays[i].IsHovered)
+                TargetHovered?.Invoke(_combatants[i], true);
         }
     }
 
