@@ -175,7 +175,7 @@ public class CombatHUD : MonoBehaviour
     }
 
     /// <summary>Texto corto de qué hace una habilidad, para el bloque de información.</summary>
-    public static string Describe(Ability a)
+    public static string Describe(Ability a, bool withCooldown = true)
     {
         string target = a.target switch
         {
@@ -186,7 +186,7 @@ public class CombatHUD : MonoBehaviour
             _ => "sí mismo",
         };
         var parts = new List<string>();
-        if (a.IsHostile) parts.Add($"Daño a {target}" + (Math.Abs(a.damageMultiplier - 1f) > 0.01f ? $" (x{a.damageMultiplier:0.##})" : string.Empty));
+        if (a.IsHostile && a.damageMultiplier > 0.01f) parts.Add($"Daño a {target}" + (Math.Abs(a.damageMultiplier - 1f) > 0.01f ? $" (x{a.damageMultiplier:0.##})" : string.Empty));
         string effect = a.effect switch
         {
             EffectKind.Poison => $"Veneno {a.amount} por {a.duration} turnos",
@@ -199,7 +199,7 @@ public class CombatHUD : MonoBehaviour
         };
         if (effect != null) parts.Add(effect);
         if (a.accuracyModifier != 0) parts.Add($"Precisión {(a.accuracyModifier > 0 ? "+" : "")}{a.accuracyModifier}");
-        parts.Add(a.cooldown > 0 ? $"Recarga {a.cooldown}" : "Sin recarga");
+        if (withCooldown) parts.Add(a.cooldown > 0 ? $"Recarga {a.cooldown}" : "Sin recarga");
         return string.Join("  ·  ", parts);
     }
 
@@ -328,6 +328,17 @@ public class CombatHUD : MonoBehaviour
         _turnMarker.gameObject.SetActive(index >= 0);
         _turnIndex = index;
         PlaceMarker();
+    }
+
+    /// <summary>Suelta la habilidad elegida y vuelve a la pantalla de «Tu turno».</summary>
+    public void ClearSelection()
+    {
+        _selectedAbility = null;
+        if (_skillSelected != null)
+            foreach (var s in _skillSelected) if (s != null) s.SetActive(false);
+        ShowTarget(-1);
+        Highlight(null);
+        if (_actor != null && _actor.IsHero) RestoreInfo();
     }
 
     public void ShowSelection(Ability ability, IReadOnlyList<Combatant> targets)
@@ -510,7 +521,7 @@ public class CombatHUD : MonoBehaviour
     public void ShowSkillInfo(Combatant owner, Ability ability)
     {
         if (_info == null || owner == null || ability == null) return;
-        string detail = $"{Describe(ability)}\n{CooldownLine(owner, ability)}";
+        string detail = $"{Describe(ability, false)}\n{CooldownLine(owner, ability)}";
         if (_abilityName != null)
         {
             _abilityName.text = ability.displayName;

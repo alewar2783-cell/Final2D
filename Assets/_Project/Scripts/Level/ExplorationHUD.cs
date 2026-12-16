@@ -32,11 +32,75 @@ public class ExplorationHUD : MonoBehaviour
     [Tooltip("Si está, la antorcha muestra solo el número.")]
     [SerializeField] private bool _torchNumberOnly;
 
+    [Header("Casillas sin descubrir")]
+    [Tooltip("Color de la casilla mientras el grupo no llegó (se ve el «?»).")]
+    [SerializeField] private Color _unknownColor = new Color(0.1f, 0.09f, 0.09f, 1f);
+    [SerializeField] private Color _questionColor = new Color(0.82f, 0.68f, 0.38f, 1f);
+    [Tooltip("Cuánto antes de llegar a la casilla se descubre, en unidades del mundo.")]
+    [SerializeField] private float _revealMargin = 3f;
+
     private Coroutine _messageRoutine;
+    private Image[] _slotImages;
+    private Color[] _slotColors;
+    private TMP_Text[] _slotQuestions;
+    private bool[] _slotRevealed;
 
     public event Action Interact;
 
-    private void Awake() => _interact.onClick.AddListener(() => Interact?.Invoke());
+    private void Awake()
+    {
+        _interact.onClick.AddListener(() => Interact?.Invoke());
+        BuildQuestionMarks();
+    }
+
+    // A cada casilla se le agrega un «?» por código; el arte de la casilla queda como está.
+    private void BuildQuestionMarks()
+    {
+        if (_mapSlots == null || _mapSlots.Length == 0) return;
+        int n = _mapSlots.Length;
+        _slotImages = new Image[n];
+        _slotColors = new Color[n];
+        _slotQuestions = new TMP_Text[n];
+        _slotRevealed = new bool[n];
+        for (int i = 0; i < n; i++) _slotRevealed[i] = true;   // fuerza el primer repintado
+        for (int i = 0; i < n; i++)
+        {
+            if (_mapSlots[i] == null) continue;
+            _slotImages[i] = _mapSlots[i].GetComponent<Image>();
+            if (_slotImages[i] != null) _slotColors[i] = _slotImages[i].color;
+
+            var go = new GameObject("Incognita", typeof(RectTransform));
+            go.transform.SetParent(_mapSlots[i], false);
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            var text = go.AddComponent<TextMeshProUGUI>();
+            text.text = "?";
+            text.alignment = TextAlignmentOptions.Center;
+            text.fontStyle = FontStyles.Bold;
+            text.enableAutoSizing = true;
+            text.fontSizeMin = 10;
+            text.fontSizeMax = 70;
+            text.color = _questionColor;
+            text.raycastTarget = false;
+            _slotQuestions[i] = text;
+        }
+    }
+
+    /// <summary>Qué casillas ya se descubrieron según lo más lejos que llegó el grupo.</summary>
+    private void UpdateSlots(float furthest)
+    {
+        if (_slotQuestions == null) return;
+        for (int i = 0; i < _mapSlots.Length && i < _mapSlotX.Length; i++)
+        {
+            bool known = furthest >= _mapSlotX[i] - _revealMargin;
+            if (_slotRevealed[i] == known && _slotQuestions[i] != null && _slotQuestions[i].gameObject.activeSelf == !known) continue;
+            _slotRevealed[i] = known;
+            if (_slotQuestions[i] != null) _slotQuestions[i].gameObject.SetActive(!known);
+            if (_slotImages[i] != null) _slotImages[i].color = known ? _slotColors[i] : _unknownColor;
+        }
+    }
 
     // Al pausar se corta la corrutina: el mensaje no debe quedar colgado.
     private void OnDisable() => _message.text = string.Empty;
@@ -53,6 +117,7 @@ public class ExplorationHUD : MonoBehaviour
             _mapMarker.localPosition = MapPosition(progress.Position);
         else
             _mapMarker.anchoredPosition = _mapPositions[progress.Zone];
+        UpdateSlots(progress.Furthest);
         _party.text = string.Join("     ", heroes.Select(h =>
             h.IsAlive ? $"{h.Name} {h.Hp}/{h.Stats.maxHp}" : $"{h.Name} caído"));
 

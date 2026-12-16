@@ -172,6 +172,10 @@ public class CombatController : MonoBehaviour
         var keyboard = Keyboard.current;
         if (keyboard == null || !CanAct) return;
 
+        // Clic derecho: suelta la habilidad elegida.
+        var mouse = Mouse.current;
+        if (_selected != null && mouse != null && mouse.rightButton.wasPressedThisFrame) Deselect();
+
         var keys = new[] { keyboard.digit1Key, keyboard.digit2Key, keyboard.digit3Key,
                            keyboard.digit4Key, keyboard.digit5Key, keyboard.digit6Key };
         for (int i = 0; i < keys.Length; i++)
@@ -182,6 +186,14 @@ public class CombatController : MonoBehaviour
     {
         if (!CanAct || index >= _actor.Abilities.Count) return;
         var ability = _actor.Abilities[index];
+
+        // Elegir de nuevo la misma habilidad la suelta.
+        if (_selected == ability)
+        {
+            Deselect();
+            return;
+        }
+
         if (!_combat.CanUse(_actor, ability))
         {
             // En recarga no se puede usar, pero sí ver qué hace y cuánto falta.
@@ -192,6 +204,13 @@ public class CombatController : MonoBehaviour
         _selected = ability;
         ClearHover();
         _hud.ShowSelection(ability, _combat.ValidTargets(_actor, ability));
+    }
+
+    private void Deselect()
+    {
+        _selected = null;
+        ClearHover();
+        _hud.ClearSelection();
     }
 
     // Late el objetivo válido que está bajo el mouse.
