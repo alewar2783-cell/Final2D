@@ -271,6 +271,8 @@ public static class IntegrarArte
     {
         if (btn == null) return;
         var im = Img(btn.gameObject, S(normal), true, true);
+        // Los bordes del 9-slice se dibujan a tamaño real (la escena traía 0,5 y deformaba el estado iluminado).
+        im.pixelsPerUnitMultiplier = 1f;
         var b = btn.GetComponent<Button>();
         if (b != null)
         {
