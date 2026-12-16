@@ -81,3 +81,10 @@ La antorcha **ya está**. El panel de combate también, pero hoy tiene 4 espacio
 3. Fondos del Bosque.
 4. Fondos del Bosque Profundo, su enemigo e interactuables.
 5. Efectos, logo, fondo del menú y pantallas finales.
+
+## Pendientes después del testeo general
+
+1. **Rehacer las animaciones de los dos héroes originales y del jefe final.** Las actuales tienen unos seis meses y son bastante básicas. No incluye a los enemigos nuevos.
+2. **Rebalancear a los enemigos para que haya riesgo de perder.** El primero puede seguir siendo fácil, pero en el segundo y el tercero no se sintió el riesgo de morir.
+   - No se tocan las habilidades ni el balance de los héroes.
+   - Se suman habilidades al enemigo que no es el ciervo y al jefe.

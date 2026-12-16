@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -171,7 +170,7 @@ public class CombatHUD : MonoBehaviour
         };
         if (effect != null) parts.Add(effect);
         if (a.accuracyModifier != 0) parts.Add($"Precisión {(a.accuracyModifier > 0 ? "+" : "")}{a.accuracyModifier}");
-        parts.Add(a.cooldown > 0 ? $"Espera {a.cooldown}" : "Sin espera");
+        parts.Add(a.cooldown > 0 ? $"Recarga {a.cooldown}" : "Sin recarga");
         return string.Join("  ·  ", parts);
     }
 
@@ -348,8 +347,8 @@ public class CombatHUD : MonoBehaviour
         if (_hpFill != null) _hpFill.anchorMax = new Vector2((float)c.Hp / c.Stats.maxHp, 1f);
         if (_status != null)
         {
-            string st = Statuses(c).Trim();
-            _status.text = st.Length > 0 ? st.Replace(" ", "  ·  ") : "Sin estados";
+            string st = StatusLine(c);
+            _status.text = st.Length > 0 ? st : "Sin estados";
         }
     }
 
@@ -400,15 +399,27 @@ public class CombatHUD : MonoBehaviour
         Highlight(null);
     }
 
+    // Cada estado con su color, separados por una barra vertical gris.
+    private const string StatusSeparator = " <color=#8A8A8A>|</color> ";
+
+    private static string Tag(string text, string hex) => $"<color=#{hex}>{text}</color>";
+
+    /// <summary>Estados activos en una línea, cada uno de su color y separados por «|».</summary>
+    public static string StatusLine(Combatant c)
+    {
+        if (!c.IsAlive) return "Caído";
+        var parts = new List<string>();
+        if (c.PoisonTurns > 0) parts.Add(Tag("Veneno", "8FD14F"));
+        if (c.StunTurns > 0) parts.Add(Tag("Aturdido", "F2D24B"));
+        if (c.MarkRounds > 0) parts.Add(Tag("Marcado", "E5584F"));
+        if (c.BuffRounds > 0) parts.Add(Tag("Mejorado", "F29A3C"));
+        if (c.Guarding) parts.Add(Tag("Guardia", "6FB7E9"));
+        return string.Join(StatusSeparator, parts);
+    }
+
     private static string Statuses(Combatant c)
     {
-        var text = new StringBuilder();
-        if (!c.IsAlive) return "\nCaído";
-        if (c.PoisonTurns > 0) text.Append(" Veneno");
-        if (c.StunTurns > 0) text.Append(" Aturdido");
-        if (c.MarkRounds > 0) text.Append(" Marcado");
-        if (c.BuffRounds > 0) text.Append(" Mejorado");
-        if (c.Guarding) text.Append(" Guardia");
-        return text.Length > 0 ? "\n" + text.ToString().Trim() : string.Empty;
+        string line = StatusLine(c);
+        return line.Length > 0 ? "\n" + line : string.Empty;
     }
 }

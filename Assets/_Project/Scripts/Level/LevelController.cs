@@ -106,8 +106,11 @@ public class LevelController : MonoBehaviour
         for (int i = 0; i < _heroViews.Length; i++)
         {
             Vector3 position = _heroViews[i].Position + Vector3.right * moved;
-            position.y = _baseY[i] + Mathf.Abs(Mathf.Sin(_bob + i)) * (moved != 0f ? 0.12f : 0f);
+            // Con clip de caminar el balanceo lo hace la animación; sin él, un rebote provisorio.
+            bool bounce = moved != 0f && !_heroViews[i].HasWalk;
+            position.y = _baseY[i] + Mathf.Abs(Mathf.Sin(_bob + i)) * (bounce ? 0.12f : 0f);
             _heroViews[i].Position = position;
+            _heroViews[i].SetWalking(moved != 0f);
         }
 
         if (_progress.Zone != zone)
@@ -129,6 +132,7 @@ public class LevelController : MonoBehaviour
             var position = _heroViews[i].Position;
             position.y = _baseY[i];
             _heroViews[i].Position = position;
+            _heroViews[i].SetWalking(false);
         }
 
         var enemies = Spawn(point);

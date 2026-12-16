@@ -48,6 +48,7 @@ public class CombatantView : MonoBehaviour
     private Color[] _colors;
     private Material[] _materials;
     private bool _down;
+    private bool _walking;
     private Color _downColor = Color.white;
 
     // Capas que se suman a la posición y escala de reposo.
@@ -144,6 +145,7 @@ public class CombatantView : MonoBehaviour
     /// <summary>Los animators sin reposo quedan quietos en su pose original.</summary>
     public void PlayIdle()
     {
+        _walking = false;
         if (_down) return;
         foreach (var animator in _animators)
         {
@@ -159,12 +161,26 @@ public class CombatantView : MonoBehaviour
 
     public void PlayAction(string state)
     {
+        if (_data == null || state != _data.walkState) _walking = false;
         foreach (var animator in _animators)
         {
             if (!HasState(animator, state)) continue;
             animator.enabled = true;
             animator.Play(state, 0, 0f);
         }
+    }
+
+    /// <summary>¿El rig tiene clip de caminar? Si no, el nivel lo balancea por código.</summary>
+    public bool HasWalk => _data != null && HasAnyState(_data.walkState);
+
+    /// <summary>Caminar o volver al reposo. No reinicia el clip si ya estaba caminando.</summary>
+    public void SetWalking(bool walking)
+    {
+        if (_down || _walking == walking) return;
+        if (!walking) { PlayIdle(); return; }
+        if (!HasWalk) return;
+        PlayAction(_data.walkState);
+        _walking = true;
     }
 
     /// <summary>¿Algún animator del rig tiene este estado?</summary>
@@ -306,6 +322,7 @@ public class CombatantView : MonoBehaviour
     {
         if (_down == down) return;
         _down = down;
+        _walking = false;
         _hovered = false;
         _active = false;
         if (_deathRoutine != null) StopCoroutine(_deathRoutine);

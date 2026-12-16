@@ -23,4 +23,4 @@ MonoBehaviour:
     duration: 2
     cooldown: 3
   icon: {fileID: 21300000, guid: 3b8bbe9ee7656124db74ccfa13beac29, type: 3}
-  animationState: Jugador1_Attack
+  animationState: Mangual_Grito

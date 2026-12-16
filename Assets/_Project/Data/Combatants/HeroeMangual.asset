@@ -32,5 +32,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2b6e08875f3acb54785f88e7ac8ec107, type: 2}
   prefab: {fileID: 0}
   idleState: Animacion_Idle_Jugador1
+  walkState: Caminar
   hurtState: Danio
   deathState: Muerte

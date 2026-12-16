@@ -23,4 +23,4 @@ MonoBehaviour:
     duration: 0
     cooldown: 2
   icon: {fileID: 0}
-  animationState: EnemigoDj_Attack
+  animationState: Demonio_Barrido
