@@ -5,6 +5,12 @@ using UnityEngine;
 public class CombatantData : ScriptableObject
 {
     public string displayName;
+
+    [Tooltip("Línea bajo el nombre en el panel de combate (por ejemplo, «Héroe del arpón»).")]
+    public string subtitle;
+
+    [Tooltip("Retrato para el panel de combate. Si falta, el marco queda vacío.")]
+    public Sprite portrait;
     public Stats stats = new Stats();
     public AbilityData[] abilities;
 

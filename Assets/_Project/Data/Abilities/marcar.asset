@@ -22,5 +22,5 @@ MonoBehaviour:
     amount: 0
     duration: 3
     cooldown: 2
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: b0a31e4f70273ba4198d7057dbdc1590, type: 3}
   animationState: Jugador2_Attack

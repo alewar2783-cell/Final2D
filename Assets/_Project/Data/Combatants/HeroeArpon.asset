@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: HeroeArpon
   m_EditorClassIdentifier: FinalDiseno2D::CombatantData
   displayName: Arponero
+  subtitle: "H\xE9roe del arp\xF3n"
+  portrait: {fileID: 21300000, guid: bd423d9dd4f9ad641bf41d7e950f6634, type: 3}
   stats:
     maxHp: 40
     speed: 6
@@ -28,4 +30,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b1bf7a00a8a6d4e4ea7084133bafd8d3, type: 2}
   - {fileID: 11400000, guid: 4c171a2d32bca8440a7e2bd49032f95b, type: 2}
   - {fileID: 11400000, guid: dd95387bc814db541abd29f8645481c3, type: 2}
+  prefab: {fileID: 0}
   idleState: Animacion_Idle_Jugador2 0
+  hurtState: Danio
+  deathState: Muerte

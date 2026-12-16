@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: HeroeMangual
   m_EditorClassIdentifier: FinalDiseno2D::CombatantData
   displayName: Mangual
+  subtitle: "H\xE9roe del mangual"
+  portrait: {fileID: 21300000, guid: 1e88a39aa40c1fc438e3b35e1a3e9a43, type: 3}
   stats:
     maxHp: 55
     speed: 3
@@ -28,4 +30,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: dec4d242b06fc6449ac40efb3ab54b1c, type: 2}
   - {fileID: 11400000, guid: 15cf581a92462c44f89d0fbab7d73b3a, type: 2}
   - {fileID: 11400000, guid: 2b6e08875f3acb54785f88e7ac8ec107, type: 2}
+  prefab: {fileID: 0}
   idleState: Animacion_Idle_Jugador1
+  hurtState: Danio
+  deathState: Muerte

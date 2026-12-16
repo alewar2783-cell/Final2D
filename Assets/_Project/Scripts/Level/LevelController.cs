@@ -22,6 +22,8 @@ public class LevelController : MonoBehaviour
     [Header("Puntos (los objetos van en el mismo orden; vacío en las peleas)")]
     [SerializeField] private LevelPoint[] _points;
     [SerializeField] private SpriteRenderer[] _pointObjects;
+    [Tooltip("Sprite de cada objeto ya usado (cofre abierto, fogata encendida). Si falta, se oscurece.")]
+    [SerializeField] private Sprite[] _usedSprites;
 
     private LevelProgress _progress;
     private List<Combatant> _heroes;
@@ -215,7 +217,12 @@ public class LevelController : MonoBehaviour
 
         for (int i = 0; i < _points.Length; i++)
             if (i < _pointObjects.Length && _pointObjects[i] != null && _progress.IsResolved(_points[i]))
-                _pointObjects[i].color = new Color(0.3f, 0.3f, 0.3f, 1f);
+            {
+                if (_usedSprites != null && i < _usedSprites.Length && _usedSprites[i] != null)
+                    _pointObjects[i].sprite = _usedSprites[i];
+                else
+                    _pointObjects[i].color = new Color(0.3f, 0.3f, 0.3f, 1f);
+            }
 
         _hud.Show(_progress, _progress.Usable(_useRange), _heroes);
     }

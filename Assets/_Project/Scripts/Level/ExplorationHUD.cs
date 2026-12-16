@@ -24,6 +24,14 @@ public class ExplorationHUD : MonoBehaviour
     [SerializeField] private RectTransform _mapMarker;
     [SerializeField] private Vector2[] _mapPositions;
 
+    [Header("Mapa por casillas (opcional: si está, reemplaza las posiciones por zona)")]
+    [Tooltip("Casillas del minimapa, en el orden del recorrido.")]
+    [SerializeField] private RectTransform[] _mapSlots;
+    [Tooltip("Posición en el mundo (x) de cada casilla.")]
+    [SerializeField] private float[] _mapSlotX;
+    [Tooltip("Si está, la antorcha muestra solo el número.")]
+    [SerializeField] private bool _torchNumberOnly;
+
     private Coroutine _messageRoutine;
 
     public event Action Interact;
@@ -39,9 +47,12 @@ public class ExplorationHUD : MonoBehaviour
     {
         SetExploring(true);
         _zone.text = ZoneName(progress.Zone);
-        _torch.text = $"Antorcha {Mathf.CeilToInt(progress.Torch)}";
+        _torch.text = _torchNumberOnly ? $"{Mathf.CeilToInt(progress.Torch)}" : $"Antorcha {Mathf.CeilToInt(progress.Torch)}";
         _torchBar.localScale = new Vector3(progress.Torch / 100f, 1f, 1f);
-        _mapMarker.anchoredPosition = _mapPositions[progress.Zone];
+        if (_mapSlots != null && _mapSlots.Length > 1 && _mapSlotX != null && _mapSlotX.Length == _mapSlots.Length)
+            _mapMarker.localPosition = MapPosition(progress.Position);
+        else
+            _mapMarker.anchoredPosition = _mapPositions[progress.Zone];
         _party.text = string.Join("     ", heroes.Select(h =>
             h.IsAlive ? $"{h.Name} {h.Hp}/{h.Stats.maxHp}" : $"{h.Name} caído"));
 
@@ -49,6 +60,23 @@ public class ExplorationHUD : MonoBehaviour
         if (usable != null)
             _interactLabel.text = "E · " + (usable.kind == PointKind.Chest ? "Abrir cofre"
                 : usable.kind == PointKind.Altar ? "Usar altar" : "Encender fogata");
+    }
+
+    /// <summary>Ubica el marcador entre las casillas según cuánto avanzó el grupo.</summary>
+    private Vector2 MapPosition(float x)
+    {
+        // Posición local: las casillas y el marcador comparten el mismo padre.
+        Vector2 P(int i) => _mapSlots[i].localPosition;
+        // Antes de la primera casilla: entra desde el pasillo de la izquierda.
+        if (x <= _mapSlotX[0])
+        {
+            Vector2 start = P(0) - (P(1) - P(0)) * 0.5f;
+            return Vector2.Lerp(start, P(0), _mapSlotX[0] > 0f ? x / _mapSlotX[0] : 1f);
+        }
+        for (int i = 1; i < _mapSlots.Length; i++)
+            if (x <= _mapSlotX[i])
+                return Vector2.Lerp(P(i - 1), P(i), Mathf.InverseLerp(_mapSlotX[i - 1], _mapSlotX[i], x));
+        return P(_mapSlots.Length - 1);
     }
 
     /// <summary>Oculta lo que no va durante una pelea.</summary>

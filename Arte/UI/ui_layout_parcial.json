@@ -1,0 +1,11 @@
+{
+"UI/HUD/Panel":{"doc":[1920,1080],"b":[0,631,1920,1080],"full":true},
+"UI/HUD/Estadisticas":{"doc":[1920,1080],"b":[690,718,1002,900],"full":false},
+"UI/HUD/Mapa_Seleccion":{"doc":[1920,1080],"b":[1061,907,1175,1021],"full":false},
+"UI/HUD/Habilidad_Seleccion":{"doc":[1920,1080],"b":[27,899,189,1061],"full":false},
+"UI/HUD/Habilidad_Oscurecido":{"doc":[1920,1080],"b":[606,926,714,1034],"full":false},
+"UI/HUD/Boton_Chico":{"doc":[1920,1080],"b":[871,955,1013,1029],"full":false},
+"UI/HUD/Ronda":{"doc":[1920,1080],"b":[15,15,295,115],"full":false},
+"UI/HUD/Antorcha":{"doc":[1920,1080],"b":[508,0,1412,192],"full":false},
+"UI/HUD/Antorcha_Nivel":{"doc":[1920,1080],"b":[649,37,1271,69],"full":false}
+}
