@@ -183,6 +183,9 @@ public static class RigPorPartes
         go.name = name;
         go.transform.localPosition = position;
         go.transform.localScale = new Vector3(scale, scale, 1f);
+        // Los personajes se dibujan desde el orden 300, por delante del escenario (igual que los héroes).
+        foreach (var sr in go.GetComponentsInChildren<SpriteRenderer>(true))
+            if (sr.sortingOrder < 300) sr.sortingOrder += 300;
 
         var animator = go.AddComponent<Animator>();
         animator.runtimeAnimatorController = controller;

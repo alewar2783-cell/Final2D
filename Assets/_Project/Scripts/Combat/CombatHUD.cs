@@ -48,6 +48,8 @@ public class CombatHUD : MonoBehaviour
     [SerializeField] private float _ringWidth = 1.15f;
     [Tooltip("Distancia de la barra de vida debajo de los pies, en píxeles del canvas.")]
     [SerializeField] private float _barGap = 14f;
+    [Tooltip("Altura mínima de las barras de vida sobre el borde inferior, en píxeles del canvas (para que no tapen el panel). 0 = sin límite.")]
+    [SerializeField] private float _barMinY = 0f;
 
     private Combatant _actor;
 
@@ -213,7 +215,8 @@ public class CombatHUD : MonoBehaviour
             var target = (RectTransform)_targets[i].transform;
             Place(target, rect.center);
             target.sizeDelta = ToCanvas(rect.size);
-            Place(_bars[i], new Vector2(rect.center.x, rect.yMin));
+            float minY = _barMinY * GetComponentInParent<Canvas>().rootCanvas.scaleFactor;
+            Place(_bars[i], new Vector2(rect.center.x, Mathf.Max(rect.yMin, minY)));
             _bars[i].anchoredPosition += Vector2.down * _barGap;
         }
         PlaceMarker();
@@ -334,7 +337,7 @@ public class CombatHUD : MonoBehaviour
             _statValues[3].text = $"{s.protection}";
             _statValues[4].text = $"{s.speed}";
         }
-        if (_abilityName != null) _abilityName.text = actor.IsHero ? actor.Name : $"Turno de {actor.Name}";
+        if (_abilityName != null) _abilityName.text = actor.IsHero ? "Tu turno" : $"Turno de {actor.Name}";
         if (_abilityTarget != null) _abilityTarget.text = string.Empty;
         if (_targetPortrait != null) _targetPortrait.gameObject.SetActive(false);
         ShowHp(actor);

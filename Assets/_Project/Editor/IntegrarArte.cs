@@ -186,6 +186,13 @@ public static class IntegrarArte
         Derrota(c.Find("Panel_GameOver"));
         Victoria(c.Find("Panel_GameWin"));
         Objetos(scene);
+        OrdenEnemigos();
+
+        // UI_Canvas es una instancia de prefab: sin esto, los cambios hechos por código no se guardan como overrides.
+        foreach (var root in scene.GetRootGameObjects())
+            foreach (var comp in root.GetComponentsInChildren<Component>(true))
+                if (comp != null && PrefabUtility.IsPartOfPrefabInstance(comp))
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(comp);
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
@@ -500,6 +507,7 @@ public static class IntegrarArte
         }
         Lista(so, "_targetRings", aros);
         so.FindProperty("_barGap").floatValue = 34f;
+        so.FindProperty("_barMinY").floatValue = 480f;
 
         var marker = hud.Find("Turn_Marker");
         Img(marker.gameObject, S("UI/Marcador_Turno"));
@@ -581,8 +589,9 @@ public static class IntegrarArte
         Txt(party.gameObject, _cinzel, 30, Crema, TextAlignmentOptions.Left, true, FontStyles.Bold);
 
         var msg = hud.Find("Txt_Message");
-        Px(msg, 1067, 720, 1880, 834);
-        Txt(msg.gameObject, _lora, 27, Texto, TextAlignmentOptions.Left);
+        // Los anuncios (zona, cofre, altar) van como cartel arriba, debajo de la antorcha.
+        Px(msg, 360, 104, 1560, 170);
+        Txt(msg.gameObject, _cinzel, 36, Crema, TextAlignmentOptions.Center, true, FontStyles.Bold);
 
         var interact = hud.Find("Btn_Interact");
         Px(interact, 52, 918, 600, 1046);
@@ -724,6 +733,20 @@ public static class IntegrarArte
         BotonPx(p.Find("Btn_Menu"), "Volver al Menú", 709, 759, 1211, 871);
     }
 
+    // Los enemigos riggeados por partes deben dibujarse delante del escenario, como los héroes (orden 300+).
+    static void OrdenEnemigos()
+    {
+        foreach (var path in new[] { "Assets/_Project/Prefabs/Enemies/CiervoHueco.prefab", "Assets/_Project/Prefabs/Enemies/Planidera.prefab" })
+        {
+            var root = PrefabUtility.LoadPrefabContents(path);
+            bool changed = false;
+            foreach (var sr in root.GetComponentsInChildren<SpriteRenderer>(true))
+                if (sr.sortingOrder < 300) { sr.sortingOrder += 300; changed = true; }
+            if (changed) PrefabUtility.SaveAsPrefabAsset(root, path);
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
     // ---------------------------------------------------------------- objetos del nivel
     static void Objetos(Scene scene)
     {
@@ -750,6 +773,7 @@ public static class IntegrarArte
             if (antes == null) continue;
             sr.sprite = S("Objetos/" + antes);
             sr.color = Color.white;
+            sr.sortingOrder = 250;
             sr.transform.localScale = Vector3.one * 0.85f;
             var pos = sr.transform.position;
             sr.transform.position = new Vector3(pos.x, -0.5f, pos.z);
