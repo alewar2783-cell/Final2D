@@ -34,7 +34,9 @@ public static class EnemyAI
         // Las habilidades de varios objetivos o de sí mismo no necesitan elegir.
         if (ability.target != TargetKind.OneEnemy && ability.target != TargetKind.OneAlly) return null;
         var targets = TargetsFor(combat, actor, ability);
-        return targets[Pick(combat, targets.Count)];
+        // Si todos ya tienen el estado y es su único ataque, igual ataca a alguien.
+        if (targets.Count == 0) targets = combat.ValidTargets(actor, ability);
+        return targets.Count == 0 ? null : targets[Pick(combat, targets.Count)];
     }
 
     // No malgasta un estado en quien ya lo tiene, salvo que no quede otro.

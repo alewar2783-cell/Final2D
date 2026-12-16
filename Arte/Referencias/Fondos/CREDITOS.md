@@ -35,3 +35,7 @@ Fotos de Wikimedia Commons para que la ilustradora las use como **referencia de 
 | `cripta_04_boveda_de_piedra.jpg` | [Krypta Calella di Sant'Antonino P1259184 HDR 3 EV.jpg](https://commons.wikimedia.org/wiki/File:Krypta_Calella_di_Sant'Antonino_P1259184_HDR_3_EV.jpg) | Schoschi | CC BY 4.0 | Cámara de arenisca con ventanitas. |
 | `cripta_05_tunel_de_ladrillo.jpg` | [Basilica of the National Shrine of the Assumption of the Blessed Virgin Mary 7 - Sarah Stierch.jpg](https://commons.wikimedia.org/wiki/File:Basilica_of_the_National_Shrine_of_the_Assumption_of_the_Blessed_Virgin_Mary_7_-_Sarah_Stierch.jpg) | Sarah Stierch | CC BY 4.0 | Túnel de ladrillo con luz cálida al fondo. |
 | `cripta_06_pasillo_con_nichos.jpg` | [Crypt at Sevenhill.JPG](https://commons.wikimedia.org/wiki/File:Crypt_at_Sevenhill.JPG) | Marionlad | CC BY-SA 3.0 | Pasillo con nichos y lápidas. |
+
+## Fondos provisorios usados dentro del juego
+
+Para probar la transición a las salas de pelea, `Assets/_Project/Sprites/Salas/` tiene tres de estas fotos como fondo **provisorio**: `Sala_Bosque` = `bosque_03_pinos_en_niebla`, `Sala_BosqueProfundo` = `profundo_01_pinos_altos_oscuros` y `Sala_Cripta` = `cripta_04_boveda_de_piedra`. Mientras estén en el juego hay que acreditar a sus autores (ver las tablas de arriba, todas piden crédito). Se reemplazan por el arte de la ilustradora y se borran.
