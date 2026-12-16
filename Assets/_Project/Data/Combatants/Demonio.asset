@@ -16,13 +16,16 @@ MonoBehaviour:
   subtitle: "Se\xF1or de la Cripta"
   portrait: {fileID: 21300000, guid: 2c55d991c1d9b39458b6020d18be50e8, type: 3}
   stats:
-    maxHp: 190
+    maxHp: 170
     speed: 5
     accuracy: 90
     crit: 10
     damageMin: 10
     damageMax: 16
     protection: 10
+    poisonResist: 20
+    stunResist: 25
+    markResist: 20
   abilities:
   - {fileID: 11400000, guid: 5c0fbbc7c2c0e5044a45674826742a11, type: 2}
   - {fileID: 11400000, guid: 6b61d40e924fb6b41920604953501e9f, type: 2}
@@ -31,5 +34,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 649e96db964e0cd4d8215f713340b511, type: 2}
   prefab: {fileID: 9219545947478529992, guid: d25f30d616663394aaa7cc5e6c72dc98, type: 3}
   idleState: Animacion_Idle_Enemigo
+  walkState: Caminar
   hurtState: Danio
   deathState: Muerte

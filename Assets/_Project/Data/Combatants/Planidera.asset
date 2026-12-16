@@ -23,11 +23,15 @@ MonoBehaviour:
     damageMin: 7
     damageMax: 12
     protection: 0
+    poisonResist: 50
+    stunResist: 0
+    markResist: 0
   abilities:
   - {fileID: 11400000, guid: a6a2742faa448ca4fa548106a1d25a0c, type: 2}
   - {fileID: 11400000, guid: b4f4bfa3e33074c4699814733e4adb06, type: 2}
   - {fileID: 11400000, guid: fe506e0c62ae8e54eb48a37c7723bce6, type: 2}
   prefab: {fileID: 8731215928877525938, guid: 85c2ad7e918715648b8c506b2308804b, type: 3}
   idleState: Idle
+  walkState: Caminar
   hurtState: Danio
   deathState: Muerte

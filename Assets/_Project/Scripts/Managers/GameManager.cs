@@ -232,6 +232,7 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void StartNewGame()
     {
+        Bestiary.Clear();
         // Establecer el modo Normal antes de recargar la escena para que
         // OnSceneLoaded pueda disparar la generación procedural correctamente.
         CurrentMode = GameMode.Normal;

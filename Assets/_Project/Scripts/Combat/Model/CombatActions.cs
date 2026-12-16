@@ -11,8 +11,12 @@ public readonly struct Hit
     public readonly bool Missed;
     public readonly bool Crit;
 
-    public Hit(Combatant target, int damage = 0, int healed = 0, bool missed = false, bool crit = false)
+    /// <summary>El objetivo resistió el estado (veneno, aturdimiento o marca) que traía la habilidad.</summary>
+    public readonly bool Resisted;
+
+    public Hit(Combatant target, int damage = 0, int healed = 0, bool missed = false, bool crit = false, bool resisted = false)
     {
+        Resisted = resisted;
         Target = target;
         Damage = damage;
         Healed = healed;
@@ -71,7 +75,7 @@ public partial class Combat
     private Hit Apply(Combatant actor, Ability ability, Combatant target)
     {
         int damage = 0, healed = 0;
-        bool crit = false;
+        bool crit = false, resisted = false;
 
         if (ability.IsHostile && ability.damageMultiplier > 0f)
         {
@@ -79,6 +83,12 @@ public partial class Combat
             if (Roll() >= chance / 100f) return new Hit(target, missed: true);
             damage = RollDamage(actor, ability, target, out crit);
             target.TakeDamage(damage);
+        }
+
+        if (Resists(target, ability.effect))
+        {
+            resisted = true;
+            return new Hit(target, damage, healed, crit: crit, resisted: true);
         }
 
         switch (ability.effect)
@@ -99,7 +109,20 @@ public partial class Combat
                 break;
         }
 
-        return new Hit(target, damage, healed, crit: crit);
+        return new Hit(target, damage, healed, crit: crit, resisted: resisted);
+    }
+
+    // Solo tira el dado si el objetivo tiene alguna resistencia: sin ella nada cambia.
+    private bool Resists(Combatant target, EffectKind effect)
+    {
+        int resist = effect switch
+        {
+            EffectKind.Poison => target.Stats.poisonResist,
+            EffectKind.Stun => target.Stats.stunResist,
+            EffectKind.Mark => target.Stats.markResist,
+            _ => 0,
+        };
+        return resist > 0 && Roll() < resist / 100f;
     }
 
     private int RollDamage(Combatant actor, Ability ability, Combatant target, out bool crit)

@@ -12,7 +12,7 @@ using UnityEngine;
 /// jugador de criterio razonable y muestra cuánto gana el grupo. Los héroes salen de los assets reales;
 /// los enemigos se pueden probar con variantes escritas en un archivo de texto.
 /// Formato de cada línea: nombre|P|stats|habilidades|B|stats|habilidades
-///   stats: vida,velocidad,precisión,crítico,dañoMin,dañoMax,protección
+///   stats: vida,velocidad,precisión,crítico,dañoMin,dañoMax,protección[,resisteVeneno,resisteAturdir,resisteMarca]
 ///   habilidades (separadas por ;): id:objetivo:multiplicador:efecto:cantidad:duración:recarga:precisión
 /// </summary>
 public static class BalanceSimulator
@@ -61,6 +61,7 @@ public static class BalanceSimulator
         {
             maxHp = s[0], speed = s[1], accuracy = s[2], crit = s[3],
             damageMin = s[4], damageMax = s[5], protection = s[6],
+            poisonResist = s.Length > 7 ? s[7] : 0, stunResist = s.Length > 8 ? s[8] : 0, markResist = s.Length > 9 ? s[9] : 0,
         }, list);
     }
 

@@ -128,6 +128,8 @@ public class CombatController : MonoBehaviour
                 (ability, target) = EnemyAI.Choose(_combat, _actor);
             }
 
+            // Lo que el enemigo hace queda anotado: en su ficha deja de verse «???».
+            if (!_actor.IsHero) Bestiary.Learn(_actor.Name, ability.id);
             var hits = _combat.Use(_actor, ability, target);
             _hud.ClearTurn();
             ClearHover();
@@ -180,7 +182,12 @@ public class CombatController : MonoBehaviour
     {
         if (!CanAct || index >= _actor.Abilities.Count) return;
         var ability = _actor.Abilities[index];
-        if (!_combat.CanUse(_actor, ability)) return;
+        if (!_combat.CanUse(_actor, ability))
+        {
+            // En recarga no se puede usar, pero sí ver qué hace y cuánto falta.
+            _hud.ShowSkillInfo(_actor, ability);
+            return;
+        }
 
         _selected = ability;
         ClearHover();
