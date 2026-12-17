@@ -23,8 +23,8 @@ Las animaciones se hacen en Unity con huesos: **no hace falta dibujar cuadro por
 |---|---|---|
 | Héroe del arpón | 600×600 | Ya está (revisar capas) |
 | Héroe del mangual | 600×600 | Ya está (revisar capas) |
-| Piezas alternativas por héroe para sus 6 habilidades (mano abierta, arma en otra posición, frasco, etc.) | mismo lienzo | Falta |
-| Enemigo del Bosque Profundo | 700×700 | Falta |
+| Piezas alternativas por héroe para sus 6 habilidades (mano abierta, arma en otra posición, frasco, etc.). **Arponera: que se vea cómo lanza la poción** en *Veneno* y en la explosiva (daño a todos): brazo en pose de lanzamiento y el frasco en la mano | mismo lienzo | Falta |
+| La Plañidera (enemigo del Bosque Profundo), rediseño con guadaña y farol: piezas entregadas en `Arte/Enemigos/Planidera_v2/`. Falta armar el PSD (capas `Vestido`, `Capucha`, `Guadana`, `Farol`; **la guadaña va detrás del vestido**) y exportar el `.psb`. Detalle en `docs/HANDOFF_PLANIDERA_V2.md` | 1500×2000 (recortar) | Piezas listas, falta PSB |
 | Jefe: demonio alado | 2000×2200 | Ya está |
 
 Animaciones previstas (referencia, se hacen en Unity): héroes con reposo, caminar, 6 habilidades, recibir daño y muerte; enemigos con reposo, ataque, recibir daño y muerte.
@@ -35,12 +35,14 @@ Cada zona se arma en capas para dar profundidad al caminar. Todas deben **repeti
 
 | Capa | Tamaño | Bosque | Bosque Profundo | Cripta |
 |---|---|---|---|---|
-| Cielo / fondo lejano | 1920×1080 | Falta | Falta | Ya está (pared) |
-| Plano medio (árboles, columnas), transparente | 1920×1080 | Falta | Falta | Falta (opcional) |
-| Suelo, transparente | 1920×340 | Falta | Falta | Ya está |
-| Primer plano (ramas, rocas, cadenas), transparente | 1920×1080 | Falta | Falta | Falta (opcional) |
+| Cielo / fondo lejano | 1920×1080 | Ya está | Ya está | Ya está (pared) |
+| Plano medio (árboles, columnas), transparente | 1920×1080 | Ya está | Ya está | Falta (opcional) |
+| Suelo, transparente | 1920×340 | Ya está | Ya está | Ya está |
+| Primer plano (ramas, rocas, cadenas), transparente | 1920×1080 | Ya está | Ya está | Falta (opcional) |
 
-Además: 2 transiciones (Bosque → Bosque Profundo y Bosque Profundo → entrada de la Cripta), 1920×1080.
+Además: 2 transiciones (Bosque → Bosque Profundo y Bosque Profundo → entrada de la Cripta), 1920×1080. Hay una (`Transicion.png`); falta confirmar cuál es y hacer la otra.
+
+**Fondos de las salas de pelea:** hoy son fotos provisorias (ver referencias abajo). Hay que reemplazarlas por arte propio.
 
 ### Referencias para los fondos
 
@@ -54,13 +56,13 @@ Las fotos de referencia están en `Arte/Referencias/Fondos/` (una subcarpeta por
 
 | Asset | Estados | Tamaño aprox. |
 |---|---|---|
-| Cofre (curación) | cerrado, abierto | 250×250 |
-| Altar (mejora con riesgo) | activo, usado | 300×400 |
-| Fogata antes del jefe | apagada, encendida (el fuego actual sirve) | 300×250 |
+| Cofre (curación) | cerrado, abierto (ya está) | 250×250 |
+| Altar (mejora con riesgo) | activo, usado (ya está) | 300×400 |
+| Fogata antes del jefe | apagada, encendida (ya está) | 300×250 |
 
 ## 4. Efectos (PNG sueltos o en tira horizontal)
 
-Corte, golpe contundente, estocada o proyectil, veneno, explosión, marca sobre el enemigo, curación, mejora (buff), escudo, aturdimiento, y chispa o sangre de impacto. Entre 256×256 y 512×512 cada uno.
+**Falta todo.** Corte, golpe contundente, estocada o proyectil, veneno, explosión, marca sobre el enemigo, curación, mejora (buff), escudo, aturdimiento, y chispa o sangre de impacto. Entre 256×256 y 512×512 cada uno. Para la arponera, incluir el **frasco volando** de las pociones de veneno y explosiva.
 
 ## 5. Interfaz
 
@@ -80,19 +82,19 @@ Corte, golpe contundente, estocada o proyectil, veneno, explosión, marca sobre 
 | Pantallas de victoria y derrota | 2 | 1920×1080 |
 | Imágenes para el tutorial (opcional) | 3 | 800×450 |
 
-La antorcha **ya está**. El panel de combate también, pero hoy tiene 4 espacios de habilidad: **hay que ampliarlo a 6**.
+**Ya está en el proyecto** (falta revisar): iconos de habilidad de los 2 héroes (12), retratos, barra de vida, botones, panel, deslizador y casilla, logo, fondo del menú, iconos del mapa, marcadores, pantallas de victoria y derrota, antorcha y panel de combate.
+
+**Falta:** retrato del enemigo de 128×128 (el de la Plañidera), imágenes del tutorial (opcional) y confirmar que el panel de combate tenga **6 espacios de habilidad**.
 
 ## Orden de entrega sugerido
 
-1. Capas revisadas de los 2 héroes y piezas para sus habilidades.
-2. Panel de combate con 6 espacios, iconos de habilidad, botones y panel.
-3. Fondos del Bosque.
-4. Fondos del Bosque Profundo, su enemigo e interactuables.
-5. Efectos, logo, fondo del menú y pantallas finales.
+1. Plañidera v2: armar el PSD y exportar el `.psb`.
+2. Piezas alternativas de los héroes para sus habilidades (empezando por el lanzamiento de pociones de la arponera).
+3. Fondos finales de las salas de pelea (niebla en Bosque y Bosque Profundo).
+4. Efectos de habilidad.
+5. Segunda transición, retrato de la Plañidera y revisión del panel de combate con 6 espacios.
 
-## Pendientes después del testeo general
+## Ya hecho por código (antes figuraba como pendiente)
 
-1. **Rehacer las animaciones de los dos héroes originales y del jefe final.** Las actuales tienen unos seis meses y son bastante básicas. No incluye a los enemigos nuevos.
-2. **Rebalancear a los enemigos para que haya riesgo de perder.** El primero puede seguir siendo fácil, pero en el segundo y el tercero no se sintió el riesgo de morir.
-   - No se tocan las habilidades ni el balance de los héroes.
-   - Se suman habilidades al enemigo que no es el ciervo y al jefe.
+- Animaciones de los dos héroes originales y del jefe final rehechas.
+- Enemigos rebalanceados (el segundo y el tercero ahora tienen riesgo de perder) y con habilidades nuevas.

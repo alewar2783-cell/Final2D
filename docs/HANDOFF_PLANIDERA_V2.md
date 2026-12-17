@@ -16,7 +16,7 @@ Piezas entregadas, en `Arte/Enemigos/Planidera_v2/` (PNG con transparencia, **15
 | `04_Farol_y_brazo.png` | Farol con la mano que lo sostiene y la manga |
 | `Planidera_v2_ensamblada_prueba.png` | Las cuatro apiladas, solo para ver el resultado. No va al juego |
 
-Orden de apilado de la imagen de prueba (de atrás hacia adelante): vestido, capucha, guadaña, farol. Se ve bien, pero falta confirmar con Tamara si la guadaña va delante o detrás del vestido.
+**Orden de apilado decidido (de atrás hacia adelante): guadaña, vestido, capucha, farol.** La guadaña va detrás del vestido; la imagen de prueba ya está armada así.
 
 ## Qué hay que hacer
 
@@ -50,5 +50,5 @@ El script actual arma 6 huesos para las capas viejas (`Piernas`, `Torso`, `Cabez
 - Borrar `Arte/Enemigos/Planidera_v2/Planidera_v2_ensamblada_prueba.png` si el PSD final la reemplaza.
 
 ## Pendiente de decidir
-- ¿Guadaña delante o detrás del vestido? (afecta el orden de capas del rig).
+- (Resuelto) La guadaña va detrás del vestido.
 - ¿Se aprovecha la guadaña para una habilidad nueva de la Plañidera o se mantienen `Lamento` y `Mirada Vacía`? Por ahora **no se cambia nada del combate**.
