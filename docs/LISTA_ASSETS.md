@@ -42,6 +42,14 @@ Cada zona se arma en capas para dar profundidad al caminar. Todas deben **repeti
 
 Además: 2 transiciones (Bosque → Bosque Profundo y Bosque Profundo → entrada de la Cripta), 1920×1080.
 
+### Referencias para los fondos
+
+Las fotos de referencia están en `Arte/Referencias/Fondos/` (una subcarpeta por zona; cada una con su `CREDITOS.md`).
+
+- **Bosque y Bosque Profundo:** la idea principal son las **zonas con niebla**: troncos y pinos que se pierden en la bruma, con la profundidad marcada por capas más claras y desvaídas hacia el fondo. En el Bosque Profundo la niebla es más espesa y el follaje más oscuro y cerrado.
+- **Cripta:** ya está bien encaminada y **no necesita referencia nueva**, pero las fotos de `Cripta/` se conservan por si más adelante hacen falta.
+- Los fondos que hoy se ven en el juego (`Assets/_Project/Sprites/Salas/`) son provisorios y salen de estas fotos. Si se usan en la versión final, hay que dar crédito al autor (ver `CREDITOS.md`).
+
 ## 3. Objetos interactuables
 
 | Asset | Estados | Tamaño aprox. |
