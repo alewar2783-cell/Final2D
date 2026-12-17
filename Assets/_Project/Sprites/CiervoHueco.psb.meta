@@ -110,7 +110,7 @@ ScriptedImporter:
     spriteID: 3ab2db393eb2447459d3a359c1dd5d5b
     spriteBone:
     - name: H_Musgo_2
-      guid: 9ebe489f0de08f848982de73a7f386e3
+      guid: d55b29e3acfa1614cb234c0dafdf5d75
       position: {x: 34.399994, y: 65, z: 0}
       rotation: {x: 0, y: 0, z: -0.77958447, w: 0.6262971}
       length: 29.69781
@@ -185,7 +185,7 @@ ScriptedImporter:
     spriteID: 00d12a10a51761841a53a00aba982792
     spriteBone:
     - name: H_Musgo_1
-      guid: 7be5f73583ab9244c98bead94b22a2fb
+      guid: 0825117100df5264e819430ca29e662d
       position: {x: 23.799988, y: 48.700012, z: 0}
       rotation: {x: 0, y: 0, z: -0.3627548, w: 0.93188465}
       length: 24.700827
@@ -260,7 +260,7 @@ ScriptedImporter:
     spriteID: 890f6a5090231fa488f34ee151781fe7
     spriteBone:
     - name: H_Oreja
-      guid: bc8b4a875c813ac4dafab3cab9f07323
+      guid: 39a403b709540f848ade7c517c14dbd6
       position: {x: 8.399994, y: 14, z: 0}
       rotation: {x: 0, y: 0, z: 0.0908805, w: 0.9958618}
       length: 33.147556
@@ -335,7 +335,7 @@ ScriptedImporter:
     spriteID: ed072a5f832275e468210b5e2cf5922a
     spriteBone:
     - name: H_Cabeza
-      guid: 1588d95b189d2cb47b8bc5b921ec8179
+      guid: d7f624bd2fb40464fa8063f0cd8c7e46
       position: {x: 121.899994, y: 39.5, z: 0}
       rotation: {x: 0, y: 0, z: 0.96520865, w: 0.261481}
       length: 48.537197
@@ -410,7 +410,7 @@ ScriptedImporter:
     spriteID: 7866b2a3c5f49a842a9d0eeebc698a54
     spriteBone:
     - name: H_Mandibula
-      guid: 0db7477ee23a0014cb687e380f549abf
+      guid: fcf721b1e479ae54eaa4ea6b23a324a1
       position: {x: 131.4, y: 31.5, z: 0}
       rotation: {x: 0, y: 0, z: 0.99710417, w: 0.076047674}
       length: 56.048275
@@ -485,7 +485,7 @@ ScriptedImporter:
     spriteID: e94966786a1cfd84abb15c077a8cc0df
     spriteBone:
     - name: H_Cuello
-      guid: af68726a262b96c47a63b327c4dc1030
+      guid: 83eff9482905d6b44acbb62ccc0966cd
       position: {x: 111.600006, y: 66.599976, z: 0}
       rotation: {x: 0, y: 0, z: 0.99997145, w: 0.0075588264}
       length: 92.61059
@@ -560,7 +560,7 @@ ScriptedImporter:
     spriteID: 5661142977543e14881ee7660ef3c50c
     spriteBone:
     - name: H_Mano_Der
-      guid: 590f446102bcf2443b3408fa76a9c999
+      guid: 1b70978129586694a8f67a3fa69116dc
       position: {x: 57.899994, y: 125.29999, z: 0}
       rotation: {x: 0, y: 0, z: -0.7848316, w: 0.6197091}
       length: 59.934116
@@ -635,7 +635,7 @@ ScriptedImporter:
     spriteID: 1c5da7334bb327b4ea82bcd34ac4b20e
     spriteBone:
     - name: H_Antebrazo_Der
-      guid: 56548fb5b75c9af479e1be81fd11aa8d
+      guid: 32ba5541fccd647428e6913adcd19c9b
       position: {x: 50.600006, y: 165.20001, z: 0}
       rotation: {x: 0, y: 0, z: -0.73695046, w: 0.6759467}
       length: 157.78722
@@ -710,7 +710,7 @@ ScriptedImporter:
     spriteID: 46004b7fc2126b24fa2c82fb0f7b1a35
     spriteBone:
     - name: H_Brazo_Der
-      guid: 9e9163c6e469ee74ea33e811051cfa1b
+      guid: 29c8b96cdec95a743b02794786643db8
       position: {x: 43.700012, y: 135.20001, z: 0}
       rotation: {x: 0, y: 0, z: -0.6891097, w: 0.72465706}
       length: 125.35842
@@ -785,7 +785,7 @@ ScriptedImporter:
     spriteID: 5122bdd8125bc084596a7c3763adc90d
     spriteBone:
     - name: H_Torso
-      guid: f96785965c003af4089daff5ee925183
+      guid: e68ec08a3c84abb4d98d3bc33a1fac7c
       position: {x: 178.20001, y: 37.200012, z: 0}
       rotation: {x: 0, y: 0, z: 0.98846406, w: 0.15145558}
       length: 139.60474
@@ -860,7 +860,7 @@ ScriptedImporter:
     spriteID: 5a5b0363d7d637042bdacba5bae647da
     spriteBone:
     - name: H_Vientre
-      guid: 7d1b191b06cfdaa46be160361e5c282b
+      guid: 9b970560cd6be634bb680ae8f766e871
       position: {x: 72.79999, y: 93.20001, z: 0}
       rotation: {x: 0, y: 0, z: 0.8044829, w: 0.5939758}
       length: 46.87727
@@ -935,7 +935,7 @@ ScriptedImporter:
     spriteID: 081e0359b08245f479fd705b4e7453f1
     spriteBone:
     - name: H_Muslo_Der
-      guid: c4fe0ac040bae4c4d97256823287a7ad
+      guid: d235735810b7d28448473804e78e59a8
       position: {x: 20.799988, y: 141.20001, z: 0}
       rotation: {x: 0, y: 0, z: -0.4695851, w: 0.88288724}
       length: 118.430084
@@ -1010,7 +1010,7 @@ ScriptedImporter:
     spriteID: a1ee8a41d686a2e4b8260077012a0895
     spriteBone:
     - name: H_Pata_Der
-      guid: e4a6761157d147946a20de496ba2102f
+      guid: 6315cbca7a220b5419867f4b5c41d80f
       position: {x: 57.5, y: 157.79999, z: 0}
       rotation: {x: 0, y: 0, z: -0.69451827, w: 0.71947503}
       length: 70.84412
@@ -1085,7 +1085,7 @@ ScriptedImporter:
     spriteID: eae816f04c7caa847ab6fd1395c936be
     spriteBone:
     - name: H_Muslo_Izq
-      guid: c62463f68dc4bdf41a7ced0b2896208f
+      guid: 0ff056f80fc859b45aad708eb8253746
       position: {x: 62.799988, y: 136.79999, z: 0}
       rotation: {x: 0, y: 0, z: -0.69092333, w: 0.72292805}
       length: 114.9177
@@ -1160,7 +1160,7 @@ ScriptedImporter:
     spriteID: 37843937d982032428470b7085655092
     spriteBone:
     - name: H_Pata_Izq
-      guid: 0099e25cd6d82a3469e0b406a09a2464
+      guid: 13f886e2796a6d742a5ffb4db0072cd6
       position: {x: 79, y: 158.70001, z: 0}
       rotation: {x: 0, y: 0, z: -0.7834843, w: 0.62141156}
       length: 74.66118
@@ -1235,7 +1235,7 @@ ScriptedImporter:
     spriteID: ed2c237a15a2c3641b1608f7fbac7db4
     spriteBone:
     - name: H_Mano_Izq
-      guid: 87abdb4e4bd78a545aa8afe8083aad4d
+      guid: 0973020ba3dd7df42b3b0b6ed57b8800
       position: {x: 74.100006, y: 118.099976, z: 0}
       rotation: {x: 0, y: 0, z: -0.8387258, w: 0.544554}
       length: 59.225143
@@ -1310,7 +1310,7 @@ ScriptedImporter:
     spriteID: 289c305c2a99c85438004245ca97f72e
     spriteBone:
     - name: H_Antebrazo_Izq
-      guid: 18351fbb6132ac04ba972bf15ae7ba29
+      guid: 5b57bc8ece19f9c499075c8a80bb7104
       position: {x: 129.1, y: 106.70001, z: 0}
       rotation: {x: 0, y: 0, z: -0.9380998, w: 0.3463651}
       length: 148.80357
@@ -1385,7 +1385,7 @@ ScriptedImporter:
     spriteID: 50e023cc3e4e8b7449b799505413b9fd
     spriteBone:
     - name: H_Brazo_Izq
-      guid: f3e7f9d2dc6726149b59069290fb5922
+      guid: 14bc54721f959134d83a212c4ab3c480
       position: {x: 44.600006, y: 138.59998, z: 0}
       rotation: {x: 0, y: 0, z: -0.6888797, w: 0.7248756}
       length: 125.762924
@@ -1460,7 +1460,7 @@ ScriptedImporter:
     spriteID: f75e65d1a3ffe2e43a941ced0970652f
     spriteBone:
     - name: H_Cornamenta_1
-      guid: ead672a1ee234e4458e699032ac80d59
+      guid: db8a953d333805c4cae9035bf2defff9
       position: {x: 71.399994, y: 14, z: 0}
       rotation: {x: 0, y: 0, z: 0.64090455, w: 0.76762056}
       length: 87.403435
@@ -1535,7 +1535,7 @@ ScriptedImporter:
     spriteID: 30979a14e6aeec64899de39410c87f5d
     spriteBone:
     - name: H_Cornamenta_2
-      guid: ad729fe366cc14b4ab7382a633e8861e
+      guid: 0ffde078acb05b04789d7feb43583a67
       position: {x: 13.899994, y: 13.5, z: 0}
       rotation: {x: 0, y: 0, z: 0.33632874, w: 0.9417446}
       length: 139.70634
@@ -1609,7 +1609,7 @@ ScriptedImporter:
   characterData:
     bones:
     - name: H_Vientre
-      guid: 7d1b191b06cfdaa46be160361e5c282b
+      guid: 9b970560cd6be634bb680ae8f766e871
       position: {x: 465.8, y: 466.2, z: 0}
       rotation: {x: 0, y: 0, z: 0.8044829, w: 0.5939758}
       length: 46.87727
@@ -1618,7 +1618,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Torso
-      guid: f96785965c003af4089daff5ee925183
+      guid: e68ec08a3c84abb4d98d3bc33a1fac7c
       position: {x: 47.009537, y: -0.25002885, z: 0}
       rotation: {x: 0, y: 0, z: 0.46528035, w: 0.88516337}
       length: 139.60474
@@ -1627,7 +1627,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Cuello
-      guid: af68726a262b96c47a63b327c4dc1030
+      guid: 83eff9482905d6b44acbb62ccc0966cd
       position: {x: 139.86661, y: 0.50145423, z: 0}
       rotation: {x: 0, y: 0, z: 0.14397965, w: 0.98958063}
       length: 92.61059
@@ -1636,7 +1636,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Cabeza
-      guid: 1588d95b189d2cb47b8bc5b921ec8179
+      guid: d7f624bd2fb40464fa8063f0cd8c7e46
       position: {x: 92.70303, y: 0.501445, z: 0}
       rotation: {x: 0, y: 0, z: -0.25417775, w: 0.96715754}
       length: 48.537197
@@ -1645,7 +1645,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Mandibula
-      guid: 0db7477ee23a0014cb687e380f549abf
+      guid: fcf721b1e479ae54eaa4ea6b23a324a1
       position: {x: -5.201164, y: 17.810053, z: 0}
       rotation: {x: 0, y: 0, z: 0.18732198, w: 0.98229855}
       length: 56.048275
@@ -1654,7 +1654,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Oreja
-      guid: bc8b4a875c813ac4dafab3cab9f07323
+      guid: 39a403b709540f848ade7c517c14dbd6
       position: {x: 22.41785, y: -65.08411, z: 0}
       rotation: {x: 0, y: 0, z: -0.9374508, w: 0.34811765}
       length: 33.147556
@@ -1663,7 +1663,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Cornamenta_1
-      guid: ead672a1ee234e4458e699032ac80d59
+      guid: db8a953d333805c4cae9035bf2defff9
       position: {x: 65.80726, y: -50.13887, z: 0}
       rotation: {x: 0, y: 0, z: -0.57332957, w: 0.81932485}
       length: 87.403435
@@ -1672,7 +1672,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Cornamenta_2
-      guid: ad729fe366cc14b4ab7382a633e8861e
+      guid: 0ffde078acb05b04789d7feb43583a67
       position: {x: 36.343254, y: -62.154396, z: 0}
       rotation: {x: 0, y: 0, z: -0.82103646, w: 0.57087576}
       length: 139.70634
@@ -1681,7 +1681,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Musgo_2
-      guid: 9ebe489f0de08f848982de73a7f386e3
+      guid: d55b29e3acfa1614cb234c0dafdf5d75
       position: {x: -20.37819, y: -27.554123, z: 0}
       rotation: {x: 0, y: 0, z: -0.80835396, w: -0.5886968}
       length: 29.69781
@@ -1690,7 +1690,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Brazo_Der
-      guid: 9e9163c6e469ee74ea33e811051cfa1b
+      guid: 29c8b96cdec95a743b02794786643db8
       position: {x: 83.92553, y: -92.09645, z: 0}
       rotation: {x: 0, y: 0, z: -0.82066697, w: -0.57140684}
       length: 125.35842
@@ -1699,7 +1699,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Antebrazo_Der
-      guid: 56548fb5b75c9af479e1be81fd11aa8d
+      guid: 32ba5541fccd647428e6913adcd19c9b
       position: {x: 125.13856, y: -0.38942593, z: 0}
       rotation: {x: 0, y: 0, z: -0.06823491, w: 0.9976693}
       length: 157.78722
@@ -1708,7 +1708,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Mano_Der
-      guid: 590f446102bcf2443b3408fa76a9c999
+      guid: 1b70978129586694a8f67a3fa69116dc
       position: {x: 157.49695, y: -0.12549837, z: 0}
       rotation: {x: 0, y: 0, z: -0.07380944, w: 0.9972724}
       length: 59.934116
@@ -1717,7 +1717,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Musgo_1
-      guid: 7be5f73583ab9244c98bead94b22a2fb
+      guid: 0825117100df5264e819430ca29e662d
       position: {x: 117.210815, y: -145.06012, z: 0}
       rotation: {x: 0, y: 0, z: -0.9760757, w: -0.21743086}
       length: 24.700827
@@ -1726,7 +1726,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Brazo_Izq
-      guid: f3e7f9d2dc6726149b59069290fb5922
+      guid: 14bc54721f959134d83a212c4ab3c480
       position: {x: 139.86661, y: 0.50145423, z: 0}
       rotation: {x: 0, y: 0, z: -0.8208482, w: -0.57114637}
       length: 125.762924
@@ -1735,7 +1735,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Antebrazo_Izq
-      guid: 18351fbb6132ac04ba972bf15ae7ba29
+      guid: 5b57bc8ece19f9c499075c8a80bb7104
       position: {x: 126.06761, y: 0.08459998, z: 0}
       rotation: {x: 0, y: 0, z: -0.44140184, w: 0.89730954}
       length: 148.80357
@@ -1744,7 +1744,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Mano_Izq
-      guid: 87abdb4e4bd78a545aa8afe8083aad4d
+      guid: 0973020ba3dd7df42b3b0b6ed57b8800
       position: {x: 148.6626, y: -0.010996867, z: 0}
       rotation: {x: 0, y: 0, z: 0.22034073, w: 0.975423}
       length: 59.225143
@@ -1753,7 +1753,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Muslo_Der
-      guid: c4fe0ac040bae4c4d97256823287a7ad
+      guid: d235735810b7d28448473804e78e59a8
       position: {x: -53.603775, y: -21.157375, z: 0}
       rotation: {x: 0, y: 0, z: -0.98918986, w: 0.14664052}
       length: 118.430084
@@ -1762,7 +1762,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Pata_Der
-      guid: e4a6761157d147946a20de496ba2102f
+      guid: 6315cbca7a220b5419867f4b5c41d80f
       position: {x: 118.31644, y: -0.5263888, z: 0}
       rotation: {x: 0, y: 0, z: -0.27532658, w: 0.96135074}
       length: 70.84412
@@ -1771,7 +1771,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Muslo_Izq
-      guid: c62463f68dc4bdf41a7ced0b2896208f
+      guid: 0ff056f80fc859b45aad708eb8253746
       position: {x: -59.11437, y: 37.043945, z: 0}
       rotation: {x: 0, y: 0, z: -0.991975, w: -0.12643422}
       length: 114.9177
@@ -1780,7 +1780,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Pata_Izq
-      guid: 0099e25cd6d82a3469e0b406a09a2464
+      guid: 13f886e2796a6d742a5ffb4db0072cd6
       position: {x: 115.21738, y: -0.013574205, z: 0}
       rotation: {x: 0, y: 0, z: -0.13705501, w: 0.99056345}
       length: 74.66118
@@ -1790,60 +1790,6 @@ ScriptedImporter:
         rgba: 4283484415
     parts:
     - spritePosition:
-        x: 223
-        y: 502
-        width: 56
-        height: 71
-      spriteId: 3ab2db393eb2447459d3a359c1dd5d5b
-      bones: 08000000
-      parentGroup: -1
-      order: 0
-    - spritePosition:
-        x: 360
-        y: 636
-        width: 85
-        height: 63
-      spriteId: 00d12a10a51761841a53a00aba982792
-      bones: 0c000000
-      parentGroup: -1
-      order: 1
-    - spritePosition:
-        x: 231
-        y: 607
-        width: 81
-        height: 40
-      spriteId: 890f6a5090231fa488f34ee151781fe7
-      bones: 05000000
-      parentGroup: -1
-      order: 2
-    - spritePosition:
-        x: 104
-        y: 514
-        width: 161
-        height: 129
-      spriteId: ed072a5f832275e468210b5e2cf5922a
-      bones: 03000000
-      parentGroup: -1
-      order: 3
-    - spritePosition:
-        x: 90
-        y: 504
-        width: 153
-        height: 80
-      spriteId: 7866b2a3c5f49a842a9d0eeebc698a54
-      bones: 04000000
-      parentGroup: -1
-      order: 4
-    - spritePosition:
-        x: 207
-        y: 486
-        width: 129
-        height: 143
-      spriteId: e94966786a1cfd84abb15c077a8cc0df
-      bones: 02000000
-      parentGroup: -1
-      order: 5
-    - spritePosition:
         x: 334
         y: 217
         width: 89
@@ -1851,7 +1797,7 @@ ScriptedImporter:
       spriteId: 5661142977543e14881ee7660ef3c50c
       bones: 0b000000
       parentGroup: -1
-      order: 6
+      order: 0
     - spritePosition:
         x: 355
         y: 334
@@ -1860,7 +1806,7 @@ ScriptedImporter:
       spriteId: 1c5da7334bb327b4ea82bcd34ac4b20e
       bones: 0a000000
       parentGroup: -1
-      order: 7
+      order: 1
     - spritePosition:
         x: 356
         y: 489
@@ -1868,6 +1814,60 @@ ScriptedImporter:
         height: 174
       spriteId: 46004b7fc2126b24fa2c82fb0f7b1a35
       bones: 09000000
+      parentGroup: -1
+      order: 2
+    - spritePosition:
+        x: 223
+        y: 502
+        width: 56
+        height: 71
+      spriteId: 3ab2db393eb2447459d3a359c1dd5d5b
+      bones: 08000000
+      parentGroup: -1
+      order: 3
+    - spritePosition:
+        x: 360
+        y: 636
+        width: 85
+        height: 63
+      spriteId: 00d12a10a51761841a53a00aba982792
+      bones: 0c000000
+      parentGroup: -1
+      order: 4
+    - spritePosition:
+        x: 231
+        y: 607
+        width: 81
+        height: 40
+      spriteId: 890f6a5090231fa488f34ee151781fe7
+      bones: 05000000
+      parentGroup: -1
+      order: 5
+    - spritePosition:
+        x: 104
+        y: 514
+        width: 161
+        height: 129
+      spriteId: ed072a5f832275e468210b5e2cf5922a
+      bones: 03000000
+      parentGroup: -1
+      order: 6
+    - spritePosition:
+        x: 90
+        y: 504
+        width: 153
+        height: 80
+      spriteId: 7866b2a3c5f49a842a9d0eeebc698a54
+      bones: 04000000
+      parentGroup: -1
+      order: 7
+    - spritePosition:
+        x: 207
+        y: 486
+        width: 129
+        height: 143
+      spriteId: e94966786a1cfd84abb15c077a8cc0df
+      bones: 02000000
       parentGroup: -1
       order: 8
     - spritePosition:
@@ -2002,6 +2002,36 @@ ScriptedImporter:
   resliceFromLayer: 0
   pSDLayerImportSetting: []
   psdLayers:
+  - name: Mano-Der
+    spriteName: Mano-Der
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 5661142977543e14881ee7660ef3c50c
+    layerID: 16
+    mosaicPosition: {x: 203, y: 545}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Antebrazo-Der
+    spriteName: Antebrazo-Der
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 1c5da7334bb327b4ea82bcd34ac4b20e
+    layerID: 15
+    mosaicPosition: {x: 112, y: 545}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Brazo-Der
+    spriteName: Brazo-Der
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 46004b7fc2126b24fa2c82fb0f7b1a35
+    layerID: 14
+    mosaicPosition: {x: 531, y: 363}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
   - name: Musgo-2
     spriteName: Musgo-2
     isGroup: 0
@@ -2059,36 +2089,6 @@ ScriptedImporter:
     spriteID: e94966786a1cfd84abb15c077a8cc0df
     layerID: 17
     mosaicPosition: {x: 131, y: 363}
-    flatten: 0
-    isImported: 1
-    isVisible: 1
-  - name: Mano-Der
-    spriteName: Mano-Der
-    isGroup: 0
-    parentIndex: -1
-    spriteID: 5661142977543e14881ee7660ef3c50c
-    layerID: 16
-    mosaicPosition: {x: 203, y: 545}
-    flatten: 0
-    isImported: 1
-    isVisible: 1
-  - name: Antebrazo-Der
-    spriteName: Antebrazo-Der
-    isGroup: 0
-    parentIndex: -1
-    spriteID: 1c5da7334bb327b4ea82bcd34ac4b20e
-    layerID: 15
-    mosaicPosition: {x: 112, y: 545}
-    flatten: 0
-    isImported: 1
-    isVisible: 1
-  - name: Brazo-Der
-    spriteName: Brazo-Der
-    isGroup: 0
-    parentIndex: -1
-    spriteID: 46004b7fc2126b24fa2c82fb0f7b1a35
-    layerID: 14
-    mosaicPosition: {x: 531, y: 363}
     flatten: 0
     isImported: 1
     isVisible: 1

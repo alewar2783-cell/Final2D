@@ -41,6 +41,7 @@ public static class CiervoRig
         H(Doc, "H_Pata_Izq", "H_Muslo_Izq", 453, 596.3f, 436, 669, "Pata-Izq"),
     };
 
+    // El torso gira poco (máx. 4°) para que no se despegue del vientre; el movimiento lo llevan cuello y cabeza.
     // Giros en grados que se suman al reposo. En Unity el giro positivo es antihorario: con el ciervo mirando a la
     // izquierda, un giro positivo lleva hacia atrás las extremidades que cuelgan y abre la mandíbula.
     static readonly ClipDef[] Clips =
@@ -48,7 +49,7 @@ public static class CiervoRig
         // Reposo: respira, la cabeza y los brazos se mecen y la oreja se sacude.
         new ClipDef { state = "Idle", file = "Ciervo_Idle", length = 2f, loop = true, curves = new (string, float[])[]
         {
-            ("H_Torso", new[] { 0f, 2.5f, 0f }), ("H_Cuello", new[] { 0f, -3f, 0f }), ("H_Cabeza", new[] { 0f, 4f, 0f }),
+            ("H_Torso", new[] { 0f, 1f, 0f }), ("H_Cuello", new[] { 0f, -2f, 0f }), ("H_Cabeza", new[] { 0f, 4f, 0f }),
             ("H_Mandibula", new[] { 0f, 3f, 0f }), ("H_Oreja", new[] { 0f, 8f, 0f }),
             ("H_Brazo_Der", new[] { 0f, 4f, 0f }), ("H_Antebrazo_Der", new[] { 0f, 5f, 0f }), ("H_Mano_Der", new[] { 0f, -4f, 0f }),
             ("H_Brazo_Izq", new[] { 0f, -4f, 0f }), ("H_Antebrazo_Izq", new[] { 0f, 5f, 0f }), ("H_Mano_Izq", new[] { 0f, 4f, 0f }),
@@ -56,7 +57,7 @@ public static class CiervoRig
         // Ataque: se echa hacia atrás, abre la mandíbula y descarga un zarpazo con el brazo delantero.
         new ClipDef { state = "Ataque", file = "Ciervo_Ataque", length = 0.8f, curves = new (string, float[])[]
         {
-            ("H_Torso", new[] { 0f, -8f, 9f, 5f, 0f }), ("H_Cuello", new[] { 0f, -4f, 0f, 0f, 0f }), ("H_Cabeza", new[] { 0f, -6f, -4f, -2f, 0f }),
+            ("H_Torso", new[] { 0f, -3f, 4f, 2f, 0f }), ("H_Cuello", new[] { 0f, -6f, 4f, 2f, 0f }), ("H_Cabeza", new[] { 0f, -6f, -4f, -2f, 0f }),
             ("H_Mandibula", new[] { 0f, 20f, 35f, 10f, 0f }),
             ("H_Brazo_Der", new[] { 0f, 40f, -60f, -30f, 0f }), ("H_Antebrazo_Der", new[] { 0f, 25f, -35f, -15f, 0f }),
             ("H_Mano_Der", new[] { 0f, 15f, -20f, -8f, 0f }),
@@ -66,7 +67,7 @@ public static class CiervoRig
         // Daño: retrocede de golpe, abre la mandíbula y se recompone.
         new ClipDef { state = "Danio", file = "Ciervo_Danio", length = 0.5f, curves = new (string, float[])[]
         {
-            ("H_Torso", new[] { 0f, -12f, -6f, 0f }), ("H_Cabeza", new[] { 0f, -14f, -6f, 0f }), ("H_Mandibula", new[] { 0f, 25f, 10f, 0f }),
+            ("H_Torso", new[] { 0f, -4f, -2f, 0f }), ("H_Cuello", new[] { 0f, -8f, -3f, 0f }), ("H_Cabeza", new[] { 0f, -12f, -5f, 0f }), ("H_Mandibula", new[] { 0f, 25f, 10f, 0f }),
             ("H_Oreja", new[] { 0f, -15f, -5f, 0f }),
             ("H_Brazo_Der", new[] { 0f, 25f, 10f, 0f }), ("H_Brazo_Izq", new[] { 0f, 22f, 8f, 0f }),
             ("H_Antebrazo_Der", new[] { 0f, 15f, 5f, 0f }), ("H_Antebrazo_Izq", new[] { 0f, 15f, 5f, 0f }),
