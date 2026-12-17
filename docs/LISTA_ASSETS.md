@@ -24,7 +24,7 @@ Las animaciones se hacen en Unity con huesos: **no hace falta dibujar cuadro por
 | Héroe del arpón | 600×600 | Ya está (revisar capas) |
 | Héroe del mangual | 600×600 | Ya está (revisar capas) |
 | Piezas alternativas por héroe para sus 6 habilidades (mano abierta, arma en otra posición, frasco, etc.). **Arponera: que se vea cómo lanza la poción** en *Veneno* y en la explosiva (daño a todos): brazo en pose de lanzamiento y el frasco en la mano | mismo lienzo | Falta |
-| La Plañidera (enemigo del Bosque Profundo), rediseño con guadaña y farol: piezas entregadas en `Arte/Enemigos/Planidera_v2/`. Falta armar el PSD (capas `Vestido`, `Capucha`, `Guadana`, `Farol`; **la guadaña va detrás del vestido**) y exportar el `.psb`. Detalle en `docs/HANDOFF_PLANIDERA_V2.md` | 1500×2000 (recortar) | Piezas listas, falta PSB |
+| La Plañidera (enemigo del Bosque Profundo), rediseño con guadaña y farol: `Arte/Enemigos/Planidera.psd` (capas `Guadana`, `Vestido`, `Capucha`, `Farol`, de atrás hacia adelante; 575×925) exportado a `Sprites/Planidera.psb`, con rig y animaciones nuevas (`PlanideraRig.cs`) | 575×925 | Ya está |
 | Jefe: demonio alado | 2000×2200 | Ya está |
 
 Animaciones previstas (referencia, se hacen en Unity): héroes con reposo, caminar, 6 habilidades, recibir daño y muerte; enemigos con reposo, ataque, recibir daño y muerte.
@@ -84,7 +84,7 @@ Las fotos de referencia están en `Arte/Referencias/Fondos/` (una subcarpeta por
 
 **Ya está en el proyecto** (falta revisar): iconos de habilidad de los 2 héroes (12), retratos, barra de vida, botones, panel, deslizador y casilla, logo, fondo del menú, iconos del mapa, marcadores, pantallas de victoria y derrota, antorcha y panel de combate.
 
-**Falta:** retrato del enemigo de 128×128 (el de la Plañidera), imágenes del tutorial (opcional) y confirmar que el panel de combate tenga **6 espacios de habilidad**.
+**Falta:** imágenes del tutorial (opcional) y confirmar que el panel de combate tenga **6 espacios de habilidad**.
 
 ## Orden de entrega sugerido
 

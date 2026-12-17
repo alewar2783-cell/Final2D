@@ -17,40 +17,38 @@ public static class PlanideraRig
     const string DataPath = "Assets/_Project/Data/Combatants/Planidera.asset";
     const string ScenePath = "Assets/Scenes/SampleScene.unity";
     const string Pelea = "pelea2";
-    const float Doc = 800f; // alto del lienzo del PSB, en píxeles
+    const float Doc = 925f; // alto del lienzo del PSB, en píxeles (v2: 575×925)
 
-    // Flota: la falda es la raíz; el torso sale de la cintura; el farol cuelga de la mano derecha.
+    // v2 (diseño de Alejo): figura encapuchada con guadaña y farol. Flota: el vestido es la raíz y gira desde el ruedo;
+    // la capucha gira en el cuello; cada brazo (con su manga) gira en el hombro y lleva la guadaña o el farol.
     static readonly Hueso[] Huesos =
     {
-        H(Doc, "H_Falda", null, 441, 530, 441, 790, "Piernas"),
-        H(Doc, "H_Torso", "H_Falda", 441, 550, 441, 240, "Torso"),
-        H(Doc, "H_Cabeza", "H_Torso", 440, 262, 420, 60, "Cabeza"),
-        H(Doc, "H_Brazo_Der", "H_Torso", 432, 286, 222, 378, "Brazo-Der"),
-        H(Doc, "H_Farol", "H_Brazo_Der", 160, 515, 160, 789, "Farol"),
-        H(Doc, "H_Brazo_Izq", "H_Torso", 548, 300, 460, 440, "Brazo-Izq"),
+        H(Doc, "H_Vestido", null, 265, 905, 265, 255, "Vestido"),
+        H(Doc, "H_Capucha", "H_Vestido", 230, 275, 230, 120, "Capucha"),
+        H(Doc, "H_Guadana", "H_Vestido", 165, 265, 80, 325, "Guadana"),
+        H(Doc, "H_Farol", "H_Vestido", 295, 235, 300, 420, "Farol"),
     };
 
+    // Dirección: + gira a la izquierda de la pantalla. La guadaña está a la izquierda: + la baja en tajo hacia los héroes.
     static readonly ClipDef[] Clips =
     {
-        // Reposo: se mece flotando, el farol se balancea a contratiempo.
+        // Reposo: se mece flotando; el farol se balancea a contratiempo.
         new ClipDef { state = "Idle", file = "Planidera_Idle", length = 2.4f, loop = true, curves = new (string, float[])[]
         {
-            ("H_Falda", new[] { 0f, 3f, 0f, -3f, 0f }), ("H_Torso", new[] { 0f, -2f, 0f, 2f, 0f }),
-            ("H_Cabeza", new[] { 0f, 5f, 0f, -3f, 0f }), ("H_Brazo_Der", new[] { 0f, 4f, 0f, -3f, 0f }),
-            ("H_Farol", new[] { 0f, -8f, 0f, 8f, 0f }), ("H_Brazo_Izq", new[] { 0f, 3f, 0f, -3f, 0f }),
+            ("H_Vestido", new[] { 0f, 1.5f, 0f, -1.5f, 0f }), ("H_Capucha", new[] { 0f, 4f, 0f, -3f, 0f }),
+            ("H_Guadana", new[] { 0f, -2f, 0f, 2f, 0f }), ("H_Farol", new[] { 0f, -5f, 0f, 5f, 0f }),
         } },
-        // Ataque: levanta el farol y lo descarga hacia adelante.
+        // Ataque: levanta la guadaña hacia atrás y la baja en un tajo.
         new ClipDef { state = "Ataque", file = "Planidera_Ataque", length = 0.9f, curves = new (string, float[])[]
         {
-            ("H_Torso", new[] { 0f, -6f, 10f, 5f, 0f }), ("H_Cabeza", new[] { 0f, 10f, -10f, -4f, 0f }),
-            ("H_Brazo_Der", new[] { 0f, -35f, 25f, 12f, 0f }), ("H_Farol", new[] { 0f, 30f, -45f, -15f, 0f }),
-            ("H_Falda", new[] { 0f, 4f, -6f, -2f, 0f }),
+            ("H_Guadana", new[] { 0f, -22f, 30f, 12f, 0f }), ("H_Vestido", new[] { 0f, -2f, 4f, 1.5f, 0f }),
+            ("H_Capucha", new[] { 0f, -5f, 8f, 3f, 0f }), ("H_Farol", new[] { 0f, 6f, -10f, -4f, 0f }),
         } },
-        // Daño: se encoge y el farol se sacude.
+        // Daño: se encoge, la capucha se echa atrás y el farol se sacude.
         new ClipDef { state = "Danio", file = "Planidera_Danio", length = 0.5f, curves = new (string, float[])[]
         {
-            ("H_Torso", new[] { 0f, -10f, -4f, 0f }), ("H_Cabeza", new[] { 0f, 12f, 5f, 0f }),
-            ("H_Farol", new[] { 0f, 25f, -10f, 0f }), ("H_Brazo_Izq", new[] { 0f, 10f, 4f, 0f }),
+            ("H_Vestido", new[] { 0f, -4f, -1.5f, 0f }), ("H_Capucha", new[] { 0f, -12f, -4f, 0f }),
+            ("H_Guadana", new[] { 0f, 6f, 2f, 0f }), ("H_Farol", new[] { 0f, 15f, -6f, 0f }),
         } },
     };
 
@@ -62,18 +60,21 @@ public static class PlanideraRig
         var controller = CrearAnimaciones(Psb, AnimDir, "Planidera", Clips);
 
         // Ficha propia, copiada de la del bosque (mismas habilidades) con stats de espectro: menos vida, más rápida.
-        if (AssetDatabase.LoadAssetAtPath<CombatantData>(DataPath) == null) AssetDatabase.CopyAsset(BaseDataPath, DataPath);
+        bool nueva = AssetDatabase.LoadAssetAtPath<CombatantData>(DataPath) == null;
+        if (nueva) AssetDatabase.CopyAsset(BaseDataPath, DataPath);
         var data = AssetDatabase.LoadAssetAtPath<CombatantData>(DataPath);
-        var prefab = CrearPrefab(Psb, PrefabPath, "Planidera", data, controller, new Vector3(6f, -0.45f, 4f), 0.8f);
+        var prefab = CrearPrefab(Psb, PrefabPath, "Planidera", data, controller, new Vector3(6f, -0.45f, 4f), 0.7f);
         data.displayName = "Plañidera";
         data.prefab = prefab.GetComponent<CombatantView>();
         data.idleState = "Idle";
-        data.stats.maxHp = 36;
-        data.stats.speed = 7;
+        // Las stats las maneja el rebalanceo: solo se ponen si la ficha se acaba de crear.
+        if (nueva) { data.stats.maxHp = 36; data.stats.speed = 7; }
         EditorUtility.SetDirty(data);
         AssetDatabase.SaveAssets();
 
         PonerEnPelea();
+        // El controller se rehízo: vuelven los estados de habilidad (Lamento, Mirada) con los huesos nuevos.
+        AnimacionesPorPoses.GenerarPlanidera();
         Debug.Log("PlanideraRig listo");
     }
 

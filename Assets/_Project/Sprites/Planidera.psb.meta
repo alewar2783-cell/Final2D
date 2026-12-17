@@ -95,7 +95,7 @@ ScriptedImporter:
     spritePosition: {x: 0, y: 0}
   multiSpriteImportData: []
   layeredSpriteImportData:
-  - name: Cabeza
+  - name: Farol
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
@@ -103,17 +103,17 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 771
-      y: 4
-      width: 232
-      height: 263
-    spriteID: a398c63ec12d0e54b9aeedade87de6d1
+      x: 253
+      y: 1625
+      width: 128
+      height: 408
+    spriteID: 3197ebeba39baf34794bbf7f9e2abbdd
     spriteBone:
-    - name: H_Cabeza
-      guid: d5133eca4494869459b56e1fa182bc98
-      position: {x: 135, y: 46, z: 0}
-      rotation: {x: 0, y: 0, z: 0.74112356, w: 0.67136866}
-      length: 202.98769
+    - name: H_Farol
+      guid: 6d1999737b167a043832d5b35a971026
+      position: {x: 56, y: 384, z: 0}
+      rotation: {x: 0, y: 0, z: -0.6974894, w: 0.7165951}
+      length: 185.06755
       parentId: -1
       color:
         serializedVersion: 2
@@ -130,7 +130,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 232, y: 0}
+    - position: {x: 128, y: 0}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -140,7 +140,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 232, y: 263}
+    - position: {x: 128, y: 408}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -150,7 +150,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0, y: 263}
+    - position: {x: 0, y: 408}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -168,84 +168,9 @@ ScriptedImporter:
     - {x: 2, y: 3}
     - {x: 3, y: 0}
     tessellationDetail: 0
-    uvTransform: {x: 771, y: 4}
-    spritePosition: {x: 305, y: 492}
-  - name: Brazo-Izq
-    originalName: 
-    pivot: {x: 0.5, y: 0.5}
-    alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 233
-      y: 296
-      width: 191
-      height: 212
-    spriteID: 443fe155abba05547978597e3411bbd9
-    spriteBone:
-    - name: H_Brazo_Izq
-      guid: e80e040c25fdf644986ee26af1b3099a
-      position: {x: 152, y: 186, z: 0}
-      rotation: {x: 0, y: 0, z: -0.8752633, w: 0.48364684}
-      length: 165.36021
-      parentId: -1
-      color:
-        serializedVersion: 2
-        rgba: 4283484415
-    spriteOutline: []
-    vertices:
-    - position: {x: 0, y: 0}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 191, y: 0}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 191, y: 212}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0, y: 212}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    spritePhysicsOutline: []
-    indices: 000000000100000002000000000000000200000003000000
-    edges:
-    - {x: 0, y: 1}
-    - {x: 1, y: 2}
-    - {x: 2, y: 3}
-    - {x: 3, y: 0}
-    tessellationDetail: 0
-    uvTransform: {x: 233, y: 296}
-    spritePosition: {x: 396, y: 314}
-  - name: Torso
+    uvTransform: {x: 253, y: 1625}
+    spritePosition: {x: 239, y: 306}
+  - name: Guadana
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
@@ -254,16 +179,91 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 296
-      width: 221
-      height: 456
-    spriteID: d8869014223750a49ad59f272e1541d9
+      y: 733
+      width: 409
+      height: 884
+    spriteID: 25a33d8a1dd582848b40c2a0dcfc42c7
     spriteBone:
-    - name: H_Torso
-      guid: f180490736152fc419acee7face3a03d
-      position: {x: 106, y: 114, z: 0}
+    - name: H_Guadana
+      guid: 84a7648a156175a41994e26fca76fc2c
+      position: {x: 157, y: 628, z: 0}
+      rotation: {x: 0, y: 0, z: -0.9531442, w: 0.30251628}
+      length: 104.04326
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 409, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 409, y: 884}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 884}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 733}
+    spritePosition: {x: 8, y: 32}
+  - name: Capucha
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1625
+      width: 241
+      height: 272
+    spriteID: 668cf4cb7b81e224696c026fcbe23a2b
+    spriteBone:
+    - name: H_Capucha
+      guid: 89546c4f8c0bfcc41adfef57c469dc0d
+      position: {x: 104, y: 113, z: 0}
       rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
-      length: 310
+      length: 155
       parentId: -1
       color:
         serializedVersion: 2
@@ -280,7 +280,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 221, y: 0}
+    - position: {x: 241, y: 0}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -290,7 +290,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 221, y: 456}
+    - position: {x: 241, y: 272}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -300,7 +300,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0, y: 456}
+    - position: {x: 0, y: 272}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -318,9 +318,9 @@ ScriptedImporter:
     - {x: 2, y: 3}
     - {x: 3, y: 0}
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 296}
-    spritePosition: {x: 335, y: 136}
-  - name: Piernas
+    uvTransform: {x: 4, y: 1625}
+    spritePosition: {x: 126, y: 537}
+  - name: Vestido
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
@@ -330,15 +330,15 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 410
-      height: 284
-    spriteID: 06f36091e097afb449c6485727fec906
+      width: 537
+      height: 721
+    spriteID: 1550f4568ecf8df49916b00f207ea57d
     spriteBone:
-    - name: H_Falda
-      guid: 1837a4ca144934e48801e72462e12848
-      position: {x: 175, y: 270, z: 0}
-      rotation: {x: 0, y: 0, z: -0.70710677, w: 0.70710677}
-      length: 260
+    - name: H_Vestido
+      guid: 52f4c9538a9ca924886671a046958ad6
+      position: {x: 237, y: 12, z: 0}
+      rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+      length: 650
       parentId: -1
       color:
         serializedVersion: 2
@@ -355,7 +355,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 410, y: 0}
+    - position: {x: 537, y: 0}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -365,7 +365,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 410, y: 284}
+    - position: {x: 537, y: 721}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -375,7 +375,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0, y: 284}
+    - position: {x: 0, y: 721}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -394,157 +394,7 @@ ScriptedImporter:
     - {x: 3, y: 0}
     tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
-    spritePosition: {x: 266, y: 0}
-  - name: Brazo-Der
-    originalName: 
-    pivot: {x: 0.5, y: 0.5}
-    alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 422
-      y: 4
-      width: 134
-      height: 126
-    spriteID: 599909bd8ac45324b9dee59a72f56431
-    spriteBone:
-    - name: H_Brazo_Der
-      guid: 025d346de67ec554c9cac11b30a91b60
-      position: {x: 303, y: 250, z: 0}
-      rotation: {x: 0, y: 0, z: -0.97876376, w: 0.20499143}
-      length: 229.2684
-      parentId: -1
-      color:
-        serializedVersion: 2
-        rgba: 4283484415
-    spriteOutline: []
-    vertices:
-    - position: {x: 0, y: 0}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 134, y: 0}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 134, y: 126}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0, y: 126}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    spritePhysicsOutline: []
-    indices: 000000000100000002000000000000000200000003000000
-    edges:
-    - {x: 0, y: 1}
-    - {x: 1, y: 2}
-    - {x: 2, y: 3}
-    - {x: 3, y: 0}
-    tessellationDetail: 0
-    uvTransform: {x: 422, y: 4}
-    spritePosition: {x: 129, y: 264}
-  - name: Farol
-    originalName: 
-    pivot: {x: 0.5, y: 0.5}
-    alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 233
-      y: 516
-      width: 108
-      height: 226
-    spriteID: 15795203fc361c747944154166d4cc9d
-    spriteBone:
-    - name: H_Farol
-      guid: 417f96c395bed8443b4987eed1f631e9
-      position: {x: 56, y: 206, z: 0}
-      rotation: {x: 0, y: 0, z: -0.70710677, w: 0.70710677}
-      length: 274
-      parentId: -1
-      color:
-        serializedVersion: 2
-        rgba: 4283484415
-    spriteOutline: []
-    vertices:
-    - position: {x: 0, y: 0}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 108, y: 0}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 108, y: 226}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0, y: 226}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    spritePhysicsOutline: []
-    indices: 000000000100000002000000000000000200000003000000
-    edges:
-    - {x: 0, y: 1}
-    - {x: 1, y: 2}
-    - {x: 2, y: 3}
-    - {x: 3, y: 0}
-    tessellationDetail: 0
-    uvTransform: {x: 233, y: 516}
-    spritePosition: {x: 104, y: 79}
+    spritePosition: {x: 28, y: 8}
   spriteImportData: []
   rigSpriteImportData: []
   sharedRigSpriteImportData: []
@@ -558,116 +408,80 @@ ScriptedImporter:
     boneReadOnly: 0
   characterData:
     bones:
-    - name: H_Falda
-      guid: 1837a4ca144934e48801e72462e12848
-      position: {x: 441, y: 270, z: 0}
-      rotation: {x: 0, y: 0, z: -0.70710677, w: 0.70710677}
-      length: 260
+    - name: H_Vestido
+      guid: 52f4c9538a9ca924886671a046958ad6
+      position: {x: 265, y: 20, z: 0}
+      rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+      length: 650
       parentId: -1
       color:
         serializedVersion: 2
         rgba: 4283484415
-    - name: H_Torso
-      guid: f180490736152fc419acee7face3a03d
-      position: {x: 19.999998, y: -0.0000011920929, z: 0}
-      rotation: {x: 0, y: 0, z: 1, w: -0.00000004371139}
-      length: 310
+    - name: H_Capucha
+      guid: 89546c4f8c0bfcc41adfef57c469dc0d
+      position: {x: 629.99994, y: 35.000034, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      length: 155
       parentId: 0
       color:
         serializedVersion: 2
         rgba: 4283484415
-    - name: H_Cabeza
-      guid: d5133eca4494869459b56e1fa182bc98
-      position: {x: 287.99997, y: 1.0000172, z: 0}
-      rotation: {x: 0, y: 0, z: 0.049324155, w: 0.9987828}
-      length: 202.98769
-      parentId: 1
-      color:
-        serializedVersion: 2
-        rgba: 4283484415
-    - name: H_Brazo_Der
-      guid: 025d346de67ec554c9cac11b30a91b60
-      position: {x: 263.99997, y: 9.000015, z: 0}
-      rotation: {x: 0, y: 0, z: -0.8370413, w: -0.54713964}
-      length: 229.2684
-      parentId: 1
+    - name: H_Guadana
+      guid: 84a7648a156175a41994e26fca76fc2c
+      position: {x: 639.99994, y: 100.00003, z: 0}
+      rotation: {x: 0, y: 0, z: -0.88788605, w: -0.4600634}
+      length: 104.04326
+      parentId: 0
       color:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Farol
-      guid: 417f96c395bed8443b4987eed1f631e9
-      position: {x: 341.0326, y: 100.60697, z: 0}
-      rotation: {x: 0, y: 0, z: 0.5471397, w: 0.8370413}
-      length: 274
-      parentId: 3
-      color:
-        serializedVersion: 2
-        rgba: 4283484415
-    - name: H_Brazo_Izq
-      guid: e80e040c25fdf644986ee26af1b3099a
-      position: {x: 249.99998, y: -106.99998, z: 0}
-      rotation: {x: 0, y: 0, z: -0.9608945, w: -0.2769146}
-      length: 165.36021
-      parentId: 1
+      guid: 6d1999737b167a043832d5b35a971026
+      position: {x: 669.99994, y: -29.999958, z: 0}
+      rotation: {x: 0, y: 0, z: -0.99990875, w: 0.013509773}
+      length: 185.06755
+      parentId: 0
       color:
         serializedVersion: 2
         rgba: 4283484415
     parts:
     - spritePosition:
-        x: 305
-        y: 492
-        width: 232
-        height: 263
-      spriteId: a398c63ec12d0e54b9aeedade87de6d1
-      bones: 02000000
+        x: 239
+        y: 306
+        width: 128
+        height: 408
+      spriteId: 3197ebeba39baf34794bbf7f9e2abbdd
+      bones: 03000000
       parentGroup: -1
       order: 0
     - spritePosition:
-        x: 396
-        y: 314
-        width: 191
-        height: 212
-      spriteId: 443fe155abba05547978597e3411bbd9
-      bones: 05000000
+        x: 126
+        y: 537
+        width: 241
+        height: 272
+      spriteId: 668cf4cb7b81e224696c026fcbe23a2b
+      bones: 01000000
       parentGroup: -1
       order: 1
     - spritePosition:
-        x: 335
-        y: 136
-        width: 221
-        height: 456
-      spriteId: d8869014223750a49ad59f272e1541d9
-      bones: 01000000
+        x: 28
+        y: 8
+        width: 537
+        height: 721
+      spriteId: 1550f4568ecf8df49916b00f207ea57d
+      bones: 00000000
       parentGroup: -1
       order: 2
     - spritePosition:
-        x: 266
-        y: 0
-        width: 410
-        height: 284
-      spriteId: 06f36091e097afb449c6485727fec906
-      bones: 00000000
+        x: 8
+        y: 32
+        width: 409
+        height: 884
+      spriteId: 25a33d8a1dd582848b40c2a0dcfc42c7
+      bones: 02000000
       parentGroup: -1
       order: 3
-    - spritePosition:
-        x: 129
-        y: 264
-        width: 134
-        height: 126
-      spriteId: 599909bd8ac45324b9dee59a72f56431
-      bones: 03000000
-      parentGroup: -1
-      order: 4
-    - spritePosition:
-        x: 104
-        y: 79
-        width: 108
-        height: 226
-      spriteId: 15795203fc361c747944154166d4cc9d
-      bones: 04000000
-      parentGroup: -1
-      order: 5
-    dimension: {x: 700, y: 800}
+    dimension: {x: 575, y: 925}
     characterGroups: []
     pivot: {x: 0.5, y: 0}
     boneReadOnly: 0
@@ -700,63 +514,43 @@ ScriptedImporter:
   resliceFromLayer: 0
   pSDLayerImportSetting: []
   psdLayers:
-  - name: Cabeza
-    spriteName: Cabeza
-    isGroup: 0
-    parentIndex: -1
-    spriteID: a398c63ec12d0e54b9aeedade87de6d1
-    layerID: 91
-    mosaicPosition: {x: 771, y: 4}
-    flatten: 0
-    isImported: 1
-    isVisible: 1
-  - name: Brazo-Izq
-    spriteName: Brazo-Izq
-    isGroup: 0
-    parentIndex: -1
-    spriteID: 443fe155abba05547978597e3411bbd9
-    layerID: 70
-    mosaicPosition: {x: 233, y: 296}
-    flatten: 0
-    isImported: 1
-    isVisible: 1
-  - name: Torso
-    spriteName: Torso
-    isGroup: 0
-    parentIndex: -1
-    spriteID: d8869014223750a49ad59f272e1541d9
-    layerID: 57
-    mosaicPosition: {x: 4, y: 296}
-    flatten: 0
-    isImported: 1
-    isVisible: 1
-  - name: Piernas
-    spriteName: Piernas
-    isGroup: 0
-    parentIndex: -1
-    spriteID: 06f36091e097afb449c6485727fec906
-    layerID: 44
-    mosaicPosition: {x: 4, y: 4}
-    flatten: 0
-    isImported: 1
-    isVisible: 1
-  - name: Brazo-Der
-    spriteName: Brazo-Der
-    isGroup: 0
-    parentIndex: -1
-    spriteID: 599909bd8ac45324b9dee59a72f56431
-    layerID: 14
-    mosaicPosition: {x: 422, y: 4}
-    flatten: 0
-    isImported: 1
-    isVisible: 1
   - name: Farol
     spriteName: Farol
     isGroup: 0
     parentIndex: -1
-    spriteID: 15795203fc361c747944154166d4cc9d
-    layerID: 36
-    mosaicPosition: {x: 233, y: 516}
+    spriteID: 3197ebeba39baf34794bbf7f9e2abbdd
+    layerID: 5
+    mosaicPosition: {x: 253, y: 1625}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Capucha
+    spriteName: Capucha
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 668cf4cb7b81e224696c026fcbe23a2b
+    layerID: 3
+    mosaicPosition: {x: 4, y: 1625}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Vestido
+    spriteName: Vestido
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 1550f4568ecf8df49916b00f207ea57d
+    layerID: 2
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Guadana
+    spriteName: Guadana
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 25a33d8a1dd582848b40c2a0dcfc42c7
+    layerID: 4
+    mosaicPosition: {x: 4, y: 733}
     flatten: 0
     isImported: 1
     isVisible: 1

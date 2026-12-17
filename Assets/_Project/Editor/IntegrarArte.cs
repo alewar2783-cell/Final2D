@@ -145,7 +145,7 @@ public static class IntegrarArte
         Heroe("HeroeMangual", "Héroe del mangual", "UI/Retratos/Mangual", "Mangual");
         Heroe("Demonio", "Señor de la Cripta", "UI/Retratos/Jefe", null);
         Heroe("EnemigoBosque", "Bestia del Bosque Profundo", null, null);
-        Heroe("Planidera", "Espectro del Bosque Profundo", null, null);
+        Heroe("Planidera", "Espectro del Bosque Profundo", "UI/Retratos/Planidera", null);
     }
 
     static void Heroe(string asset, string subtitle, string portrait, string icons)

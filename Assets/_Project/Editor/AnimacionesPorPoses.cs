@@ -168,17 +168,18 @@ public static class AnimacionesPorPoses
     // ── Plañidera ────────────────────────────────────────────────────────────
     static readonly Pose[] Planidera =
     {
+        // Lamento: alza el farol y echa la capucha hacia atrás, como un grito.
         P("Lamento", "Planidera_Lamento", 0.9f, new[] {
-            G("H_Torso", 0, 0, 0.25f, 6, 0.35f, 3, 0.7f, 3, 0.9f, 0),
-            G("H_Cabeza", 0, 0, 0.25f, 14, 0.35f, 18, 0.7f, 18, 0.9f, 0),
-            G("H_Brazo_Der", 0, 0, 0.3f, 35, 0.7f, 35, 0.9f, 0),
-            G("H_Brazo_Izq", 0, 0, 0.3f, -35, 0.7f, -35, 0.9f, 0),
-            G("H_Farol", 0, 0, 0.35f, -30, 0.7f, -30, 0.9f, 0) }),
+            G("H_Vestido", 0, 0, 0.25f, -3, 0.35f, -4, 0.7f, -4, 0.9f, 0),
+            G("H_Capucha", 0, 0, 0.25f, -14, 0.35f, -18, 0.7f, -18, 0.9f, 0),
+            G("H_Farol", 0, 0, 0.3f, 35, 0.7f, 35, 0.9f, 0),
+            G("H_Guadana", 0, 0, 0.3f, -10, 0.7f, -10, 0.9f, 0) }),
+        // Mirada vacía: se inclina hacia los héroes y acerca el farol.
         P("Mirada", "Planidera_Mirada", 0.9f, new[] {
-            G("H_Torso", 0, 0, 0.35f, -14, 0.7f, -14, 0.9f, 0),
-            G("H_Cabeza", 0, 0, 0.35f, -18, 0.7f, -18, 0.9f, 0),
-            G("H_Brazo_Izq", 0, 0, 0.35f, -30, 0.7f, -30, 0.9f, 0),
-            G("H_Farol", 0, 0, 0.35f, 20, 0.7f, 20, 0.9f, 0) }),
+            G("H_Vestido", 0, 0, 0.35f, 5, 0.7f, 5, 0.9f, 0),
+            G("H_Capucha", 0, 0, 0.35f, 14, 0.7f, 14, 0.9f, 0),
+            G("H_Farol", 0, 0, 0.35f, 25, 0.7f, 25, 0.9f, 0),
+            G("H_Guadana", 0, 0, 0.35f, 6, 0.7f, 6, 0.9f, 0) }),
     };
 
     // Habilidad (asset) → estado del Animator.
@@ -233,6 +234,15 @@ public static class AnimacionesPorPoses
         }
         AssetDatabase.SaveAssets();
         Debug.Log("[Animaciones] Listo.");
+    }
+
+    /// <summary>Solo la Plañidera, pisando sus clips: lo llama PlanideraRig después de rehacer el rig.</summary>
+    public static void GenerarPlanidera()
+    {
+        if (!AssetDatabase.IsValidFolder(Dir)) AssetDatabase.CreateFolder("Assets/_Project/Animaciones", "Generadas");
+        var planidera = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Enemies/Planidera.prefab");
+        Aplicar(planidera.transform, "Assets/_Project/Animaciones/Planidera/Planidera.controller", Planidera, true);
+        AssetDatabase.SaveAssets();
     }
 
     static void Aplicar(Transform raiz, string rutaController, Pose[] poses, bool pisar)
