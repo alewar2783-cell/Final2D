@@ -93,3 +93,6 @@ Desktop.ini
 # Affinity: copias de recuperación / autoguardado
 *.autosave
 *~lock~*
+
+# Dependencias de las herramientas de node
+node_modules/

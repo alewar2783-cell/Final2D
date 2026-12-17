@@ -20,7 +20,7 @@ public static class GrabarDemo
     public const string Archivo = "Video_Demo_Gameplay";
     const int Fps = 30;
     const string Escena = "Assets/Scenes/SampleScene.unity";
-    const string KModo = "Final2DDemo.modo", KSalida = "Final2DDemo.salida", KBatch = "Final2DDemo.batch";
+    const string KModo = "Final2DDemo.modo", KSalida = "Final2DDemo.salida", KBatch = "Final2DDemo.batch", KVideo = "Final2DDemo.video";
 
     static RecorderController _rec;
     static DemoVideo _demo;
@@ -37,7 +37,12 @@ public static class GrabarDemo
     [MenuItem("Herramientas/Video demo/Probar sin grabar")]
     public static void Probar() => Empezar("probar", null, false);
 
-    public static void Batch() => Empezar(Arg("-modo") ?? "grabar", Arg("-salida"), true);
+    // -video carpeta/archivo.mp4 graba en otro lado (pruebas); sin él va a Entregable.
+    public static void Batch()
+    {
+        SessionState.SetString(KVideo, Arg("-video") ?? "");
+        Empezar(Arg("-modo") ?? "grabar", Arg("-salida"), true);
+    }
 
     static string Arg(string n)
     {
@@ -82,7 +87,10 @@ public static class GrabarDemo
 
     static void EmpezarGrabacion()
     {
-        Directory.CreateDirectory(Carpeta);
+        string video = SessionState.GetString(KVideo, "");
+        string carpeta = video != "" ? Path.GetDirectoryName(video).Replace("\\", "/") : Carpeta;
+        string archivo = video != "" ? Path.GetFileNameWithoutExtension(video) : Archivo;
+        Directory.CreateDirectory(carpeta);
         var cs = ScriptableObject.CreateInstance<RecorderControllerSettings>();
         var m = ScriptableObject.CreateInstance<MovieRecorderSettings>();
         m.name = "Video demo";
@@ -95,8 +103,8 @@ public static class GrabarDemo
         m.ImageInputSettings = new GameViewInputSettings { OutputWidth = 1920, OutputHeight = 1080 };
         m.CaptureAudio = true;
         m.FileNameGenerator.Root = OutputPath.Root.Absolute;
-        m.FileNameGenerator.Leaf = Carpeta;
-        m.FileNameGenerator.FileName = Archivo;
+        m.FileNameGenerator.Leaf = carpeta;
+        m.FileNameGenerator.FileName = archivo;
         cs.AddRecorderSettings(m);
         cs.SetRecordModeToManual();
         cs.FrameRatePlayback = FrameRatePlayback.Constant;
@@ -105,7 +113,7 @@ public static class GrabarDemo
         _rec = new RecorderController(cs);
         _rec.PrepareRecording();
         if (!_rec.StartRecording()) Debug.LogError("[Demo] el Recorder no pudo empezar");
-        else Debug.Log($"[Demo] grabando 1920x1080 a {Fps} fps -> {Carpeta}/{Archivo}.mp4");
+        else Debug.Log($"[Demo] grabando 1920x1080 a {Fps} fps -> {carpeta}/{archivo}.mp4");
     }
 
     static void Vigilar()

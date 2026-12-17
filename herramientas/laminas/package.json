@@ -1,0 +1,10 @@
+{
+  "name": "laminas-final2d",
+  "private": true,
+  "description": "Arma las láminas de assets 2D en PNG y en PSD con capas",
+  "type": "commonjs",
+  "dependencies": {
+    "ag-psd": "^34.2.8",
+    "pngjs": "^7.0.0"
+  }
+}

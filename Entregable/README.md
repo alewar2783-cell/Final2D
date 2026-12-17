@@ -1,7 +1,7 @@
 # La Cripta del Bosque: entrega final
 
 **Materia:** Diseño y Animación 2D (UAI)
-**Grupo:** Tamara D'Angelo y Alejo Warner
+**Grupo:** Tamara y Alejo Warner
 **Motor:** Unity 6000.3.14f1, URP 2D, 2D Animation y PSD Importer
 
 Juego por turnos de exploración y combate. Dos héroes, el Arponero y el Mangual, cruzan el Bosque, el Bosque Profundo y la Cripta hasta enfrentar al Señor de la Cripta. El arte es un collage fotográfico pasado por filtros.
@@ -11,13 +11,15 @@ Juego por turnos de exploración y combate. Dos héroes, el Arponero y el Mangua
 | Archivo | Qué es |
 |---|---|
 | `Video_Demo_Gameplay.mp4` | Demo de 1:15, 1920×1080 a 30 fps, grabada desde el juego con Unity Recorder. |
-| `Laminas/` | Nueve láminas en 4K con todos los assets 2D. |
+| `Laminas/` | Nueve láminas en 4K con todos los assets 2D, en PNG. |
+| `Laminas/PSD/` | Las mismas láminas en PSD: un grupo por asset, con la caja, la imagen y el epígrafe en capas separadas, y las sombras como estilos de capa. |
+| `PSD/` | Todos los archivos fuente en PSD, con sus capas, ajustes y estilos. Ver `PSD/LEEME.md`. |
 | `Creditos/` | Autores y licencias de las fotos del collage y de las tipografías. |
 
 ## El video, paso a paso
 
 1. Menú principal: el cursor pasa por los botones y abre las opciones.
-2. Nueva partida en el Bosque. El grupo camina con parallax de cuatro capas.
+2. Nueva partida en el Bosque. El grupo camina con parallax: cielo, plano medio, suelo y primer plano se mueven a distinta velocidad.
 3. Cofre: se abre y entrega el botín.
 4. Primera pelea contra el Ciervo Hueco. Se ve la transición a la sala, el turno, la selección de habilidad y objetivo, y la reacción al daño (destello, sacudida y número flotante).
 5. Altar en el Bosque Profundo.
@@ -41,7 +43,13 @@ Para que entre en un minuto, la demo baja la vida de los enemigos. El resto del 
 | 07 Interfaz | Kit de UI: botones en 4 estados, paneles, barras, deslizador, casilla y marcadores. |
 | 08 Pantallas | Menú, logo, victoria, derrota y retratos de enemigos. |
 
-## Animación
+## Animación y game feel
+
+- **Parallax**: cada zona tiene cuatro capas que se mueven a distinta velocidad. Al pasar de una zona a la siguiente, los fondos se funden en lugar de cortarse.
+- **Menú principal**: entrada con fundido, el fondo respira y sigue un poco al mouse, niebla, brasas que suben y la puerta de la cripta titilando. Un rombo de cobre marca el botón activo.
+- **Mapa**: el marcador se apaga y aparece en la casilla nueva con un pequeño golpe, y respira mientras el grupo está quieto.
+- **Números de daño** en Cinzel, la tipografía del juego, con contorno grueso, degradado y sombra. El crítico sale más grande y con el cartel ¡CRÍTICO!.
+- **Aros del piso** (turno y objetivo) detrás del panel y de las barras, para que no tapen la interfaz.
 
 - Los personajes son PSB rigueados por partes, con un hueso por pieza (2D Animation).
 - Cada personaje tiene clips de reposo, ataque y daño en el Animator.
