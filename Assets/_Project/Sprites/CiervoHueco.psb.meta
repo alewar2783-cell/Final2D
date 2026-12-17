@@ -83,7 +83,7 @@ ScriptedImporter:
       y: 0
       width: 0
       height: 0
-    spriteID: 2992cdc9b0047f4418a9657369815c43
+    spriteID: a5100e53f608334489baf97c6ed6406f
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -95,7 +95,7 @@ ScriptedImporter:
     spritePosition: {x: 0, y: 0}
   multiSpriteImportData: []
   layeredSpriteImportData:
-  - name: Brazo-Der
+  - name: Musgo-2
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
@@ -103,17 +103,17 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 264
-      y: 551
-      width: 121
-      height: 171
-    spriteID: 6f04bfcbcee9c4d46a3246105572d385
+      x: 919
+      y: 451
+      width: 56
+      height: 71
+    spriteID: 3ab2db393eb2447459d3a359c1dd5d5b
     spriteBone:
-    - name: H_Brazo_Der
-      guid: 46c5eaa7bddd46d41b5b800466c79180
-      position: {x: 82, y: 141, z: 0}
-      rotation: {x: 0, y: 0, z: -0.85463893, w: 0.5192228}
-      length: 117.18362
+    - name: H_Musgo_2
+      guid: 9ebe489f0de08f848982de73a7f386e3
+      position: {x: 34.399994, y: 65, z: 0}
+      rotation: {x: 0, y: 0, z: -0.77958447, w: 0.6262971}
+      length: 29.69781
       parentId: -1
       color:
         serializedVersion: 2
@@ -130,7 +130,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 121, y: 0}
+    - position: {x: 56, y: 0}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -140,7 +140,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 121, y: 171}
+    - position: {x: 56, y: 71}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -150,7 +150,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0, y: 171}
+    - position: {x: 0, y: 71}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -168,8 +168,458 @@ ScriptedImporter:
     - {x: 2, y: 3}
     - {x: 3, y: 0}
     tessellationDetail: 0
-    uvTransform: {x: 264, y: 551}
-    spritePosition: {x: 258, y: 449}
+    uvTransform: {x: 919, y: 451}
+    spritePosition: {x: 223, y: 502}
+  - name: Musgo-1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 826
+      y: 451
+      width: 85
+      height: 63
+    spriteID: 00d12a10a51761841a53a00aba982792
+    spriteBone:
+    - name: H_Musgo_1
+      guid: 7be5f73583ab9244c98bead94b22a2fb
+      position: {x: 23.799988, y: 48.700012, z: 0}
+      rotation: {x: 0, y: 0, z: -0.3627548, w: 0.93188465}
+      length: 24.700827
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 85, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 85, y: 63}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 63}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 826, y: 451}
+    spritePosition: {x: 360, y: 636}
+  - name: Oreja
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 693
+      y: 166
+      width: 81
+      height: 40
+    spriteID: 890f6a5090231fa488f34ee151781fe7
+    spriteBone:
+    - name: H_Oreja
+      guid: bc8b4a875c813ac4dafab3cab9f07323
+      position: {x: 8.399994, y: 14, z: 0}
+      rotation: {x: 0, y: 0, z: 0.0908805, w: 0.9958618}
+      length: 33.147556
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 81, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 81, y: 40}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 40}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 693, y: 166}
+    spritePosition: {x: 231, y: 607}
+  - name: Cabeza
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 226
+      width: 161
+      height: 129
+    spriteID: ed072a5f832275e468210b5e2cf5922a
+    spriteBone:
+    - name: H_Cabeza
+      guid: 1588d95b189d2cb47b8bc5b921ec8179
+      position: {x: 121.899994, y: 39.5, z: 0}
+      rotation: {x: 0, y: 0, z: 0.96520865, w: 0.261481}
+      length: 48.537197
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 161, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 161, y: 129}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 129}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 226}
+    spritePosition: {x: 104, y: 514}
+  - name: Mandibula
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 826
+      y: 363
+      width: 153
+      height: 80
+    spriteID: 7866b2a3c5f49a842a9d0eeebc698a54
+    spriteBone:
+    - name: H_Mandibula
+      guid: 0db7477ee23a0014cb687e380f549abf
+      position: {x: 131.4, y: 31.5, z: 0}
+      rotation: {x: 0, y: 0, z: 0.99710417, w: 0.076047674}
+      length: 56.048275
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 153, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 153, y: 80}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 80}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 826, y: 363}
+    spritePosition: {x: 90, y: 504}
+  - name: Cuello
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 131
+      y: 363
+      width: 129
+      height: 143
+    spriteID: e94966786a1cfd84abb15c077a8cc0df
+    spriteBone:
+    - name: H_Cuello
+      guid: af68726a262b96c47a63b327c4dc1030
+      position: {x: 111.600006, y: 66.599976, z: 0}
+      rotation: {x: 0, y: 0, z: 0.99997145, w: 0.0075588264}
+      length: 92.61059
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 129, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 129, y: 143}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 143}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 131, y: 363}
+    spritePosition: {x: 207, y: 486}
+  - name: Mano-Der
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 203
+      y: 545
+      width: 89
+      height: 133
+    spriteID: 5661142977543e14881ee7660ef3c50c
+    spriteBone:
+    - name: H_Mano_Der
+      guid: 590f446102bcf2443b3408fa76a9c999
+      position: {x: 57.899994, y: 125.29999, z: 0}
+      rotation: {x: 0, y: 0, z: -0.7848316, w: 0.6197091}
+      length: 59.934116
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 89, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 89, y: 133}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 133}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 203, y: 545}
+    spritePosition: {x: 334, y: 217}
   - name: Antebrazo-Der
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -178,17 +628,17 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 265
-      y: 4
-      width: 154
-      height: 259
-    spriteID: fa1b771b1acc5c2479ef3e5ba9eaa93d
+      x: 112
+      y: 545
+      width: 83
+      height: 175
+    spriteID: 1c5da7334bb327b4ea82bcd34ac4b20e
     spriteBone:
     - name: H_Antebrazo_Der
-      guid: 69baf10f37933574087e2505220f06a6
-      position: {x: 125, y: 230, z: 0}
-      rotation: {x: 0, y: 0, z: -0.8462652, w: 0.53276193}
-      length: 161.91356
+      guid: 56548fb5b75c9af479e1be81fd11aa8d
+      position: {x: 50.600006, y: 165.20001, z: 0}
+      rotation: {x: 0, y: 0, z: -0.73695046, w: 0.6759467}
+      length: 157.78722
       parentId: -1
       color:
         serializedVersion: 2
@@ -205,7 +655,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 154, y: 0}
+    - position: {x: 83, y: 0}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -215,7 +665,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 154, y: 259}
+    - position: {x: 83, y: 175}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -225,7 +675,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0, y: 259}
+    - position: {x: 0, y: 175}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -243,8 +693,233 @@ ScriptedImporter:
     - {x: 2, y: 3}
     - {x: 3, y: 0}
     tessellationDetail: 0
-    uvTransform: {x: 265, y: 4}
-    spritePosition: {x: 161, y: 256}
+    uvTransform: {x: 112, y: 545}
+    spritePosition: {x: 355, y: 334}
+  - name: Brazo-Der
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 531
+      y: 363
+      width: 86
+      height: 174
+    spriteID: 46004b7fc2126b24fa2c82fb0f7b1a35
+    spriteBone:
+    - name: H_Brazo_Der
+      guid: 9e9163c6e469ee74ea33e811051cfa1b
+      position: {x: 43.700012, y: 135.20001, z: 0}
+      rotation: {x: 0, y: 0, z: -0.6891097, w: 0.72465706}
+      length: 125.35842
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 86, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 86, y: 174}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 174}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 531, y: 363}
+    spritePosition: {x: 356, y: 489}
+  - name: Torso
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 248
+      height: 214
+    spriteID: 5122bdd8125bc084596a7c3763adc90d
+    spriteBone:
+    - name: H_Torso
+      guid: f96785965c003af4089daff5ee925183
+      position: {x: 178.20001, y: 37.200012, z: 0}
+      rotation: {x: 0, y: 0, z: 0.98846406, w: 0.15145558}
+      length: 139.60474
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 248, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 248, y: 214}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 214}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 274, y: 474}
+  - name: Vientre
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 693
+      y: 4
+      width: 146
+      height: 154
+    spriteID: 5a5b0363d7d637042bdacba5bae647da
+    spriteBone:
+    - name: H_Vientre
+      guid: 7d1b191b06cfdaa46be160361e5c282b
+      position: {x: 72.79999, y: 93.20001, z: 0}
+      rotation: {x: 0, y: 0, z: 0.8044829, w: 0.5939758}
+      length: 46.87727
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 146, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 146, y: 154}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 154}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 693, y: 4}
+    spritePosition: {x: 393, y: 373}
   - name: Muslo-Der
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -253,17 +928,167 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 268
-      y: 301
-      width: 113
-      height: 197
-    spriteID: cb282ea014381e94fa3dbf4da40ac3a0
+      x: 4
+      y: 545
+      width: 100
+      height: 182
+    spriteID: 081e0359b08245f479fd705b4e7453f1
     spriteBone:
     - name: H_Muslo_Der
-      guid: 68ee14ea2a3ae8541ae7cc4d611dc951
-      position: {x: 64, y: 158, z: 0}
-      rotation: {x: 0, y: 0, z: -0.7917426, w: 0.61085486}
-      length: 126.12692
+      guid: c4fe0ac040bae4c4d97256823287a7ad
+      position: {x: 20.799988, y: 141.20001, z: 0}
+      rotation: {x: 0, y: 0, z: -0.4695851, w: 0.88288724}
+      length: 118.430084
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 100, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 100, y: 182}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 182}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 545}
+    spritePosition: {x: 481, y: 280}
+  - name: Pata-Der
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 363
+      width: 119
+      height: 174
+    spriteID: a1ee8a41d686a2e4b8260077012a0895
+    spriteBone:
+    - name: H_Pata_Der
+      guid: e4a6761157d147946a20de496ba2102f
+      position: {x: 57.5, y: 157.79999, z: 0}
+      rotation: {x: 0, y: 0, z: -0.69451827, w: 0.71947503}
+      length: 70.84412
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 119, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 119, y: 174}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 174}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 363}
+    spritePosition: {x: 510, y: 165}
+  - name: Muslo-Izq
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 268
+      y: 363
+      width: 113
+      height: 163
+    spriteID: eae816f04c7caa847ab6fd1395c936be
+    spriteBone:
+    - name: H_Muslo_Izq
+      guid: c62463f68dc4bdf41a7ced0b2896208f
+      position: {x: 62.799988, y: 136.79999, z: 0}
+      rotation: {x: 0, y: 0, z: -0.69092333, w: 0.72292805}
+      length: 114.9177
       parentId: -1
       color:
         serializedVersion: 2
@@ -290,7 +1115,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 113, y: 197}
+    - position: {x: 113, y: 163}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -300,82 +1125,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0, y: 197}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    spritePhysicsOutline: []
-    indices: 000000000100000002000000000000000200000003000000
-    edges:
-    - {x: 0, y: 1}
-    - {x: 1, y: 2}
-    - {x: 2, y: 3}
-    - {x: 3, y: 0}
-    tessellationDetail: 0
-    uvTransform: {x: 268, y: 301}
-    spritePosition: {x: 315, y: 274}
-  - name: Pata-Der
-    originalName: 
-    pivot: {x: 0.5, y: 0.5}
-    alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 389
-      y: 301
-      width: 92
-      height: 213
-    spriteID: a58ce9af6c683a94abeb2d0d1a7c0b2c
-    spriteBone:
-    - name: H_Pata_Der
-      guid: 984cbdbecd3b911499d0aeba39a054ab
-      position: {x: 28, y: 185, z: 0}
-      rotation: {x: 0, y: 0, z: -0.66017365, w: 0.751113}
-      length: 171.41762
-      parentId: -1
-      color:
-        serializedVersion: 2
-        rgba: 4283484415
-    spriteOutline: []
-    vertices:
-    - position: {x: 0, y: 0}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 92, y: 0}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 92, y: 213}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0, y: 213}
+    - position: {x: 0, y: 163}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -393,383 +1143,8 @@ ScriptedImporter:
     - {x: 2, y: 3}
     - {x: 3, y: 0}
     tessellationDetail: 0
-    uvTransform: {x: 389, y: 301}
-    spritePosition: {x: 319, y: 125}
-  - name: Cabeza
-    originalName: 
-    pivot: {x: 0.5, y: 0.5}
-    alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 4
-      y: 551
-      width: 252
-      height: 196
-    spriteID: 318313ec94075654d99dbe2a4a4ff41d
-    spriteBone:
-    - name: H_Cabeza
-      guid: 8651f37c97b14c6478044447e0e60d1d
-      position: {x: 185, y: 108, z: 0}
-      rotation: {x: 0, y: 0, z: -0.9863939, w: 0.16439888}
-      length: 148
-      parentId: -1
-      color:
-        serializedVersion: 2
-        rgba: 4283484415
-    spriteOutline: []
-    vertices:
-    - position: {x: 0, y: 0}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 252, y: 0}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 252, y: 196}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0, y: 196}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    spritePhysicsOutline: []
-    indices: 000000000100000002000000000000000200000003000000
-    edges:
-    - {x: 0, y: 1}
-    - {x: 1, y: 2}
-    - {x: 2, y: 3}
-    - {x: 3, y: 0}
-    tessellationDetail: 0
-    uvTransform: {x: 4, y: 551}
-    spritePosition: {x: 105, y: 540}
-  - name: Cuello
-    originalName: 
-    pivot: {x: 0.5, y: 0.5}
-    alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 132
-      y: 755
-      width: 120
-      height: 124
-    spriteID: e27678a2c65d5534798d42267346bea1
-    spriteBone:
-    - name: H_Cuello
-      guid: 60cb11453fb644a4d9e3da47e79465a3
-      position: {x: 75, y: 33, z: 0}
-      rotation: {x: 0, y: 0, z: 0.9024603, w: 0.43077302}
-      length: 87.458565
-      parentId: -1
-      color:
-        serializedVersion: 2
-        rgba: 4283484415
-    spriteOutline: []
-    vertices:
-    - position: {x: 0, y: 0}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 120, y: 0}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 120, y: 124}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0, y: 124}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    spritePhysicsOutline: []
-    indices: 000000000100000002000000000000000200000003000000
-    edges:
-    - {x: 0, y: 1}
-    - {x: 1, y: 2}
-    - {x: 2, y: 3}
-    - {x: 3, y: 0}
-    tessellationDetail: 0
-    uvTransform: {x: 132, y: 755}
-    spritePosition: {x: 270, y: 547}
-  - name: Torso
-    originalName: 
-    pivot: {x: 0.5, y: 0.5}
-    alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 4
-      y: 4
-      width: 253
-      height: 289
-    spriteID: 2f1cbfd177545af4c8472a140c31b254
-    spriteBone:
-    - name: H_Torso
-      guid: a88ed43f6c52eda4a887b7d27b9060e5
-      position: {x: 149, y: 52, z: 0}
-      rotation: {x: 0, y: 0, z: 0.8506508, w: 0.52573115}
-      length: 201.24612
-      parentId: -1
-      color:
-        serializedVersion: 2
-        rgba: 4283484415
-    spriteOutline: []
-    vertices:
-    - position: {x: 0, y: 0}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 253, y: 0}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 253, y: 289}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0, y: 289}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    spritePhysicsOutline: []
-    indices: 000000000100000002000000000000000200000003000000
-    edges:
-    - {x: 0, y: 1}
-    - {x: 1, y: 2}
-    - {x: 2, y: 3}
-    - {x: 3, y: 0}
-    tessellationDetail: 0
-    uvTransform: {x: 4, y: 4}
-    spritePosition: {x: 281, y: 358}
-  - name: Cornamenta
-    originalName: 
-    pivot: {x: 0.5, y: 0.5}
-    alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 4
-      y: 301
-      width: 256
-      height: 242
-    spriteID: 6a43734f311fc7443bec8e307983999d
-    spriteBone:
-    - name: H_Cornamenta
-      guid: eaea5bb98215d224b856ec3c8fe83c24
-      position: {x: 118, y: 62, z: 0}
-      rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
-      length: 120
-      parentId: -1
-      color:
-        serializedVersion: 2
-        rgba: 4283484415
-    spriteOutline: []
-    vertices:
-    - position: {x: 0, y: 0}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 256, y: 0}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 256, y: 242}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0, y: 242}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    spritePhysicsOutline: []
-    indices: 000000000100000002000000000000000200000003000000
-    edges:
-    - {x: 0, y: 1}
-    - {x: 1, y: 2}
-    - {x: 2, y: 3}
-    - {x: 3, y: 0}
-    tessellationDetail: 0
-    uvTransform: {x: 4, y: 301}
-    spritePosition: {x: 182, y: 638}
-  - name: Muslo-Izq
-    originalName: 
-    pivot: {x: 0.5, y: 0.5}
-    alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 393
-      y: 551
-      width: 92
-      height: 187
-    spriteID: f548b9b9725b2a24da377d2dc0abc9c2
-    spriteBone:
-    - name: H_Muslo_Izq
-      guid: a63a7a639799a5c478c5507250603388
-      position: {x: 45, y: 150, z: 0}
-      rotation: {x: 0, y: 0, z: -0.70710677, w: 0.70710677}
-      length: 126
-      parentId: -1
-      color:
-        serializedVersion: 2
-        rgba: 4283484415
-    spriteOutline: []
-    vertices:
-    - position: {x: 0, y: 0}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 92, y: 0}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 92, y: 187}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0, y: 187}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    spritePhysicsOutline: []
-    indices: 000000000100000002000000000000000200000003000000
-    edges:
-    - {x: 0, y: 1}
-    - {x: 1, y: 2}
-    - {x: 2, y: 3}
-    - {x: 3, y: 0}
-    tessellationDetail: 0
-    uvTransform: {x: 393, y: 551}
-    spritePosition: {x: 403, y: 290}
+    uvTransform: {x: 268, y: 363}
+    spritePosition: {x: 385, y: 262}
   - name: Pata-Izq
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -778,17 +1153,17 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 427
+      x: 847
       y: 4
-      width: 80
-      height: 216
-    spriteID: 54c85f29b7975ed40b73f6ab06111ab1
+      width: 124
+      height: 172
+    spriteID: 37843937d982032428470b7085655092
     spriteBone:
     - name: H_Pata_Izq
-      guid: 08fde4d46862e754388ffc1213bf9598
-      position: {x: 27, y: 187, z: 0}
-      rotation: {x: 0, y: 0, z: -0.66973907, w: 0.7425965}
-      length: 174.92856
+      guid: 0099e25cd6d82a3469e0b406a09a2464
+      position: {x: 79, y: 158.70001, z: 0}
+      rotation: {x: 0, y: 0, z: -0.7834843, w: 0.62141156}
+      length: 74.66118
       parentId: -1
       color:
         serializedVersion: 2
@@ -805,7 +1180,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 80, y: 0}
+    - position: {x: 124, y: 0}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -815,7 +1190,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 80, y: 216}
+    - position: {x: 124, y: 172}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -825,7 +1200,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0, y: 216}
+    - position: {x: 0, y: 172}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -843,9 +1218,9 @@ ScriptedImporter:
     - {x: 2, y: 3}
     - {x: 3, y: 0}
     tessellationDetail: 0
-    uvTransform: {x: 427, y: 4}
-    spritePosition: {x: 421, y: 127}
-  - name: Brazo-Izq
+    uvTransform: {x: 847, y: 4}
+    spritePosition: {x: 374, y: 125}
+  - name: Mano-Izq
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
@@ -853,17 +1228,17 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 260
-      y: 755
-      width: 66
-      height: 168
-    spriteID: 12455076ff5d6c4438b91051222da8e4
+      x: 718
+      y: 363
+      width: 100
+      height: 128
+    spriteID: ed2c237a15a2c3641b1608f7fbac7db4
     spriteBone:
-    - name: H_Brazo_Izq
-      guid: 243bda9691d998743a349018f8d3f865
-      position: {x: 32, y: 141, z: 0}
-      rotation: {x: 0, y: 0, z: -0.6805988, w: 0.7326563}
-      length: 122.33152
+    - name: H_Mano_Izq
+      guid: 87abdb4e4bd78a545aa8afe8083aad4d
+      position: {x: 74.100006, y: 118.099976, z: 0}
+      rotation: {x: 0, y: 0, z: -0.8387258, w: 0.544554}
+      length: 59.225143
       parentId: -1
       color:
         serializedVersion: 2
@@ -880,7 +1255,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 66, y: 0}
+    - position: {x: 100, y: 0}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -890,7 +1265,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 66, y: 168}
+    - position: {x: 100, y: 128}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -900,7 +1275,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0, y: 168}
+    - position: {x: 0, y: 128}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -918,8 +1293,8 @@ ScriptedImporter:
     - {x: 2, y: 3}
     - {x: 3, y: 0}
     tessellationDetail: 0
-    uvTransform: {x: 260, y: 755}
-    spritePosition: {x: 363, y: 447}
+    uvTransform: {x: 718, y: 363}
+    spritePosition: {x: 138, y: 212}
   - name: Antebrazo-Izq
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -928,17 +1303,17 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 4
-      y: 755
-      width: 120
-      height: 253
-    spriteID: f34fa6b06678f2e4d9d5b1b8ae028417
+      x: 389
+      y: 363
+      width: 134
+      height: 130
+    spriteID: 289c305c2a99c85438004245ca97f72e
     spriteBone:
     - name: H_Antebrazo_Izq
-      guid: b13a5aadd81364849af148423b68fe7d
-      position: {x: 99, y: 217, z: 0}
-      rotation: {x: 0, y: 0, z: -0.82670075, w: 0.5626419}
-      length: 152.64337
+      guid: 18351fbb6132ac04ba972bf15ae7ba29
+      position: {x: 129.1, y: 106.70001, z: 0}
+      rotation: {x: 0, y: 0, z: -0.9380998, w: 0.3463651}
+      length: 148.80357
       parentId: -1
       color:
         serializedVersion: 2
@@ -955,7 +1330,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 120, y: 0}
+    - position: {x: 134, y: 0}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -965,7 +1340,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 120, y: 253}
+    - position: {x: 134, y: 130}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -975,7 +1350,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0, y: 253}
+    - position: {x: 0, y: 130}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -993,8 +1368,233 @@ ScriptedImporter:
     - {x: 2, y: 3}
     - {x: 3, y: 0}
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 755}
-    spritePosition: {x: 305, y: 249}
+    uvTransform: {x: 389, y: 363}
+    spritePosition: {x: 196, y: 320}
+  - name: Brazo-Izq
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 625
+      y: 363
+      width: 85
+      height: 167
+    spriteID: 50e023cc3e4e8b7449b799505413b9fd
+    spriteBone:
+    - name: H_Brazo_Izq
+      guid: f3e7f9d2dc6726149b59069290fb5922
+      position: {x: 44.600006, y: 138.59998, z: 0}
+      rotation: {x: 0, y: 0, z: -0.6888797, w: 0.7248756}
+      length: 125.762924
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 85, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 85, y: 167}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 167}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 625, y: 363}
+    spritePosition: {x: 274, y: 414}
+  - name: Cornamenta-1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 511
+      y: 4
+      width: 174
+      height: 199
+    spriteID: f75e65d1a3ffe2e43a941ced0970652f
+    spriteBone:
+    - name: H_Cornamenta_1
+      guid: ead672a1ee234e4458e699032ac80d59
+      position: {x: 71.399994, y: 14, z: 0}
+      rotation: {x: 0, y: 0, z: 0.64090455, w: 0.76762056}
+      length: 87.403435
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 174, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 174, y: 199}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 199}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 511, y: 4}
+    spritePosition: {x: 123, y: 616}
+  - name: Cornamenta-2
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 260
+      y: 4
+      width: 243
+      height: 203
+    spriteID: 30979a14e6aeec64899de39410c87f5d
+    spriteBone:
+    - name: H_Cornamenta_2
+      guid: ad729fe366cc14b4ab7382a633e8861e
+      position: {x: 13.899994, y: 13.5, z: 0}
+      rotation: {x: 0, y: 0, z: 0.33632874, w: 0.9417446}
+      length: 139.70634
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 243, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 243, y: 203}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 203}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 260, y: 4}
+    spritePosition: {x: 212, y: 612}
   spriteImportData: []
   rigSpriteImportData: []
   sharedRigSpriteImportData: []
@@ -1008,232 +1608,367 @@ ScriptedImporter:
     boneReadOnly: 0
   characterData:
     bones:
-    - name: H_Cadera
-      guid: 307c661b1ff64314fbd575509cc57a8b
-      position: {x: 430, y: 400, z: 0}
-      rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
-      length: 30
+    - name: H_Vientre
+      guid: 7d1b191b06cfdaa46be160361e5c282b
+      position: {x: 465.8, y: 466.2, z: 0}
+      rotation: {x: 0, y: 0, z: 0.8044829, w: 0.5939758}
+      length: 46.87727
       parentId: -1
       color:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Torso
-      guid: a88ed43f6c52eda4a887b7d27b9060e5
-      position: {x: 9.999999, y: 0.00000059604645, z: 0}
-      rotation: {x: 0, y: 0, z: 0.22975288, w: 0.973249}
-      length: 201.24612
+      guid: f96785965c003af4089daff5ee925183
+      position: {x: 47.009537, y: -0.25002885, z: 0}
+      rotation: {x: 0, y: 0, z: 0.46528035, w: 0.88516337}
+      length: 139.60474
       parentId: 0
       color:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Cuello
-      guid: 60cb11453fb644a4d9e3da47e79465a3
-      position: {x: 190.06578, y: 0.000015199184, z: 0}
-      rotation: {x: 0, y: 0, z: 0.10801413, w: 0.9941494}
-      length: 87.458565
+      guid: af68726a262b96c47a63b327c4dc1030
+      position: {x: 139.86661, y: 0.50145423, z: 0}
+      rotation: {x: 0, y: 0, z: 0.14397965, w: 0.98958063}
+      length: 92.61059
       parentId: 1
       color:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Cabeza
-      guid: 8651f37c97b14c6478044447e0e60d1d
-      position: {x: 87.45855, y: 0.000012457371, z: 0}
-      rotation: {x: 0, y: 0, z: -0.57327527, w: -0.8193628}
-      length: 148
+      guid: 1588d95b189d2cb47b8bc5b921ec8179
+      position: {x: 92.70303, y: 0.501445, z: 0}
+      rotation: {x: 0, y: 0, z: -0.25417775, w: 0.96715754}
+      length: 48.537197
       parentId: 2
       color:
         serializedVersion: 2
         rgba: 4283484415
-    - name: H_Cornamenta
-      guid: eaea5bb98215d224b856ec3c8fe83c24
-      position: {x: -26.324312, y: -45.94595, z: 0}
-      rotation: {x: 0, y: 0, z: 0.8137335, w: -0.58123815}
-      length: 120
+    - name: H_Mandibula
+      guid: 0db7477ee23a0014cb687e380f549abf
+      position: {x: -5.201164, y: 17.810053, z: 0}
+      rotation: {x: 0, y: 0, z: 0.18732198, w: 0.98229855}
+      length: 56.048275
+      parentId: 3
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    - name: H_Oreja
+      guid: bc8b4a875c813ac4dafab3cab9f07323
+      position: {x: 22.41785, y: -65.08411, z: 0}
+      rotation: {x: 0, y: 0, z: -0.9374508, w: 0.34811765}
+      length: 33.147556
+      parentId: 3
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    - name: H_Cornamenta_1
+      guid: ead672a1ee234e4458e699032ac80d59
+      position: {x: 65.80726, y: -50.13887, z: 0}
+      rotation: {x: 0, y: 0, z: -0.57332957, w: 0.81932485}
+      length: 87.403435
+      parentId: 3
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    - name: H_Cornamenta_2
+      guid: ad729fe366cc14b4ab7382a633e8861e
+      position: {x: 36.343254, y: -62.154396, z: 0}
+      rotation: {x: 0, y: 0, z: -0.82103646, w: 0.57087576}
+      length: 139.70634
+      parentId: 3
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    - name: H_Musgo_2
+      guid: 9ebe489f0de08f848982de73a7f386e3
+      position: {x: -20.37819, y: -27.554123, z: 0}
+      rotation: {x: 0, y: 0, z: -0.80835396, w: -0.5886968}
+      length: 29.69781
       parentId: 3
       color:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Brazo_Der
-      guid: 46c5eaa7bddd46d41b5b800466c79180
-      position: {x: 201.24612, y: 0.000016093254, z: 0}
-      rotation: {x: 0, y: 0, z: -0.8909875, w: -0.45402777}
-      length: 117.18362
+      guid: 9e9163c6e469ee74ea33e811051cfa1b
+      position: {x: 83.92553, y: -92.09645, z: 0}
+      rotation: {x: 0, y: 0, z: -0.82066697, w: -0.57140684}
+      length: 125.35842
       parentId: 1
       color:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Antebrazo_Der
-      guid: 69baf10f37933574087e2505220f06a6
-      position: {x: 117.183624, y: 0.000017762184, z: 0}
-      rotation: {x: 0, y: 0, z: 0.015918905, w: 0.9998733}
-      length: 161.91356
-      parentId: 5
+      guid: 56548fb5b75c9af479e1be81fd11aa8d
+      position: {x: 125.13856, y: -0.38942593, z: 0}
+      rotation: {x: 0, y: 0, z: -0.06823491, w: 0.9976693}
+      length: 157.78722
+      parentId: 9
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    - name: H_Mano_Der
+      guid: 590f446102bcf2443b3408fa76a9c999
+      position: {x: 157.49695, y: -0.12549837, z: 0}
+      rotation: {x: 0, y: 0, z: -0.07380944, w: 0.9972724}
+      length: 59.934116
+      parentId: 10
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    - name: H_Musgo_1
+      guid: 7be5f73583ab9244c98bead94b22a2fb
+      position: {x: 117.210815, y: -145.06012, z: 0}
+      rotation: {x: 0, y: 0, z: -0.9760757, w: -0.21743086}
+      length: 24.700827
+      parentId: 1
       color:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Brazo_Izq
-      guid: 243bda9691d998743a349018f8d3f865
-      position: {x: 174.86052, y: -48.299053, z: 0}
-      rotation: {x: 0, y: 0, z: -0.9810467, w: -0.19377166}
-      length: 122.33152
+      guid: f3e7f9d2dc6726149b59069290fb5922
+      position: {x: 139.86661, y: 0.50145423, z: 0}
+      rotation: {x: 0, y: 0, z: -0.8208482, w: -0.57114637}
+      length: 125.762924
       parentId: 1
       color:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Antebrazo_Izq
-      guid: b13a5aadd81364849af148423b68fe7d
-      position: {x: 122.33152, y: 0.0000030994415, z: 0}
-      rotation: {x: 0, y: 0, z: -0.22275409, w: 0.9748747}
-      length: 152.64337
-      parentId: 7
+      guid: 18351fbb6132ac04ba972bf15ae7ba29
+      position: {x: 126.06761, y: 0.08459998, z: 0}
+      rotation: {x: 0, y: 0, z: -0.44140184, w: 0.89730954}
+      length: 148.80357
+      parentId: 13
+      color:
+        serializedVersion: 2
+        rgba: 4283484415
+    - name: H_Mano_Izq
+      guid: 87abdb4e4bd78a545aa8afe8083aad4d
+      position: {x: 148.6626, y: -0.010996867, z: 0}
+      rotation: {x: 0, y: 0, z: 0.22034073, w: 0.975423}
+      length: 59.225143
+      parentId: 14
       color:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Muslo_Der
-      guid: 68ee14ea2a3ae8541ae7cc4d611dc951
-      position: {x: 31.999994, y: 51, z: 0}
-      rotation: {x: 0, y: 0, z: -0.9917862, w: -0.12790704}
-      length: 126.12692
+      guid: c4fe0ac040bae4c4d97256823287a7ad
+      position: {x: -53.603775, y: -21.157375, z: 0}
+      rotation: {x: 0, y: 0, z: -0.98918986, w: 0.14664052}
+      length: 118.430084
       parentId: 0
       color:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Pata_Der
-      guid: 984cbdbecd3b911499d0aeba39a054ab
-      position: {x: 126.12693, y: 0.000008821487, z: 0}
-      rotation: {x: 0, y: 0, z: 0.19141789, w: 0.9815086}
-      length: 171.41762
-      parentId: 9
+      guid: e4a6761157d147946a20de496ba2102f
+      position: {x: 118.31644, y: -0.5263888, z: 0}
+      rotation: {x: 0, y: 0, z: -0.27532658, w: 0.96135074}
+      length: 70.84412
+      parentId: 16
       color:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Muslo_Izq
-      guid: a63a7a639799a5c478c5507250603388
-      position: {x: 40, y: -17.999996, z: 0}
-      rotation: {x: 0, y: 0, z: -1, w: -0.00000004371139}
-      length: 126
+      guid: c62463f68dc4bdf41a7ced0b2896208f
+      position: {x: -59.11437, y: 37.043945, z: 0}
+      rotation: {x: 0, y: 0, z: -0.991975, w: -0.12643422}
+      length: 114.9177
       parentId: 0
       color:
         serializedVersion: 2
         rgba: 4283484415
     - name: H_Pata_Izq
-      guid: 08fde4d46862e754388ffc1213bf9598
-      position: {x: 125.99999, y: -0.0000075101852, z: 0}
-      rotation: {x: 0, y: 0, z: 0.051518004, w: 0.99867207}
-      length: 174.92856
-      parentId: 11
+      guid: 0099e25cd6d82a3469e0b406a09a2464
+      position: {x: 115.21738, y: -0.013574205, z: 0}
+      rotation: {x: 0, y: 0, z: -0.13705501, w: 0.99056345}
+      length: 74.66118
+      parentId: 18
       color:
         serializedVersion: 2
         rgba: 4283484415
     parts:
     - spritePosition:
-        x: 363
-        y: 447
-        width: 66
-        height: 168
-      spriteId: 12455076ff5d6c4438b91051222da8e4
-      bones: 07000000
+        x: 223
+        y: 502
+        width: 56
+        height: 71
+      spriteId: 3ab2db393eb2447459d3a359c1dd5d5b
+      bones: 08000000
       parentGroup: -1
       order: 0
     - spritePosition:
-        x: 305
-        y: 249
-        width: 120
-        height: 253
-      spriteId: f34fa6b06678f2e4d9d5b1b8ae028417
-      bones: 08000000
+        x: 360
+        y: 636
+        width: 85
+        height: 63
+      spriteId: 00d12a10a51761841a53a00aba982792
+      bones: 0c000000
       parentGroup: -1
       order: 1
     - spritePosition:
-        x: 403
-        y: 290
-        width: 92
-        height: 187
-      spriteId: f548b9b9725b2a24da377d2dc0abc9c2
-      bones: 0b000000
+        x: 231
+        y: 607
+        width: 81
+        height: 40
+      spriteId: 890f6a5090231fa488f34ee151781fe7
+      bones: 05000000
       parentGroup: -1
       order: 2
     - spritePosition:
-        x: 421
-        y: 127
-        width: 80
-        height: 216
-      spriteId: 54c85f29b7975ed40b73f6ab06111ab1
-      bones: 0c000000
+        x: 104
+        y: 514
+        width: 161
+        height: 129
+      spriteId: ed072a5f832275e468210b5e2cf5922a
+      bones: 03000000
       parentGroup: -1
       order: 3
     - spritePosition:
-        x: 105
-        y: 540
-        width: 252
-        height: 196
-      spriteId: 318313ec94075654d99dbe2a4a4ff41d
-      bones: 03000000
+        x: 90
+        y: 504
+        width: 153
+        height: 80
+      spriteId: 7866b2a3c5f49a842a9d0eeebc698a54
+      bones: 04000000
       parentGroup: -1
       order: 4
     - spritePosition:
-        x: 270
-        y: 547
-        width: 120
-        height: 124
-      spriteId: e27678a2c65d5534798d42267346bea1
+        x: 207
+        y: 486
+        width: 129
+        height: 143
+      spriteId: e94966786a1cfd84abb15c077a8cc0df
       bones: 02000000
       parentGroup: -1
       order: 5
     - spritePosition:
-        x: 281
-        y: 358
-        width: 253
-        height: 289
-      spriteId: 2f1cbfd177545af4c8472a140c31b254
-      bones: 01000000
+        x: 334
+        y: 217
+        width: 89
+        height: 133
+      spriteId: 5661142977543e14881ee7660ef3c50c
+      bones: 0b000000
       parentGroup: -1
       order: 6
     - spritePosition:
-        x: 182
-        y: 638
-        width: 256
-        height: 242
-      spriteId: 6a43734f311fc7443bec8e307983999d
-      bones: 04000000
+        x: 355
+        y: 334
+        width: 83
+        height: 175
+      spriteId: 1c5da7334bb327b4ea82bcd34ac4b20e
+      bones: 0a000000
       parentGroup: -1
       order: 7
     - spritePosition:
-        x: 315
-        y: 274
-        width: 113
-        height: 197
-      spriteId: cb282ea014381e94fa3dbf4da40ac3a0
+        x: 356
+        y: 489
+        width: 86
+        height: 174
+      spriteId: 46004b7fc2126b24fa2c82fb0f7b1a35
       bones: 09000000
       parentGroup: -1
       order: 8
     - spritePosition:
-        x: 319
-        y: 125
-        width: 92
-        height: 213
-      spriteId: a58ce9af6c683a94abeb2d0d1a7c0b2c
-      bones: 0a000000
+        x: 274
+        y: 474
+        width: 248
+        height: 214
+      spriteId: 5122bdd8125bc084596a7c3763adc90d
+      bones: 01000000
       parentGroup: -1
       order: 9
     - spritePosition:
-        x: 258
-        y: 449
-        width: 121
-        height: 171
-      spriteId: 6f04bfcbcee9c4d46a3246105572d385
-      bones: 05000000
+        x: 393
+        y: 373
+        width: 146
+        height: 154
+      spriteId: 5a5b0363d7d637042bdacba5bae647da
+      bones: 00000000
       parentGroup: -1
       order: 10
     - spritePosition:
-        x: 161
-        y: 256
-        width: 154
-        height: 259
-      spriteId: fa1b771b1acc5c2479ef3e5ba9eaa93d
-      bones: 06000000
+        x: 481
+        y: 280
+        width: 100
+        height: 182
+      spriteId: 081e0359b08245f479fd705b4e7453f1
+      bones: 10000000
       parentGroup: -1
       order: 11
+    - spritePosition:
+        x: 510
+        y: 165
+        width: 119
+        height: 174
+      spriteId: a1ee8a41d686a2e4b8260077012a0895
+      bones: 11000000
+      parentGroup: -1
+      order: 12
+    - spritePosition:
+        x: 385
+        y: 262
+        width: 113
+        height: 163
+      spriteId: eae816f04c7caa847ab6fd1395c936be
+      bones: 12000000
+      parentGroup: -1
+      order: 13
+    - spritePosition:
+        x: 374
+        y: 125
+        width: 124
+        height: 172
+      spriteId: 37843937d982032428470b7085655092
+      bones: 13000000
+      parentGroup: -1
+      order: 14
+    - spritePosition:
+        x: 138
+        y: 212
+        width: 100
+        height: 128
+      spriteId: ed2c237a15a2c3641b1608f7fbac7db4
+      bones: 0f000000
+      parentGroup: -1
+      order: 15
+    - spritePosition:
+        x: 196
+        y: 320
+        width: 134
+        height: 130
+      spriteId: 289c305c2a99c85438004245ca97f72e
+      bones: 0e000000
+      parentGroup: -1
+      order: 16
+    - spritePosition:
+        x: 274
+        y: 414
+        width: 85
+        height: 167
+      spriteId: 50e023cc3e4e8b7449b799505413b9fd
+      bones: 0d000000
+      parentGroup: -1
+      order: 17
+    - spritePosition:
+        x: 123
+        y: 616
+        width: 174
+        height: 199
+      spriteId: f75e65d1a3ffe2e43a941ced0970652f
+      bones: 06000000
+      parentGroup: -1
+      order: 18
+    - spritePosition:
+        x: 212
+        y: 612
+        width: 243
+        height: 203
+      spriteId: 30979a14e6aeec64899de39410c87f5d
+      bones: 07000000
+      parentGroup: -1
+      order: 19
     dimension: {x: 800, y: 880}
     characterGroups: []
     pivot: {x: 0.5, y: 0}
@@ -1267,43 +2002,33 @@ ScriptedImporter:
   resliceFromLayer: 0
   pSDLayerImportSetting: []
   psdLayers:
-  - name: Brazo-Izq
-    spriteName: Brazo-Izq
+  - name: Musgo-2
+    spriteName: Musgo-2
     isGroup: 0
     parentIndex: -1
-    spriteID: 12455076ff5d6c4438b91051222da8e4
-    layerID: 23
-    mosaicPosition: {x: 260, y: 755}
+    spriteID: 3ab2db393eb2447459d3a359c1dd5d5b
+    layerID: 22
+    mosaicPosition: {x: 919, y: 451}
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: Antebrazo-Izq
-    spriteName: Antebrazo-Izq
+  - name: Musgo-1
+    spriteName: Musgo-1
     isGroup: 0
     parentIndex: -1
-    spriteID: f34fa6b06678f2e4d9d5b1b8ae028417
-    layerID: 14
-    mosaicPosition: {x: 4, y: 755}
+    spriteID: 00d12a10a51761841a53a00aba982792
+    layerID: 21
+    mosaicPosition: {x: 826, y: 451}
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: Muslo-Izq
-    spriteName: Muslo-Izq
+  - name: Oreja
+    spriteName: Oreja
     isGroup: 0
     parentIndex: -1
-    spriteID: f548b9b9725b2a24da377d2dc0abc9c2
-    layerID: 41
-    mosaicPosition: {x: 393, y: 551}
-    flatten: 0
-    isImported: 1
-    isVisible: 1
-  - name: Pata-Izq
-    spriteName: Pata-Izq
-    isGroup: 0
-    parentIndex: -1
-    spriteID: 54c85f29b7975ed40b73f6ab06111ab1
-    layerID: 32
-    mosaicPosition: {x: 427, y: 4}
+    spriteID: 890f6a5090231fa488f34ee151781fe7
+    layerID: 20
+    mosaicPosition: {x: 693, y: 166}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -1311,9 +2036,19 @@ ScriptedImporter:
     spriteName: Cabeza
     isGroup: 0
     parentIndex: -1
-    spriteID: 318313ec94075654d99dbe2a4a4ff41d
-    layerID: 77
-    mosaicPosition: {x: 4, y: 551}
+    spriteID: ed072a5f832275e468210b5e2cf5922a
+    layerID: 19
+    mosaicPosition: {x: 4, y: 226}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Mandibula
+    spriteName: Mandibula
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 7866b2a3c5f49a842a9d0eeebc698a54
+    layerID: 18
+    mosaicPosition: {x: 826, y: 363}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -1321,59 +2056,19 @@ ScriptedImporter:
     spriteName: Cuello
     isGroup: 0
     parentIndex: -1
-    spriteID: e27678a2c65d5534798d42267346bea1
-    layerID: 68
-    mosaicPosition: {x: 132, y: 755}
+    spriteID: e94966786a1cfd84abb15c077a8cc0df
+    layerID: 17
+    mosaicPosition: {x: 131, y: 363}
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: Torso
-    spriteName: Torso
+  - name: Mano-Der
+    spriteName: Mano-Der
     isGroup: 0
     parentIndex: -1
-    spriteID: 2f1cbfd177545af4c8472a140c31b254
-    layerID: 57
-    mosaicPosition: {x: 4, y: 4}
-    flatten: 0
-    isImported: 1
-    isVisible: 1
-  - name: Cornamenta
-    spriteName: Cornamenta
-    isGroup: 0
-    parentIndex: -1
-    spriteID: 6a43734f311fc7443bec8e307983999d
-    layerID: 50
-    mosaicPosition: {x: 4, y: 301}
-    flatten: 0
-    isImported: 1
-    isVisible: 1
-  - name: Muslo-Der
-    spriteName: Muslo-Der
-    isGroup: 0
-    parentIndex: -1
-    spriteID: cb282ea014381e94fa3dbf4da40ac3a0
-    layerID: 93
-    mosaicPosition: {x: 268, y: 301}
-    flatten: 0
-    isImported: 1
-    isVisible: 1
-  - name: Pata-Der
-    spriteName: Pata-Der
-    isGroup: 0
-    parentIndex: -1
-    spriteID: a58ce9af6c683a94abeb2d0d1a7c0b2c
-    layerID: 84
-    mosaicPosition: {x: 389, y: 301}
-    flatten: 0
-    isImported: 1
-    isVisible: 1
-  - name: Brazo-Der
-    spriteName: Brazo-Der
-    isGroup: 0
-    parentIndex: -1
-    spriteID: 6f04bfcbcee9c4d46a3246105572d385
-    layerID: 111
-    mosaicPosition: {x: 264, y: 551}
+    spriteID: 5661142977543e14881ee7660ef3c50c
+    layerID: 16
+    mosaicPosition: {x: 203, y: 545}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -1381,9 +2076,129 @@ ScriptedImporter:
     spriteName: Antebrazo-Der
     isGroup: 0
     parentIndex: -1
-    spriteID: fa1b771b1acc5c2479ef3e5ba9eaa93d
-    layerID: 102
-    mosaicPosition: {x: 265, y: 4}
+    spriteID: 1c5da7334bb327b4ea82bcd34ac4b20e
+    layerID: 15
+    mosaicPosition: {x: 112, y: 545}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Brazo-Der
+    spriteName: Brazo-Der
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 46004b7fc2126b24fa2c82fb0f7b1a35
+    layerID: 14
+    mosaicPosition: {x: 531, y: 363}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Torso
+    spriteName: Torso
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 5122bdd8125bc084596a7c3763adc90d
+    layerID: 13
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Vientre
+    spriteName: Vientre
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 5a5b0363d7d637042bdacba5bae647da
+    layerID: 12
+    mosaicPosition: {x: 693, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Muslo-Der
+    spriteName: Muslo-Der
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 081e0359b08245f479fd705b4e7453f1
+    layerID: 11
+    mosaicPosition: {x: 4, y: 545}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Pata-Der
+    spriteName: Pata-Der
+    isGroup: 0
+    parentIndex: -1
+    spriteID: a1ee8a41d686a2e4b8260077012a0895
+    layerID: 10
+    mosaicPosition: {x: 4, y: 363}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Muslo-Izq
+    spriteName: Muslo-Izq
+    isGroup: 0
+    parentIndex: -1
+    spriteID: eae816f04c7caa847ab6fd1395c936be
+    layerID: 9
+    mosaicPosition: {x: 268, y: 363}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Pata-Izq
+    spriteName: Pata-Izq
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 37843937d982032428470b7085655092
+    layerID: 8
+    mosaicPosition: {x: 847, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Mano-Izq
+    spriteName: Mano-Izq
+    isGroup: 0
+    parentIndex: -1
+    spriteID: ed2c237a15a2c3641b1608f7fbac7db4
+    layerID: 7
+    mosaicPosition: {x: 718, y: 363}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Antebrazo-Izq
+    spriteName: Antebrazo-Izq
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 289c305c2a99c85438004245ca97f72e
+    layerID: 6
+    mosaicPosition: {x: 389, y: 363}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Brazo-Izq
+    spriteName: Brazo-Izq
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 50e023cc3e4e8b7449b799505413b9fd
+    layerID: 5
+    mosaicPosition: {x: 625, y: 363}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Cornamenta-1
+    spriteName: Cornamenta-1
+    isGroup: 0
+    parentIndex: -1
+    spriteID: f75e65d1a3ffe2e43a941ced0970652f
+    layerID: 4
+    mosaicPosition: {x: 511, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Cornamenta-2
+    spriteName: Cornamenta-2
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 30979a14e6aeec64899de39410c87f5d
+    layerID: 3
+    mosaicPosition: {x: 260, y: 4}
     flatten: 0
     isImported: 1
     isVisible: 1

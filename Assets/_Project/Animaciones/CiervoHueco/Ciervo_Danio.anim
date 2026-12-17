@@ -19,7 +19,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: {x: 0, y: 0, z: 26.565046}
+        value: {x: 0, y: 0, z: 55.456734}
         inSlope: {x: 0, y: 0, z: -72}
         outSlope: {x: 0, y: 0, z: -72}
         tangentMode: 0
@@ -28,7 +28,7 @@ AnimationClip:
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.16666667
-        value: {x: 0, y: 0, z: 14.565046}
+        value: {x: 0, y: 0, z: 43.456734}
         inSlope: {x: 0, y: 0, z: -18}
         outSlope: {x: 0, y: 0, z: -18}
         tangentMode: 0
@@ -37,7 +37,7 @@ AnimationClip:
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.33333334
-        value: {x: 0, y: 0, z: 20.565046}
+        value: {x: 0, y: 0, z: 49.456734}
         inSlope: {x: 0, y: 0, z: 36}
         outSlope: {x: 0, y: 0, z: 36}
         tangentMode: 0
@@ -46,7 +46,7 @@ AnimationClip:
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.5
-        value: {x: 0, y: 0, z: 26.565046}
+        value: {x: 0, y: 0, z: 55.456734}
         inSlope: {x: 0, y: 0, z: 36.000004}
         outSlope: {x: 0, y: 0, z: 36.000004}
         tangentMode: 0
@@ -56,42 +56,42 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: H_Cadera/H_Torso
+    path: H_Vientre/H_Torso
   - curve:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: {x: 0, y: 0, z: 69.95788}
-        inSlope: {x: 0, y: 0, z: 84}
-        outSlope: {x: 0, y: 0, z: 84}
+        value: {x: 0, y: 0, z: 330.55026}
+        inSlope: {x: 0, y: 0, z: -84}
+        outSlope: {x: 0, y: 0, z: -84}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.16666667
-        value: {x: 0, y: 0, z: 83.95788}
-        inSlope: {x: 0, y: 0, z: 18}
-        outSlope: {x: 0, y: 0, z: 18}
+        value: {x: 0, y: 0, z: 316.55026}
+        inSlope: {x: 0, y: 0, z: -18}
+        outSlope: {x: 0, y: 0, z: -18}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.33333334
-        value: {x: 0, y: 0, z: 75.95788}
-        inSlope: {x: 0, y: 0, z: -42}
-        outSlope: {x: 0, y: 0, z: -42}
+        value: {x: 0, y: 0, z: 324.55026}
+        inSlope: {x: 0, y: 0, z: 42}
+        outSlope: {x: 0, y: 0, z: 42}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.5
-        value: {x: 0, y: 0, z: 69.95788}
-        inSlope: {x: 0, y: 0, z: -36.000004}
-        outSlope: {x: 0, y: 0, z: -36.000004}
+        value: {x: 0, y: 0, z: 330.55026}
+        inSlope: {x: 0, y: 0, z: 36.000004}
+        outSlope: {x: 0, y: 0, z: 36.000004}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
@@ -99,42 +99,42 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: H_Cadera/H_Torso/H_Cuello/H_Cabeza
+    path: H_Vientre/H_Torso/H_Cuello/H_Cabeza
   - curve:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: {x: 0, y: 0, z: 251.07535}
-        inSlope: {x: 0, y: 0, z: 48}
-        outSlope: {x: 0, y: 0, z: 48}
+        value: {x: 0, y: 0, z: 21.59308}
+        inSlope: {x: 0, y: 0, z: 149.99998}
+        outSlope: {x: 0, y: 0, z: 149.99998}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.16666667
-        value: {x: 0, y: 0, z: 259.07535}
-        inSlope: {x: 0, y: 0, z: 9}
-        outSlope: {x: 0, y: 0, z: 9}
+        value: {x: 0, y: 0, z: 46.59308}
+        inSlope: {x: 0, y: 0, z: 30}
+        outSlope: {x: 0, y: 0, z: 30}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.33333334
-        value: {x: 0, y: 0, z: 254.07535}
-        inSlope: {x: 0, y: 0, z: -24}
-        outSlope: {x: 0, y: 0, z: -24}
+        value: {x: 0, y: 0, z: 31.59308}
+        inSlope: {x: 0, y: 0, z: -74.99999}
+        outSlope: {x: 0, y: 0, z: -74.99999}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.5
-        value: {x: 0, y: 0, z: 251.07535}
-        inSlope: {x: 0, y: 0, z: -18.000002}
-        outSlope: {x: 0, y: 0, z: -18.000002}
+        value: {x: 0, y: 0, z: 21.59308}
+        inSlope: {x: 0, y: 0, z: -60.000004}
+        outSlope: {x: 0, y: 0, z: -60.000004}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
@@ -142,42 +142,42 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: H_Cadera/H_Torso/H_Cuello/H_Cabeza/H_Cornamenta
+    path: H_Vientre/H_Torso/H_Cuello/H_Cabeza/H_Mandibula
   - curve:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: {x: 0, y: 0, z: 125.9952}
-        inSlope: {x: 0, y: 0, z: 120.000046}
-        outSlope: {x: 0, y: 0, z: 120.000046}
+        value: {x: 0, y: 0, z: 220.74445}
+        inSlope: {x: 0, y: 0, z: -90}
+        outSlope: {x: 0, y: 0, z: -90}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.16666667
-        value: {x: 0, y: 0, z: 145.99521}
-        inSlope: {x: 0, y: 0, z: 24.000023}
-        outSlope: {x: 0, y: 0, z: 24.000023}
+        value: {x: 0, y: 0, z: 205.74445}
+        inSlope: {x: 0, y: 0, z: -15}
+        outSlope: {x: 0, y: 0, z: -15}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.33333334
-        value: {x: 0, y: 0, z: 133.99521}
-        inSlope: {x: 0, y: 0, z: -60.000023}
-        outSlope: {x: 0, y: 0, z: -60.000023}
+        value: {x: 0, y: 0, z: 215.74445}
+        inSlope: {x: 0, y: 0, z: 45}
+        outSlope: {x: 0, y: 0, z: 45}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.5
-        value: {x: 0, y: 0, z: 125.9952}
-        inSlope: {x: 0, y: 0, z: -48.00005}
-        outSlope: {x: 0, y: 0, z: -48.00005}
+        value: {x: 0, y: 0, z: 220.74445}
+        inSlope: {x: 0, y: 0, z: 30.000002}
+        outSlope: {x: 0, y: 0, z: 30.000002}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
@@ -185,42 +185,42 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: H_Cadera/H_Torso/H_Brazo_Der
+    path: H_Vientre/H_Torso/H_Cuello/H_Cabeza/H_Oreja
   - curve:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: {x: 0, y: 0, z: 157.65405}
-        inSlope: {x: 0, y: 0, z: 108}
-        outSlope: {x: 0, y: 0, z: 108}
+        value: {x: 0, y: 0, z: 110.30322}
+        inSlope: {x: 0, y: 0, z: 150}
+        outSlope: {x: 0, y: 0, z: 150}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.16666667
-        value: {x: 0, y: 0, z: 175.65405}
-        inSlope: {x: 0, y: 0, z: 18}
-        outSlope: {x: 0, y: 0, z: 18}
+        value: {x: 0, y: 0, z: 135.30322}
+        inSlope: {x: 0, y: 0, z: 30}
+        outSlope: {x: 0, y: 0, z: 30}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.33333334
-        value: {x: 0, y: 0, z: 163.65405}
-        inSlope: {x: 0, y: 0, z: -54}
-        outSlope: {x: 0, y: 0, z: -54}
+        value: {x: 0, y: 0, z: 120.30322}
+        inSlope: {x: 0, y: 0, z: -75}
+        outSlope: {x: 0, y: 0, z: -75}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.5
-        value: {x: 0, y: 0, z: 157.65405}
-        inSlope: {x: 0, y: 0, z: -36.000004}
-        outSlope: {x: 0, y: 0, z: -36.000004}
+        value: {x: 0, y: 0, z: 110.30322}
+        inSlope: {x: 0, y: 0, z: -60.000004}
+        outSlope: {x: 0, y: 0, z: -60.000004}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
@@ -228,7 +228,136 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: H_Cadera/H_Torso/H_Brazo_Izq
+    path: H_Vientre/H_Torso/H_Brazo_Der
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: {x: 0, y: 0, z: 110.33959}
+        inSlope: {x: 0, y: 0, z: 132.00005}
+        outSlope: {x: 0, y: 0, z: 132.00005}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 0.16666667
+        value: {x: 0, y: 0, z: 132.3396}
+        inSlope: {x: 0, y: 0, z: 24}
+        outSlope: {x: 0, y: 0, z: 24}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 0.33333334
+        value: {x: 0, y: 0, z: 118.33959}
+        inSlope: {x: 0, y: 0, z: -66.00002}
+        outSlope: {x: 0, y: 0, z: -66.00002}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 0.5
+        value: {x: 0, y: 0, z: 110.33959}
+        inSlope: {x: 0, y: 0, z: -48.000004}
+        outSlope: {x: 0, y: 0, z: -48.000004}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0}
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    path: H_Vientre/H_Torso/H_Brazo_Izq
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: {x: 0, y: 0, z: 352.17477}
+        inSlope: {x: 0, y: 0, z: 90}
+        outSlope: {x: 0, y: 0, z: 90}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 0.16666667
+        value: {x: 0, y: 0, z: 367.17477}
+        inSlope: {x: 0, y: 0, z: 15}
+        outSlope: {x: 0, y: 0, z: 15}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 0.33333334
+        value: {x: 0, y: 0, z: 357.17477}
+        inSlope: {x: 0, y: 0, z: -45}
+        outSlope: {x: 0, y: 0, z: -45}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 0.5
+        value: {x: 0, y: 0, z: 352.17477}
+        inSlope: {x: 0, y: 0, z: -30.000002}
+        outSlope: {x: 0, y: 0, z: -30.000002}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0}
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    path: H_Vientre/H_Torso/H_Brazo_Der/H_Antebrazo_Der
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: {x: 0, y: 0, z: 307.61328}
+        inSlope: {x: 0, y: 0, z: 90}
+        outSlope: {x: 0, y: 0, z: 90}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 0.16666667
+        value: {x: 0, y: 0, z: 322.61328}
+        inSlope: {x: 0, y: 0, z: 15}
+        outSlope: {x: 0, y: 0, z: 15}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 0.33333334
+        value: {x: 0, y: 0, z: 312.61328}
+        inSlope: {x: 0, y: 0, z: -45}
+        outSlope: {x: 0, y: 0, z: -45}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 0.5
+        value: {x: 0, y: 0, z: 307.61328}
+        inSlope: {x: 0, y: 0, z: -30.000002}
+        outSlope: {x: 0, y: 0, z: -30.000002}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0}
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    path: H_Vientre/H_Torso/H_Brazo_Izq/H_Antebrazo_Izq
   m_PositionCurves: []
   m_ScaleCurves: []
   m_FloatCurves: []
@@ -241,7 +370,7 @@ AnimationClip:
   m_ClipBindingConstant:
     genericBindings:
     - serializedVersion: 2
-      path: 3168791723
+      path: 1211680542
       attribute: 4
       script: {fileID: 0}
       typeID: 4
@@ -250,7 +379,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 543045437
+      path: 3638666721
       attribute: 4
       script: {fileID: 0}
       typeID: 4
@@ -259,7 +388,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1574217505
+      path: 3468406913
       attribute: 4
       script: {fileID: 0}
       typeID: 4
@@ -268,7 +397,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 3516063918
+      path: 17987457
       attribute: 4
       script: {fileID: 0}
       typeID: 4
@@ -277,7 +406,34 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 2367237337
+      path: 2252751447
+      attribute: 4
+      script: {fileID: 0}
+      typeID: 4
+      customType: 4
+      isPPtrCurve: 0
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
+    - serializedVersion: 2
+      path: 3670904352
+      attribute: 4
+      script: {fileID: 0}
+      typeID: 4
+      customType: 4
+      isPPtrCurve: 0
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
+    - serializedVersion: 2
+      path: 1969305905
+      attribute: 4
+      script: {fileID: 0}
+      typeID: 4
+      customType: 4
+      isPPtrCurve: 0
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
+    - serializedVersion: 2
+      path: 2508703373
       attribute: 4
       script: {fileID: 0}
       typeID: 4
@@ -313,7 +469,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 26.565046
+        value: 55.456734
         inSlope: -72
         outSlope: -72
         tangentMode: 0
@@ -322,7 +478,7 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.16666667
-        value: 14.565046
+        value: 43.456734
         inSlope: -18
         outSlope: -18
         tangentMode: 0
@@ -331,7 +487,7 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.33333334
-        value: 20.565046
+        value: 49.456734
         inSlope: 36
         outSlope: 36
         tangentMode: 0
@@ -340,7 +496,7 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.5
-        value: 26.565046
+        value: 55.456734
         inSlope: 36.000004
         outSlope: 36.000004
         tangentMode: 0
@@ -351,7 +507,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.z
-    path: H_Cadera/H_Torso
+    path: H_Vientre/H_Torso
     classID: 4
     script: {fileID: 0}
     flags: 16
@@ -361,36 +517,36 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 69.95788
-        inSlope: 84
-        outSlope: 84
+        value: 330.55026
+        inSlope: -84
+        outSlope: -84
         tangentMode: 0
         weightedMode: 0
         inWeight: 0
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.16666667
-        value: 83.95788
-        inSlope: 18
-        outSlope: 18
+        value: 316.55026
+        inSlope: -18
+        outSlope: -18
         tangentMode: 0
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.33333334
-        value: 75.95788
-        inSlope: -42
-        outSlope: -42
+        value: 324.55026
+        inSlope: 42
+        outSlope: 42
         tangentMode: 0
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.5
-        value: 69.95788
-        inSlope: -36.000004
-        outSlope: -36.000004
+        value: 330.55026
+        inSlope: 36.000004
+        outSlope: 36.000004
         tangentMode: 0
         weightedMode: 0
         inWeight: 0.33333334
@@ -399,7 +555,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.z
-    path: H_Cadera/H_Torso/H_Cuello/H_Cabeza
+    path: H_Vientre/H_Torso/H_Cuello/H_Cabeza
     classID: 4
     script: {fileID: 0}
     flags: 16
@@ -409,36 +565,36 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 251.07535
-        inSlope: 48
-        outSlope: 48
+        value: 21.59308
+        inSlope: 149.99998
+        outSlope: 149.99998
         tangentMode: 0
         weightedMode: 0
         inWeight: 0
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.16666667
-        value: 259.07535
-        inSlope: 9
-        outSlope: 9
+        value: 46.59308
+        inSlope: 30
+        outSlope: 30
         tangentMode: 0
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.33333334
-        value: 254.07535
-        inSlope: -24
-        outSlope: -24
+        value: 31.59308
+        inSlope: -74.99999
+        outSlope: -74.99999
         tangentMode: 0
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.5
-        value: 251.07535
-        inSlope: -18.000002
-        outSlope: -18.000002
+        value: 21.59308
+        inSlope: -60.000004
+        outSlope: -60.000004
         tangentMode: 0
         weightedMode: 0
         inWeight: 0.33333334
@@ -447,7 +603,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.z
-    path: H_Cadera/H_Torso/H_Cuello/H_Cabeza/H_Cornamenta
+    path: H_Vientre/H_Torso/H_Cuello/H_Cabeza/H_Mandibula
     classID: 4
     script: {fileID: 0}
     flags: 16
@@ -457,36 +613,36 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 125.9952
-        inSlope: 120.000046
-        outSlope: 120.000046
+        value: 220.74445
+        inSlope: -90
+        outSlope: -90
         tangentMode: 0
         weightedMode: 0
         inWeight: 0
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.16666667
-        value: 145.99521
-        inSlope: 24.000023
-        outSlope: 24.000023
+        value: 205.74445
+        inSlope: -15
+        outSlope: -15
         tangentMode: 0
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.33333334
-        value: 133.99521
-        inSlope: -60.000023
-        outSlope: -60.000023
+        value: 215.74445
+        inSlope: 45
+        outSlope: 45
         tangentMode: 0
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.5
-        value: 125.9952
-        inSlope: -48.00005
-        outSlope: -48.00005
+        value: 220.74445
+        inSlope: 30.000002
+        outSlope: 30.000002
         tangentMode: 0
         weightedMode: 0
         inWeight: 0.33333334
@@ -495,7 +651,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.z
-    path: H_Cadera/H_Torso/H_Brazo_Der
+    path: H_Vientre/H_Torso/H_Cuello/H_Cabeza/H_Oreja
     classID: 4
     script: {fileID: 0}
     flags: 16
@@ -505,36 +661,36 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 157.65405
-        inSlope: 108
-        outSlope: 108
+        value: 110.30322
+        inSlope: 150
+        outSlope: 150
         tangentMode: 0
         weightedMode: 0
         inWeight: 0
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.16666667
-        value: 175.65405
-        inSlope: 18
-        outSlope: 18
+        value: 135.30322
+        inSlope: 30
+        outSlope: 30
         tangentMode: 0
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.33333334
-        value: 163.65405
-        inSlope: -54
-        outSlope: -54
+        value: 120.30322
+        inSlope: -75
+        outSlope: -75
         tangentMode: 0
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.5
-        value: 157.65405
-        inSlope: -36.000004
-        outSlope: -36.000004
+        value: 110.30322
+        inSlope: -60.000004
+        outSlope: -60.000004
         tangentMode: 0
         weightedMode: 0
         inWeight: 0.33333334
@@ -543,7 +699,151 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.z
-    path: H_Cadera/H_Torso/H_Brazo_Izq
+    path: H_Vientre/H_Torso/H_Brazo_Der
+    classID: 4
+    script: {fileID: 0}
+    flags: 16
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 110.33959
+        inSlope: 132.00005
+        outSlope: 132.00005
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.16666667
+        value: 132.3396
+        inSlope: 24
+        outSlope: 24
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.33333334
+        value: 118.33959
+        inSlope: -66.00002
+        outSlope: -66.00002
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5
+        value: 110.33959
+        inSlope: -48.000004
+        outSlope: -48.000004
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: localEulerAnglesRaw.z
+    path: H_Vientre/H_Torso/H_Brazo_Izq
+    classID: 4
+    script: {fileID: 0}
+    flags: 16
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 352.17477
+        inSlope: 90
+        outSlope: 90
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.16666667
+        value: 367.17477
+        inSlope: 15
+        outSlope: 15
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.33333334
+        value: 357.17477
+        inSlope: -45
+        outSlope: -45
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5
+        value: 352.17477
+        inSlope: -30.000002
+        outSlope: -30.000002
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: localEulerAnglesRaw.z
+    path: H_Vientre/H_Torso/H_Brazo_Der/H_Antebrazo_Der
+    classID: 4
+    script: {fileID: 0}
+    flags: 16
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 307.61328
+        inSlope: 90
+        outSlope: 90
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.16666667
+        value: 322.61328
+        inSlope: 15
+        outSlope: 15
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.33333334
+        value: 312.61328
+        inSlope: -45
+        outSlope: -45
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5
+        value: 307.61328
+        inSlope: -30.000002
+        outSlope: -30.000002
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: localEulerAnglesRaw.z
+    path: H_Vientre/H_Torso/H_Brazo_Izq/H_Antebrazo_Izq
     classID: 4
     script: {fileID: 0}
     flags: 16

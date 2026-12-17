@@ -26,6 +26,7 @@ Las animaciones se hacen en Unity con huesos: **no hace falta dibujar cuadro por
 | Piezas alternativas por héroe para sus 6 habilidades (mano abierta, arma en otra posición, frasco, etc.). **Arponera: que se vea cómo lanza la poción** en *Veneno* y en la explosiva (daño a todos): brazo en pose de lanzamiento y el frasco en la mano | mismo lienzo | Falta |
 | La Plañidera (enemigo del Bosque Profundo), rediseño con guadaña y farol: `Arte/Enemigos/Planidera.psd` (capas `Guadana`, `Vestido`, `Capucha`, `Farol`, de atrás hacia adelante; 575×925) exportado a `Sprites/Planidera.psb`, con rig y animaciones nuevas (`PlanideraRig.cs`) | 575×925 | Ya está |
 | Jefe: demonio alado | 2000×2200 | Ya está |
+| Ciervo Hueco v2 (rediseño por piezas, postura encorvada): PSB de 20 capas, rig y animaciones nuevas. Piezas y armado en `Arte/Enemigos/CiervoHueco_v2/` | 800×880 | Ya está |
 
 Animaciones previstas (referencia, se hacen en Unity): héroes con reposo, caminar, 6 habilidades, recibir daño y muerte; enemigos con reposo, ataque, recibir daño y muerte.
 
