@@ -119,6 +119,13 @@ public static class IntegrarArte
         m.SetFloat("_UnderlayOffsetY", -0.9f);
         m.SetFloat("_UnderlayDilate", 0.35f);
         m.SetFloat("_UnderlaySoftness", 0.5f);
+        // Brillo alrededor de las letras; el color lo pone cada número (el del golpe).
+        m.EnableKeyword("GLOW_ON");
+        m.SetColor("_GlowColor", new Color(1f, 0.5f, 0.1f, 0.5f));
+        m.SetFloat("_GlowOffset", 0.1f);
+        m.SetFloat("_GlowInner", 0.05f);
+        m.SetFloat("_GlowOuter", 0.45f);
+        m.SetFloat("_GlowPower", 0.7f);
         EditorUtility.SetDirty(m);
         return m;
     }
@@ -235,6 +242,8 @@ public static class IntegrarArte
             var so = new SerializedObject(fb);
             so.FindProperty("_numberFont").objectReferenceValue = _cinzel;
             so.FindProperty("_numberMaterial").objectReferenceValue = _cinzelDanio;
+            so.FindProperty("_numberSize").floatValue = 84f;
+            so.FindProperty("_critNumberSize").floatValue = 128f;
             so.ApplyModifiedPropertiesWithoutUndo();
         }
     }
@@ -657,10 +666,19 @@ public static class IntegrarArte
         Img(logo, S("UI/Logo"));
         Px(logo.transform, 0, 0, 1205, 807);
         logo.transform.SetSiblingIndex(1);
-        BotonPx(p.Find("Btn_Continue"), "Continuar", 309, 519, 811, 631);
-        BotonPx(p.Find("Btn_Play"), "Nueva Partida", 309, 649, 811, 761);
-        BotonPx(p.Find("Btn_Options"), "Configuración", 309, 779, 811, 891);
-        BotonPx(p.Find("Btn_Exit"), "Salir", 309, 909, 811, 1021);
+        BotonPx(p.Find("Btn_Continue"), "Continuar", 309, 519, 811, 631, 38);
+        BotonPx(p.Find("Btn_Play"), "Nueva Partida", 309, 649, 811, 761, 38);
+        BotonPx(p.Find("Btn_Options"), "Configuración", 309, 779, 811, 891, 38);
+        BotonPx(p.Find("Btn_Exit"), "Salir", 309, 909, 811, 1021, 38);
+        // Botones con halo, destello y chispas. Reemplazan la animación genérica de escala.
+        foreach (var n in new[] { "Btn_Continue", "Btn_Play", "Btn_Options", "Btn_Exit" })
+        {
+            var b = p.Find(n);
+            if (b == null) continue;
+            var viejo = b.GetComponent<UIButtonAnimator>();
+            if (viejo != null) viejo.enabled = false;   // es parte del prefab: no se puede borrar, se apaga
+            if (b.GetComponent<BotonEpico>() == null) b.gameObject.AddComponent<BotonEpico>();
+        }
 
         var pie = Hijo(p, "Pie");
         Px(pie.transform, 1000, 1024, 1890, 1066);

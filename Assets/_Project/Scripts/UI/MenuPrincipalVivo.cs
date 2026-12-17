@@ -77,7 +77,7 @@ public class MenuPrincipalVivo : MonoBehaviour
 
         for (int i = 0; i < 2; i++)
         {
-            var n = Imagen("Niebla_" + i, _capaAmbiente, _niebla, new Color(0.7f, 0.75f, 0.85f, i == 0 ? 0.16f : 0.11f));
+            var n = Imagen("Niebla_" + i, _capaAmbiente, _niebla, new Color(0.7f, 0.75f, 0.85f, i == 0 ? 0.1f : 0.07f));
             var rt = n.rectTransform;
             rt.anchorMin = new Vector2(0f, 0f);
             rt.anchorMax = new Vector2(0f, 0f);
@@ -243,7 +243,8 @@ public class MenuPrincipalVivo : MonoBehaviour
     // El rombo va al botón bajo el mouse (o al elegido con teclado) y se desliza hasta ahí.
     private void ActualizarSelector(float t, float dt)
     {
-        RectTransform activo = null;
+        // Primero el botón que avisó que tiene el mouse encima (sirve también para la demo grabada).
+        RectTransform activo = BotonEpico.Activo != null && BotonEpico.Activo.isActiveAndEnabled && BotonEpico.Activo.transform.IsChildOf(transform) ? BotonEpico.Activo.Rect : null;
         var canvas = GetComponentInParent<Canvas>();
         Camera cam = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
         var m = UnityEngine.InputSystem.Mouse.current;
@@ -252,7 +253,7 @@ public class MenuPrincipalVivo : MonoBehaviour
             if (b == null || !b.gameObject.activeInHierarchy) continue;
             var boton = b.GetComponent<Button>();
             if (boton != null && !boton.interactable) continue;
-            if (m != null && RectTransformUtility.RectangleContainsScreenPoint(b, m.position.ReadValue(), cam)) activo = b;
+            if (activo == null && m != null && RectTransformUtility.RectangleContainsScreenPoint(b, m.position.ReadValue(), cam)) activo = b;
         }
         if (activo == null && EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
             foreach (var b in _botones)

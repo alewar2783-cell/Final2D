@@ -244,7 +244,12 @@ public class CombatFeedback : MonoBehaviour
         if (_numberFont != null)
         {
             label.font = _numberFont;
-            if (_numberMaterial != null) label.fontSharedMaterial = _numberMaterial;
+            if (_numberMaterial != null)
+            {
+                // Copia propia para que el brillo tenga el color del golpe; se destruye con el número.
+                label.fontSharedMaterial = new Material(_numberMaterial) { name = "Numero (runtime)" };
+                label.fontSharedMaterial.SetColor("_GlowColor", new Color(color.r, color.g, color.b, 0.45f));
+            }
             label.fontStyle = FontStyles.Bold;
             label.characterSpacing = 2f;
         }
@@ -284,6 +289,10 @@ public class CombatFeedback : MonoBehaviour
             yield return null;
         }
         release?.Invoke();
-        if (label != null) Destroy(label.gameObject);
+        if (label != null)
+        {
+            if (_numberMaterial != null && label.fontSharedMaterial != _numberMaterial) Destroy(label.fontSharedMaterial);
+            Destroy(label.gameObject);
+        }
     }
 }

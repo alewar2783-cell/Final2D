@@ -1,9 +1,11 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Una capa del fondo de una zona con parallax. La tira se repite siempre lo justo para cubrir lo que ve
-/// la cámara y su contenido se desplaza a otra velocidad que el mundo. Al cruzar el borde de la zona
-/// se funde con la capa de la zona siguiente en lugar de cortarse en seco.
+/// Una capa del fondo de una zona con parallax. Se repite lo justo para cubrir lo que ve la cámara,
+/// alternando copias normales y en espejo para que los bordes siempre empalmen (los PNG no son continuos),
+/// y su contenido se desplaza a otra velocidad que el mundo. Al cruzar el borde de la zona se funde
+/// con la capa de la zona siguiente en lugar de cortarse en seco.
 /// </summary>
 [RequireComponent(typeof(SpriteRenderer))]
 public class ParallaxCapa : MonoBehaviour
@@ -26,6 +28,7 @@ public class ParallaxCapa : MonoBehaviour
     private Camera _camara;
     private float _anchoTile;
     private Color _color;
+    private readonly List<SpriteRenderer> _copias = new List<SpriteRenderer>();
 
     public void Configurar(float factor, float desde, float hasta, float fundido, bool opaca, bool primera, bool ultima)
     {
@@ -47,13 +50,40 @@ public class ParallaxCapa : MonoBehaviour
     private void Start()
     {
         _camara = Camera.main;
-        if (_sr.sprite != null) _anchoTile = _sr.sprite.bounds.size.x * transform.lossyScale.x;
+        if (_sr.sprite == null) return;
+        _anchoTile = _sr.sprite.bounds.size.x * transform.lossyScale.x;
+        // El renderer propio queda como molde (sprite, orden, material); dibujan las copias.
+        _sr.enabled = false;
+    }
+
+    private SpriteRenderer Copia(int i)
+    {
+        while (_copias.Count <= i)
+        {
+            var go = new GameObject("Copia_" + _copias.Count);
+            go.transform.SetParent(transform, false);
+            var r = go.AddComponent<SpriteRenderer>();
+            r.sprite = _sr.sprite;
+            r.sharedMaterial = _sr.sharedMaterial;
+            r.sortingLayerID = _sr.sortingLayerID;
+            r.sortingOrder = _sr.sortingOrder;
+            r.drawMode = SpriteDrawMode.Simple;
+            _copias.Add(r);
+        }
+        return _copias[i];
     }
 
     private void LateUpdate()
     {
         if (_camara == null || _anchoTile <= 0f) return;
         float camX = _camara.transform.position.x;
+
+        float alfa = _color.a * Visibilidad(camX);
+        if (alfa <= 0.001f)
+        {
+            foreach (var c in _copias) c.enabled = false;
+            return;
+        }
 
         // Cuánto se ve a la profundidad de la capa (la cámara es en perspectiva).
         float distancia = Mathf.Abs(transform.position.z - _camara.transform.position.z);
@@ -63,14 +93,20 @@ public class ParallaxCapa : MonoBehaviour
 
         // El dibujo se corre factor * camX: con 1 acompaña a la cámara, con 0 queda quieto en el mundo.
         float origen = camX * _factor;
-        int tiles = Mathf.CeilToInt(anchoVisto / _anchoTile) + 2;
-        float izquierda = origen + Mathf.Floor((camX - anchoVisto / 2f - _anchoTile - origen) / _anchoTile) * _anchoTile;
-        _sr.size = new Vector2(tiles * _anchoTile / transform.lossyScale.x, _sr.size.y);
-        var p = transform.position;
-        transform.position = new Vector3(izquierda + tiles * _anchoTile / 2f, p.y, p.z);
-
-        _sr.color = new Color(_color.r, _color.g, _color.b, _color.a * Visibilidad(camX));
-        _sr.enabled = _sr.color.a > 0.001f;
+        int primero = Mathf.FloorToInt((camX - anchoVisto / 2f - origen) / _anchoTile) - 1;
+        int ultimo = Mathf.FloorToInt((camX + anchoVisto / 2f - origen) / _anchoTile) + 1;
+        var color = new Color(_color.r, _color.g, _color.b, alfa);
+        int n = 0;
+        for (int k = primero; k <= ultimo; k++, n++)
+        {
+            var c = Copia(n);
+            c.enabled = true;
+            c.color = color;
+            // Una sí y una no en espejo: el borde derecho de una copia toca el borde derecho de la siguiente.
+            c.flipX = (k & 1) != 0;
+            c.transform.position = new Vector3(origen + (k + 0.5f) * _anchoTile, transform.position.y, transform.position.z);
+        }
+        for (int i = n; i < _copias.Count; i++) _copias[i].enabled = false;
     }
 
     // 1 dentro de la zona; en los bordes, fundido suave con la zona vecina.

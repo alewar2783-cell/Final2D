@@ -131,7 +131,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 11691335}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f8b4d666570a239418d4009b83ce925b, type: 3}
   m_Name: 
@@ -6646,8 +6646,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34
-  m_fontSizeBase: 34
+  m_fontSize: 38
+  m_fontSizeBase: 38
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0
@@ -7487,7 +7487,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 654096420}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f8b4d666570a239418d4009b83ce925b, type: 3}
   m_Name: 
@@ -14649,6 +14649,7 @@ GameObject:
   - component: {fileID: 1207588090}
   - component: {fileID: 1207588089}
   - component: {fileID: 1207588088}
+  - component: {fileID: 1207588092}
   m_Layer: 5
   m_Name: Btn_Options
   m_TagString: Untagged
@@ -14683,7 +14684,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1207588086}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f8b4d666570a239418d4009b83ce925b, type: 3}
   m_Name: 
@@ -14788,6 +14789,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1207588086}
   m_CullTransparentMesh: 1
+--- !u!114 &1207588092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1207588086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 961c95ddf953e1648964a2c9deca4616, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FinalDiseno2D::BotonEpico
+  _oroClaro: {r: 1, g: 0.93, b: 0.74, a: 1}
+  _oroOscuro: {r: 0.86, g: 0.58, b: 0.3, a: 1}
+  _espaciado: {x: 3, y: 9}
+  _colorHalo: {r: 1, g: 0.42, b: 0.12, a: 0.55}
+  _escalaEncima: 1.04
+  _duracionDestello: 0.55
+  _chispas: 10
 --- !u!1 &1209551830
 GameObject:
   m_ObjectHideFlags: 0
@@ -17647,8 +17667,8 @@ RectTransform:
   - {fileID: 941593042}
   - {fileID: 196380987}
   - {fileID: 2060620293}
-  - {fileID: 312413621}
   - {fileID: 742869390}
+  - {fileID: 312413621}
   - {fileID: 1807276043}
   - {fileID: 244358110}
   - {fileID: 1226825621}
@@ -20218,8 +20238,8 @@ MonoBehaviour:
   _numberMaterial: {fileID: 2100000, guid: 5d57c10b41bdd5744a6f29035f34f36b, type: 2}
   _numberShine: 0.5
   _numberTilt: 7
-  _numberSize: 56
-  _critNumberSize: 92
+  _numberSize: 84
+  _critNumberSize: 128
   _damageColor: {r: 1, g: 0.9, b: 0.25, a: 1}
   _critColor: {r: 1, g: 0.38, b: 0.08, a: 1}
   _missColor: {r: 0.7, g: 0.7, b: 0.7, a: 1}
@@ -21825,6 +21845,44 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8600902996404218177, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
   m_PrefabInstance: {fileID: 2099763151}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1716473059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 654096420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 961c95ddf953e1648964a2c9deca4616, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FinalDiseno2D::BotonEpico
+  _oroClaro: {r: 1, g: 0.93, b: 0.74, a: 1}
+  _oroOscuro: {r: 0.86, g: 0.58, b: 0.3, a: 1}
+  _espaciado: {x: 3, y: 9}
+  _colorHalo: {r: 1, g: 0.42, b: 0.12, a: 0.55}
+  _escalaEncima: 1.04
+  _duracionDestello: 0.55
+  _chispas: 10
+--- !u!114 &1716473060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 11691335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 961c95ddf953e1648964a2c9deca4616, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FinalDiseno2D::BotonEpico
+  _oroClaro: {r: 1, g: 0.93, b: 0.74, a: 1}
+  _oroOscuro: {r: 0.86, g: 0.58, b: 0.3, a: 1}
+  _espaciado: {x: 3, y: 9}
+  _colorHalo: {r: 1, g: 0.42, b: 0.12, a: 0.55}
+  _escalaEncima: 1.04
+  _duracionDestello: 0.55
+  _chispas: 10
 --- !u!1 &1718953787
 GameObject:
   m_ObjectHideFlags: 0
@@ -24489,7 +24547,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1913605517}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f8b4d666570a239418d4009b83ce925b, type: 3}
   m_Name: 
@@ -24500,6 +24558,25 @@ MonoBehaviour:
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   hoverColor: {r: 1, g: 0.93, b: 0.64, a: 1}
   pressedColor: {r: 0.66, g: 0.66, b: 0.66, a: 1}
+--- !u!114 &1913605523
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1913605517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 961c95ddf953e1648964a2c9deca4616, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FinalDiseno2D::BotonEpico
+  _oroClaro: {r: 1, g: 0.93, b: 0.74, a: 1}
+  _oroOscuro: {r: 0.86, g: 0.58, b: 0.3, a: 1}
+  _espaciado: {x: 3, y: 9}
+  _colorHalo: {r: 1, g: 0.42, b: 0.12, a: 0.55}
+  _escalaEncima: 1.04
+  _duracionDestello: 0.55
+  _chispas: 10
 --- !u!1 &1919044294
 GameObject:
   m_ObjectHideFlags: 0
@@ -27120,7 +27197,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 604343890405111533, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       propertyPath: m_fontSize
-      value: 34
+      value: 38
       objectReference: {fileID: 0}
     - target: {fileID: 604343890405111533, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       propertyPath: m_fontAsset
@@ -27140,7 +27217,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 604343890405111533, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       propertyPath: m_fontSizeBase
-      value: 34
+      value: 38
       objectReference: {fileID: 0}
     - target: {fileID: 604343890405111533, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       propertyPath: m_RaycastTarget
@@ -27212,7 +27289,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1041145888168559377, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       propertyPath: m_fontSize
-      value: 34
+      value: 38
       objectReference: {fileID: 0}
     - target: {fileID: 1041145888168559377, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       propertyPath: m_fontAsset
@@ -27232,7 +27309,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1041145888168559377, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       propertyPath: m_fontSizeBase
-      value: 34
+      value: 38
       objectReference: {fileID: 0}
     - target: {fileID: 1041145888168559377, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       propertyPath: m_RaycastTarget
@@ -28676,7 +28753,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7575589663075398259, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       propertyPath: m_fontSize
-      value: 34
+      value: 38
       objectReference: {fileID: 0}
     - target: {fileID: 7575589663075398259, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       propertyPath: m_fontAsset
@@ -28696,7 +28773,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7575589663075398259, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       propertyPath: m_fontSizeBase
-      value: 34
+      value: 38
       objectReference: {fileID: 0}
     - target: {fileID: 7575589663075398259, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       propertyPath: m_RaycastTarget
@@ -29166,12 +29243,21 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4597930653322641671, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       insertIndex: -1
       addedObject: {fileID: 11691340}
+    - targetCorrespondingSourceObject: {fileID: 4597930653322641671, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1716473060}
     - targetCorrespondingSourceObject: {fileID: 5179849162721121149, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       insertIndex: -1
       addedObject: {fileID: 654096425}
+    - targetCorrespondingSourceObject: {fileID: 5179849162721121149, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1716473059}
     - targetCorrespondingSourceObject: {fileID: 1199616626821287541, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1913605522}
+    - targetCorrespondingSourceObject: {fileID: 1199616626821287541, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1913605523}
   m_SourcePrefab: {fileID: 100100000, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
 --- !u!224 &2099763152 stripped
 RectTransform:
