@@ -39,3 +39,12 @@ Fotos de Wikimedia Commons para que la ilustradora las use como **referencia de 
 ## Fondos provisorios usados dentro del juego
 
 Para probar la transición a las salas de pelea, `Assets/_Project/Sprites/Salas/` tiene tres de estas fotos como fondo **provisorio**: `Sala_Bosque` = `bosque_03_pinos_en_niebla`, `Sala_BosqueProfundo` = `profundo_01_pinos_altos_oscuros` y `Sala_Cripta` = `cripta_04_boveda_de_piedra`. Mientras estén en el juego hay que acreditar a sus autores (ver las tablas de arriba, todas piden crédito). Se reemplazan por el arte de la ilustradora y se borran.
+
+## Fotos usadas como base del arte final de la Cripta
+
+Los fondos `Cripta_*.png` y `Sala_Cripta.png` (`Assets/_Project/Sprites/Fondos/`, editables en `Arte/Fondos/Cripta.psd` y `Arte/Fondos/SalaCripta.psd`) son un collage con recortes de estas fotos, pasados por filtros. Hay que dar crédito en el juego o en la entrega, y la obra derivada queda bajo CC BY-SA:
+
+- `cripta_01_sarcofagos_lamparas.jpg`: sarcófagos y lámpara colgante. Xenophon, CC BY-SA 3.0.
+- `cripta_02_arcos_romanicos.jpg`: columnas y piedra de la bóveda. Giuliettom, CC BY-SA 4.0.
+
+El resto del collage sale del PSD del parcial (pared, piso, antorchas y huesos) y de `Arte/Referencias/Fotos/humo.jpg` (THOR, CC BY 2.0; ver `Arte/Referencias/Fotos/CREDITOS.md`).

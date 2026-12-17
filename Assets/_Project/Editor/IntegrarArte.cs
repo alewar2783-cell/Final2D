@@ -60,8 +60,9 @@ public static class IntegrarArte
                 var s = new TextureImporterSettings();
                 ti.ReadTextureSettings(s);
                 s.spriteMeshType = SpriteMeshType.FullRect;
-                // Los objetos y los fondos se apoyan en el piso: pivote abajo al centro.
-                s.spriteAlignment = (int)(dir == "UI" ? SpriteAlignment.Center : SpriteAlignment.BottomCenter);
+                // Los objetos y los fondos se apoyan en el piso: pivote abajo al centro. Las salas de pelea se centran en la cámara.
+                bool centro = dir == "UI" || Path.GetFileName(path).StartsWith("Sala_");
+                s.spriteAlignment = (int)(centro ? SpriteAlignment.Center : SpriteAlignment.BottomCenter);
                 ti.SetTextureSettings(s);
                 string file = Path.GetFileNameWithoutExtension(path);
                 if (dir == "Fondos") ti.wrapMode = TextureWrapMode.Clamp;
@@ -762,7 +763,7 @@ public static class IntegrarArte
     {
         var esc = Root(scene, "Escenario").transform;
         // [nombre del PNG, inicio, fin] en unidades del mundo (coinciden con _zoneStarts del LevelController).
-        var zonas = new (string png, float desde, float hasta)[] { ("Bosque", -60f, 40f), ("BosqueProfundo", 40f, 100f) };
+        var zonas = new (string png, float desde, float hasta)[] { ("Bosque", -60f, 40f), ("BosqueProfundo", 40f, 100f), ("Cripta", 100f, 170f) };
         var capas = new (string nombre, int orden)[] { ("Cielo", 140), ("Medio", 150), ("Suelo", 160), ("Frente", 400) };
         foreach (var z in zonas)
         {
@@ -805,7 +806,12 @@ public static class IntegrarArte
         }
         // Las baldosas de la cripta traían tintes por zona; desde x=100 solo se ve la cripta, sin tinte.
         foreach (var sr in esc.GetComponentsInChildren<SpriteRenderer>(true))
-            if (sr.transform.parent == esc && sr.name.Contains("_") && !sr.name.StartsWith("Transicion")) sr.color = Color.white;
+            if (sr.transform.parent == esc && sr.name.Contains("_") && !sr.name.StartsWith("Transicion"))
+            {
+                sr.color = Color.white;
+                // Con el collage de la Cripta, las baldosas del parcial quedan de más.
+                sr.gameObject.SetActive(S("Fondos/Cripta_Cielo") == null);
+            }
         // El grupo "UI" del parcial (HUD viejo y una copia de la cripta en x=0) ya no se usa.
         var viejo = scene.GetRootGameObjects().FirstOrDefault(g => g.name == "UI");
         if (viejo != null) viejo.SetActive(false);
@@ -813,7 +819,7 @@ public static class IntegrarArte
 
     // ---------------------------------------------------------------- sala de pelea (RoomTransition de Alejo)
     // En el Bosque y el Bosque Profundo la pelea se ve sobre el collage de la zona: sin foto de sala.
-    // En la Cripta queda la foto provisoria, dibujada por encima de todo el recorrido (fondos hasta 170)
+    // En la Cripta va su sala (collage propio, o la foto provisoria si todavía no está), dibujada por encima de todo el recorrido (fondos hasta 170)
     // y por debajo de objetos (250) y personajes (300).
     static void SalaDePelea()
     {
@@ -822,6 +828,9 @@ public static class IntegrarArte
         var so = new SerializedObject(sala);
         var sprites = so.FindProperty("_roomSprites");
         for (int i = 0; i < sprites.arraySize && i < 2; i++) sprites.GetArrayElementAtIndex(i).objectReferenceValue = null;
+        // Sala de la Cripta: el collage propio si ya está, si no queda la foto provisoria.
+        var salaCripta = S("Fondos/Sala_Cripta");
+        if (salaCripta != null && sprites.arraySize > 2) sprites.GetArrayElementAtIndex(2).objectReferenceValue = salaCripta;
         so.FindProperty("_roomSortingOrder").intValue = 200;
         so.ApplyModifiedPropertiesWithoutUndo();
     }

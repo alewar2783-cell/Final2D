@@ -42,7 +42,7 @@ Cada zona se arma en capas para dar profundidad al caminar. Todas deben **repeti
 
 Además: 2 transiciones (Bosque → Bosque Profundo y Bosque Profundo → entrada de la Cripta), 1920×1080. Hay una (`Transicion.png`); falta confirmar cuál es y hacer la otra.
 
-**Fondos de las salas de pelea:** hoy son fotos provisorias (ver referencias abajo). Hay que reemplazarlas por arte propio.
+**Fondos de las salas de pelea:** en el Bosque y el Bosque Profundo la pelea se ve sobre el collage de la zona; la Cripta tiene su sala propia (`Sprites/Fondos/Sala_Cripta.png`, collage). Las fotos de `Sprites/Salas/` ya no se usan en el juego.
 
 ### Referencias para los fondos
 
