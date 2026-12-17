@@ -23,6 +23,9 @@ MonoBehaviour:
     damageMin: 8
     damageMax: 12
     protection: 0
+    poisonResist: 0
+    stunResist: 0
+    markResist: 0
   abilities:
   - {fileID: 11400000, guid: cd9beabe2df43de4981529c9b2b74c5c, type: 2}
   - {fileID: 11400000, guid: c64ffa232140a2f49b8891b0e1036a12, type: 2}
