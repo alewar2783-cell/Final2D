@@ -10,7 +10,7 @@ Juego por turnos de exploración y combate. Dos héroes, el Arponero y el Mangua
 
 | Archivo | Qué es |
 |---|---|
-| `Video_Demo_Gameplay.mp4` | Demo de 1:15, 1920×1080 a 30 fps, grabada desde el juego con Unity Recorder. |
+| `Video_Demo_Gameplay.mp4` | Demo de 1:13, 1920×1080 a 30 fps, grabada desde el juego con Unity Recorder. |
 | `Laminas/` | Nueve láminas en 4K con todos los assets 2D, en PNG. |
 | `Laminas/PSD/` | Las mismas láminas en PSD: un grupo por asset, con la caja, la imagen y el epígrafe en capas separadas, y las sombras como estilos de capa. |
 | `PSD/` | Todos los archivos fuente en PSD, con sus capas, ajustes y estilos. Ver `PSD/LEEME.md`. |
@@ -45,13 +45,14 @@ Para que entre en un minuto, la demo baja la vida de los enemigos. El resto del 
 
 ## Animación y game feel
 
-- **Parallax**: cada zona tiene cuatro capas que se mueven a distinta velocidad. Al pasar de una zona a la siguiente, los fondos se funden en lugar de cortarse.
-- **Menú principal**: entrada con fundido, el fondo respira y sigue un poco al mouse, niebla, brasas que suben y la puerta de la cripta titilando. Un rombo de cobre marca el botón activo.
+- **Parallax**: cada zona tiene cuatro capas que se mueven a distinta velocidad. Cada capa se repite alternando copias en espejo, así no se ve la costura. Al pasar de una zona a la siguiente, los fondos se funden en lugar de cortarse.
+- **Menú principal**: entrada con fundido, el fondo respira y sigue un poco al mouse, niebla, brasas que suben y la puerta de la cripta titilando. Un rombo de cobre marca el botón activo. Los botones tienen texto dorado con degradado y, al pasar el mouse, un halo de fuego, un destello que cruza la placa y chispas que suben.
 - **Mapa**: el marcador se apaga y aparece en la casilla nueva con un pequeño golpe, y respira mientras el grupo está quieto.
-- **Números de daño** en Cinzel, la tipografía del juego, con contorno grueso, degradado y sombra. El crítico sale más grande y con el cartel ¡CRÍTICO!.
+- **Números de daño** en Cinzel, la tipografía del juego, con contorno grueso, degradado, sombra y un brillo del color del golpe. El crítico sale más grande y con el cartel ¡CRÍTICO!.
+- **Fondos del bosque**: los recortes tienen los huecos tapados y un contorno de tinta más fino, para que el trazo marque la silueta y no cada agujero.
 - **Aros del piso** (turno y objetivo) detrás del panel y de las barras, para que no tapen la interfaz.
 
-- Los personajes son PSB rigueados por partes, con un hueso por pieza (2D Animation).
+- Los personajes son PSB rigueados por partes, con un hueso por pieza (2D Animation). El Ciervo Hueco v2 (postura encorvada) tiene 20 huesos.
 - Cada personaje tiene clips de reposo, ataque y daño en el Animator.
 - El game feel en combate suma destello blanco, sacudida de cámara, números de daño flotantes, partículas de fuego y transiciones con fundido.
 

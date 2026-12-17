@@ -11,6 +11,8 @@ $src = "$Root\Logs\laminas\src"; New-Item -ItemType Directory -Force $src | Out-
 $sp = "$Root\Assets\_Project\Sprites"
 $personajes = @{ Arponero = "$sp\Jugador2.psb"; Mangual = "$sp\Jugasdor1.psb.psd"; Jefe = "$sp\EnemigoDJ.psb.psd"; Ciervo = "$sp\CiervoHueco.psb"; Planidera = "$sp\Planidera.psb" }
 foreach ($k in $personajes.Keys) { node "$Aqui\psdinfo.mjs" $personajes[$k] "$src\$k.png" | Out-Null }
+# El PSB del Ciervo v2 no guarda transparencia en el compuesto: se le quita el fondo negro.
+node "$Aqui\quitarfondo.mjs" "$src\Ciervo.png"
 
 # 2. Láminas en PNG y cada elemento como capa aparte.
 & "$Aqui\laminas.ps1" -Root $Root -Out "$Root\Entregable\Laminas"
