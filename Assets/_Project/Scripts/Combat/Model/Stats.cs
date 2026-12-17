@@ -11,4 +11,11 @@ public class Stats
     public int damageMin;
     public int damageMax;
     public int protection;
+
+    [UnityEngine.Tooltip("Probabilidad (0 a 100) de resistir el veneno.")]
+    public int poisonResist;
+    [UnityEngine.Tooltip("Probabilidad (0 a 100) de resistir el aturdimiento.")]
+    public int stunResist;
+    [UnityEngine.Tooltip("Probabilidad (0 a 100) de resistir la marca.")]
+    public int markResist;
 }

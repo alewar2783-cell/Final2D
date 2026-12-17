@@ -12,6 +12,8 @@ public class LevelController : MonoBehaviour
     [SerializeField] private CombatantView[] _heroViews;
     [SerializeField] private CombatController _combat;
     [SerializeField] private ExplorationHUD _hud;
+    [Tooltip("Opcional: la transición a la sala de pelea. Sin esto la pelea ocurre sobre el recorrido.")]
+    [SerializeField] private RoomTransition _transition;
 
     [Header("Recorrido")]
     [SerializeField] private float _length = 140f;
@@ -106,8 +108,11 @@ public class LevelController : MonoBehaviour
         for (int i = 0; i < _heroViews.Length; i++)
         {
             Vector3 position = _heroViews[i].Position + Vector3.right * moved;
-            position.y = _baseY[i] + Mathf.Abs(Mathf.Sin(_bob + i)) * (moved != 0f ? 0.12f : 0f);
+            // Con clip de caminar el balanceo lo hace la animación; sin él, un rebote provisorio.
+            bool bounce = moved != 0f && !_heroViews[i].HasWalk;
+            position.y = _baseY[i] + Mathf.Abs(Mathf.Sin(_bob + i)) * (bounce ? 0.12f : 0f);
             _heroViews[i].Position = position;
+            _heroViews[i].SetWalking(moved != 0f);
         }
 
         if (_progress.Zone != zone)
@@ -129,10 +134,24 @@ public class LevelController : MonoBehaviour
             var position = _heroViews[i].Position;
             position.y = _baseY[i];
             _heroViews[i].Position = position;
+            _heroViews[i].SetWalking(false);
         }
 
-        var enemies = Spawn(point);
-        _hud.SetExploring(false);
+        CombatantView[] enemies = null;
+        if (_transition != null)
+        {
+            // Entra a la sala: con la pantalla negra se cambia el fondo y aparecen los enemigos.
+            yield return _transition.Enter(_progress.ZoneAt(point.x), () =>
+            {
+                enemies = Spawn(point);
+                _hud.SetExploring(false);
+            });
+        }
+        else
+        {
+            enemies = Spawn(point);
+            _hud.SetExploring(false);
+        }
         yield return null;
 
         yield return _combat.Fight(_heroes, _heroViews, enemies, _progress.EnemyDamageMultiplier);
@@ -159,7 +178,16 @@ public class LevelController : MonoBehaviour
             yield break;
         }
 
-        foreach (var enemy in enemies) Destroy(enemy.gameObject);
+        if (_transition != null)
+        {
+            // Sale de la sala: se limpian los enemigos con la pantalla negra.
+            yield return _transition.Leave(() =>
+            {
+                foreach (var enemy in enemies) Destroy(enemy.gameObject);
+                Refresh();
+            });
+        }
+        else foreach (var enemy in enemies) Destroy(enemy.gameObject);
         _busy = false;
         Save();
         Refresh();

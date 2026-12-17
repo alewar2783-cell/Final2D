@@ -216,6 +216,8 @@ public class CombatFeedback : MonoBehaviour
         }
         else if (hit.Damage > 0) ShowNumber(target, hud, hit.Damage.ToString(), _damageColor, _numberSize);
         else if (hit.Healed > 0) ShowNumber(target, hud, "+" + hit.Healed, Color.green, _numberSize);
+
+        if (hit.Resisted) ShowNumber(target, hud, "Resiste", new Color(0.65f, 0.8f, 1f), _numberSize * 0.7f);
     }
 
     public void ShowNumber(CombatantView target, CombatHUD hud, string text, Color color, float size)

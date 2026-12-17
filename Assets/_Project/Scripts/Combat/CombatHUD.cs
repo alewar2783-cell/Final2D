@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>Pantalla de la pelea: habilidades, vidas, turno y selección de objetivo.</summary>
@@ -51,7 +52,19 @@ public class CombatHUD : MonoBehaviour
     [Tooltip("Altura mínima de las barras de vida sobre el borde inferior, en píxeles del canvas (para que no tapen el panel). 0 = sin límite.")]
     [SerializeField] private float _barMinY = 0f;
 
+    [Header("Ayuda emergente de estados")]
+    [Tooltip("Ancho máximo del recuadro, en píxeles del canvas.")]
+    [SerializeField] private float _tooltipMaxWidth = 520f;
+    [SerializeField] private float _tooltipFontSize = 26f;
+
     private Combatant _actor;
+    private Ability _selectedAbility;
+    private Combatant _inspected;
+    private bool _awaitingInput;
+    private bool _fighting;
+    private TargetHoverRelay[] _skillRelays;
+    private RectTransform _tooltip;
+    private TMP_Text _tooltipText;
 
     private readonly List<Combatant> _combatants = new List<Combatant>();
     private readonly List<CombatantView> _views = new List<CombatantView>();
@@ -75,6 +88,19 @@ public class CombatHUD : MonoBehaviour
             int index = i;
             _skillButtons[i].onClick.AddListener(() => SkillChosen?.Invoke(index));
         }
+
+        // Pasar el mouse por una habilidad (o hacer clic en una en recarga) muestra qué hace y cuánto falta.
+        _skillRelays = new TargetHoverRelay[_skillButtons.Length];
+        for (int i = 0; i < _skillButtons.Length; i++)
+        {
+            int index = i;
+            var relay = _skillButtons[i].GetComponent<TargetHoverRelay>();
+            if (relay == null) relay = _skillButtons[i].gameObject.AddComponent<TargetHoverRelay>();
+            relay.Hovered += on => { if (on) ShowSkillInfo(index); else RestoreInfo(); };
+            relay.Clicked += () => { if (!_skillButtons[index].interactable) ShowSkillInfo(index); };
+            _skillRelays[i] = relay;
+        }
+        BuildTooltip();
 
         _hoverRelays = new TargetHoverRelay[_targets.Length];
         for (int i = 0; i < _targets.Length; i++)
@@ -101,6 +127,8 @@ public class CombatHUD : MonoBehaviour
     /// <summary>Muestra u oculta todo lo que es propio de la pelea.</summary>
     public void SetFighting(bool fighting)
     {
+        _fighting = fighting;
+        if (!fighting) { _awaitingInput = false; _inspected = null; _selectedAbility = null; HideTooltip(); }
         foreach (var button in _skillButtons) button.gameObject.SetActive(fighting);
         foreach (var item in new Component[] { _name, _hp, _stats, _info, _round })
             item.gameObject.SetActive(fighting);
@@ -147,7 +175,7 @@ public class CombatHUD : MonoBehaviour
     }
 
     /// <summary>Texto corto de qué hace una habilidad, para el bloque de información.</summary>
-    public static string Describe(Ability a)
+    public static string Describe(Ability a, bool withCooldown = true)
     {
         string target = a.target switch
         {
@@ -158,7 +186,7 @@ public class CombatHUD : MonoBehaviour
             _ => "sí mismo",
         };
         var parts = new List<string>();
-        if (a.IsHostile) parts.Add($"Daño a {target}" + (Math.Abs(a.damageMultiplier - 1f) > 0.01f ? $" (x{a.damageMultiplier:0.##})" : string.Empty));
+        if (a.IsHostile && a.damageMultiplier > 0.01f) parts.Add($"Daño a {target}" + (Math.Abs(a.damageMultiplier - 1f) > 0.01f ? $" (x{a.damageMultiplier:0.##})" : string.Empty));
         string effect = a.effect switch
         {
             EffectKind.Poison => $"Veneno {a.amount} por {a.duration} turnos",
@@ -171,7 +199,7 @@ public class CombatHUD : MonoBehaviour
         };
         if (effect != null) parts.Add(effect);
         if (a.accuracyModifier != 0) parts.Add($"Precisión {(a.accuracyModifier > 0 ? "+" : "")}{a.accuracyModifier}");
-        parts.Add(a.cooldown > 0 ? $"Espera {a.cooldown}" : "Sin espera");
+        if (withCooldown) parts.Add(a.cooldown > 0 ? $"Recarga {a.cooldown}" : "Sin recarga");
         return string.Join("  ·  ", parts);
     }
 
@@ -271,6 +299,9 @@ public class CombatHUD : MonoBehaviour
         _stats.text = $"PREC {s.accuracy}\nCRIT {s.crit}%\nDAÑO {s.damageMin}-{s.damageMax}\nPROT {s.protection}%";
         _info.text = actor.IsHero ? "Elegí una habilidad (1 a 6)" : "Turno del enemigo";
         _actor = actor;
+        _selectedAbility = null;
+        _inspected = null;
+        _awaitingInput = actor.IsHero;
         var data = DataOf(actor);
         ShowPanel(actor, data);
 
@@ -299,8 +330,21 @@ public class CombatHUD : MonoBehaviour
         PlaceMarker();
     }
 
+    /// <summary>Suelta la habilidad elegida y vuelve a la pantalla de «Tu turno».</summary>
+    public void ClearSelection()
+    {
+        _selectedAbility = null;
+        if (_skillSelected != null)
+            foreach (var s in _skillSelected) if (s != null) s.SetActive(false);
+        ShowTarget(-1);
+        Highlight(null);
+        if (_actor != null && _actor.IsHero) RestoreInfo();
+    }
+
     public void ShowSelection(Ability ability, IReadOnlyList<Combatant> targets)
     {
+        _selectedAbility = ability;
+        if (_inspected != null) { _inspected = null; if (_actor != null) ShowActorCard(); }
         if (_abilityName != null)
         {
             // Con el bloque de información, el nombre va arriba y la descripción debajo.
@@ -348,8 +392,8 @@ public class CombatHUD : MonoBehaviour
         if (_hpFill != null) _hpFill.anchorMax = new Vector2((float)c.Hp / c.Stats.maxHp, 1f);
         if (_status != null)
         {
-            string st = Statuses(c).Trim();
-            _status.text = st.Length > 0 ? st.Replace(" ", "  ·  ") : "Sin estados";
+            string st = StatusLine(c);
+            _status.text = st.Length > 0 ? st : "Sin estados";
         }
     }
 
@@ -383,15 +427,20 @@ public class CombatHUD : MonoBehaviour
             _barFills[i].anchorMax = new Vector2((float)c.Hp / c.Stats.maxHp, 1f);
             _barTexts[i].text = $"{c.Hp}/{c.Stats.maxHp}{Statuses(c)}";
         }
-        if (_actor != null)
+        var shown = _inspected ?? _actor;
+        if (shown != null)
         {
-            _hp.text = $"{_actor.Hp}/{_actor.Stats.maxHp}";
-            ShowHp(_actor);
+            _hp.text = $"{shown.Hp}/{shown.Stats.maxHp}";
+            ShowHp(shown);
         }
     }
 
     public void ClearTurn()
     {
+        _awaitingInput = false;
+        _selectedAbility = null;
+        if (_inspected != null) { _inspected = null; if (_actor != null) ShowActorCard(); }
+        HideTooltip();
         foreach (var button in _skillButtons) button.interactable = false;
         _turnMarker.gameObject.SetActive(false);
         _info.text = string.Empty;
@@ -400,15 +449,258 @@ public class CombatHUD : MonoBehaviour
         Highlight(null);
     }
 
+    // Cada estado con su color, separados por una barra vertical gris. Cada uno es un enlace de TextMeshPro:
+    // así se sabe sobre cuál está el mouse y se puede mostrar qué hace.
+    private const string StatusSeparator = " <color=#8A8A8A>|</color> ";
+
+    private const string PoisonColor = "8FD14F", StunColor = "F2D24B", MarkColor = "E5584F", BuffColor = "F29A3C", GuardColor = "6FB7E9";
+
+    private static string Tag(string text, string hex, string id)
+        => $"<link=\"{id}\"><color=#{hex}>{text}</color></link>";
+
+    /// <summary>Estados activos en una línea, cada uno de su color y separados por «|».</summary>
+    public static string StatusLine(Combatant c)
+    {
+        if (!c.IsAlive) return "Caído";
+        var parts = new List<string>();
+        if (c.PoisonTurns > 0) parts.Add(Tag("Veneno", PoisonColor, "Poison"));
+        if (c.StunTurns > 0) parts.Add(Tag("Aturdido", StunColor, "Stun"));
+        if (c.MarkRounds > 0) parts.Add(Tag("Marcado", MarkColor, "Mark"));
+        if (c.BuffRounds > 0) parts.Add(Tag("Mejorado", BuffColor, "Buff"));
+        if (c.Guarding) parts.Add(Tag("Guardia", GuardColor, "Guard"));
+        return string.Join(StatusSeparator, parts);
+    }
+
     private static string Statuses(Combatant c)
     {
-        var text = new StringBuilder();
-        if (!c.IsAlive) return "\nCaído";
-        if (c.PoisonTurns > 0) text.Append(" Veneno");
-        if (c.StunTurns > 0) text.Append(" Aturdido");
-        if (c.MarkRounds > 0) text.Append(" Marcado");
-        if (c.BuffRounds > 0) text.Append(" Mejorado");
-        if (c.Guarding) text.Append(" Guardia");
-        return text.Length > 0 ? "\n" + text.ToString().Trim() : string.Empty;
+        string line = StatusLine(c);
+        return line.Length > 0 ? "\n" + line : string.Empty;
+    }
+
+    private static string Count(int n, string one, string many) => n == 1 ? $"{n} {one}" : $"{n} {many}";
+
+    /// <summary>Qué hace un estado y cuánto le queda a <paramref name="c"/>. <paramref name="id"/> es el del enlace.</summary>
+    public static string StatusTooltip(Combatant c, string id) => id switch
+    {
+        "Poison" => $"<b><color=#{PoisonColor}>Veneno</color></b>\nPierde {c.PoisonDamage} de vida al empezar su turno.\nQuedan {Count(c.PoisonTurns, "turno", "turnos")}.",
+        "Stun" => $"<b><color=#{StunColor}>Aturdido</color></b>\nPierde su próximo turno.\nQuedan {Count(c.StunTurns, "turno", "turnos")} sin actuar.",
+        "Mark" => $"<b><color=#{MarkColor}>Marcado</color></b>\nRecibe 25% más de daño de cualquier ataque.\nDura {Count(c.MarkRounds, "ronda", "rondas")} más.",
+        "Buff" => $"<b><color=#{BuffColor}>Mejorado</color></b>\nHace +{c.BuffPercent}% de daño.\nDura {Count(c.BuffRounds, "acción", "acciones")} más, sin contar las mejoras.",
+        "Guard" => $"<b><color=#{GuardColor}>Guardia</color></b>\nRecibe en lugar de sus aliados los ataques a un solo objetivo y sufre la mitad del daño.\nDura hasta su próximo turno.",
+        _ => string.Empty,
+    };
+
+    /// <summary>Segunda línea de una habilidad: si está lista o cuántos turnos propios faltan.</summary>
+    public static string CooldownLine(Combatant owner, Ability ability)
+    {
+        if (ability.cooldown <= 0) return "Lista siempre: no tiene recarga";
+        int left = owner.CooldownLeft(ability);
+        return left > 0
+            ? $"<color=#{MarkColor}>En recarga: {(left == 1 ? "falta 1 turno" : $"faltan {left} turnos")} para usarla</color>"
+            : $"<color=#{PoisonColor}>Lista para usar</color> (después de usarla recarga {Count(ability.cooldown, "turno", "turnos")})";
+    }
+
+    /// <summary>Resistencias y habilidades de un enemigo; las que todavía no usó aparecen como «???».</summary>
+    public static string InspectBody(Combatant c)
+    {
+        var s = c.Stats;
+        string resist = string.Join(StatusSeparator, new[]
+        {
+            $"<color=#{PoisonColor}>Veneno {s.poisonResist}%</color>",
+            $"<color=#{StunColor}>Aturdir {s.stunResist}%</color>",
+            $"<color=#{MarkColor}>Marca {s.markResist}%</color>",
+        });
+        var names = new List<string>();
+        foreach (var a in c.Abilities) names.Add(Bestiary.Knows(c.Name, a.id) ? a.displayName : "???");
+        return $"Resiste: {resist}\nHabilidades: {string.Join(StatusSeparator, names)}";
+    }
+
+    // ── Habilidades: descripción y recarga ───────────────────────────────────
+
+    /// <summary>Muestra en el bloque de información qué hace la habilidad y cuánto falta para usarla.</summary>
+    public void ShowSkillInfo(Combatant owner, Ability ability)
+    {
+        if (_info == null || owner == null || ability == null) return;
+        string detail = $"{Describe(ability, false)}\n{CooldownLine(owner, ability)}";
+        if (_abilityName != null)
+        {
+            _abilityName.text = ability.displayName;
+            _info.text = detail;
+        }
+        else
+            _info.text = $"{ability.displayName}: {detail}";
+    }
+
+    private void ShowSkillInfo(int index)
+    {
+        if (!_awaitingInput || _actor == null || !_actor.IsHero || index >= _actor.Abilities.Count) return;
+        ShowSkillInfo(_actor, _actor.Abilities[index]);
+    }
+
+    // Vuelve a lo que correspondía mostrar: la ficha del enemigo, la habilidad elegida o el aviso del turno.
+    private void RestoreInfo()
+    {
+        if (!_awaitingInput || _actor == null) return;
+        if (_inspected != null) { ShowInspected(_inspected); return; }
+        if (_selectedAbility != null)
+        {
+            if (_abilityName != null)
+            {
+                _abilityName.text = _selectedAbility.displayName;
+                _info.text = Describe(_selectedAbility);
+            }
+            else _info.text = $"{_selectedAbility.displayName}: elegí un objetivo";
+            return;
+        }
+        if (_abilityName != null) _abilityName.text = "Tu turno";
+        _info.text = "Elegí una habilidad (1 a 6)";
+    }
+
+    // ── Ficha del enemigo ────────────────────────────────────────────────────
+
+    private void ShowActorCard()
+    {
+        if (_actor == null) return;
+        _name.text = _actor.Name;
+        _hp.text = $"{_actor.Hp}/{_actor.Stats.maxHp}";
+        ShowPanel(_actor, DataOf(_actor));
+        RestoreInfo();
+    }
+
+    private void ShowInspected(Combatant c)
+    {
+        var data = DataOf(c);
+        _name.text = c.Name;
+        _hp.text = $"{c.Hp}/{c.Stats.maxHp}";
+        ShowPanel(c, data);
+        if (_abilityName != null)
+        {
+            _abilityName.text = c.Name;
+            _info.text = InspectBody(c);
+        }
+        else _info.text = $"{c.Name}: {InspectBody(c)}";
+    }
+
+    // ── Mouse: clic en un enemigo y ayuda de estados ─────────────────────────
+
+    private void Update()
+    {
+        var mouse = Mouse.current;
+        if (mouse == null || !_fighting || GameManager.Instance == null
+            || GameManager.Instance.CurrentState != GameManager.GameState.Playing)
+        {
+            HideTooltip();
+            return;
+        }
+
+        Vector2 point = mouse.position.ReadValue();
+        if (mouse.leftButton.wasPressedThisFrame) ClickAt(point);
+        UpdateTooltip(point);
+    }
+
+    // Sin una habilidad elegida, un clic en un enemigo muestra su ficha; un clic en el vacío la cierra.
+    private void ClickAt(Vector2 point)
+    {
+        if (!_awaitingInput || _selectedAbility != null) return;
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
+
+        for (int i = 0; i < _combatants.Count && i < _targets.Length; i++)
+        {
+            if (_combatants[i].IsHero || !_targets[i].gameObject.activeInHierarchy) continue;
+            if (!RectTransformUtility.RectangleContainsScreenPoint((RectTransform)_targets[i].transform, point, null)) continue;
+
+            _inspected = _combatants[i];
+            ShowInspected(_inspected);
+            return;
+        }
+
+        if (_inspected == null) return;
+        _inspected = null;
+        ShowActorCard();
+    }
+
+    private void UpdateTooltip(Vector2 point)
+    {
+        string tip = null;
+        var shown = _inspected ?? _actor;
+        if (shown != null) tip = LinkTip(_status, shown, point);
+        for (int i = 0; tip == null && i < _barTexts.Length && i < _combatants.Count; i++)
+            tip = LinkTip(_barTexts[i], _combatants[i], point);
+
+        if (string.IsNullOrEmpty(tip)) HideTooltip();
+        else ShowTooltip(tip, point);
+    }
+
+    private static string LinkTip(TMP_Text text, Combatant owner, Vector2 point)
+    {
+        if (text == null || !text.gameObject.activeInHierarchy) return null;
+        int link = TMP_TextUtilities.FindIntersectingLink(text, point, null);
+        if (link < 0 || link >= text.textInfo.linkCount) return null;
+        return StatusTooltip(owner, text.textInfo.linkInfo[link].GetLinkID());
+    }
+
+    private void BuildTooltip()
+    {
+        var root = GetComponentInParent<Canvas>()?.rootCanvas;
+        if (root == null || _info == null) return;
+
+        var go = new GameObject("TooltipEstado", typeof(RectTransform));
+        _tooltip = (RectTransform)go.transform;
+        _tooltip.SetParent(root.transform, false);
+        _tooltip.anchorMin = _tooltip.anchorMax = new Vector2(0.5f, 0.5f);
+        _tooltip.pivot = new Vector2(0f, 1f);
+
+        // Por encima de todo el HUD.
+        var canvas = go.AddComponent<Canvas>();
+        canvas.overrideSorting = true;
+        canvas.sortingOrder = 1000;
+
+        var background = go.AddComponent<Image>();
+        background.color = new Color(0.05f, 0.05f, 0.07f, 0.96f);
+        background.raycastTarget = false;
+        var outline = go.AddComponent<Outline>();
+        outline.effectColor = new Color(0.62f, 0.5f, 0.3f, 1f);
+        outline.effectDistance = new Vector2(2f, -2f);
+
+        var textObject = new GameObject("Texto", typeof(RectTransform));
+        textObject.transform.SetParent(go.transform, false);
+        _tooltipText = textObject.AddComponent<TextMeshProUGUI>();
+        _tooltipText.font = _info.font;
+        _tooltipText.fontSize = _tooltipFontSize;
+        _tooltipText.color = new Color(0.93f, 0.9f, 0.82f);
+        _tooltipText.raycastTarget = false;
+        _tooltipText.richText = true;
+        _tooltipText.textWrappingMode = TextWrappingModes.Normal;
+        var rect = _tooltipText.rectTransform;
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = new Vector2(14f, 10f);
+        rect.offsetMax = new Vector2(-14f, -10f);
+
+        go.SetActive(false);
+    }
+
+    private void ShowTooltip(string text, Vector2 screenPoint)
+    {
+        if (_tooltip == null) return;
+        _tooltipText.text = text;
+        Vector2 size = _tooltipText.GetPreferredValues(text, _tooltipMaxWidth - 28f, 0f);
+        _tooltip.sizeDelta = new Vector2(Mathf.Min(size.x, _tooltipMaxWidth - 28f) + 28f, size.y + 20f);
+
+        var rootRect = (RectTransform)_tooltip.parent;
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(rootRect, screenPoint, null, out Vector2 local);
+        local += new Vector2(22f, -22f);
+
+        // Sin salirse de la pantalla.
+        Rect area = rootRect.rect;
+        local.x = Mathf.Clamp(local.x, area.xMin, area.xMax - _tooltip.sizeDelta.x);
+        local.y = Mathf.Clamp(local.y, area.yMin + _tooltip.sizeDelta.y, area.yMax);
+        _tooltip.anchoredPosition = local;
+        _tooltip.gameObject.SetActive(true);
+    }
+
+    private void HideTooltip()
+    {
+        if (_tooltip != null && _tooltip.gameObject.activeSelf) _tooltip.gameObject.SetActive(false);
     }
 }

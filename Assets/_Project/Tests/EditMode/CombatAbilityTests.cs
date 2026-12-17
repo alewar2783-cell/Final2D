@@ -183,4 +183,18 @@ public class CombatAbilityTests
         Assert.AreSame(_garra, choice.ability);
         Assert.AreSame(hero, choice.target);
     }
+
+    [Test]
+    public void LaIAAtacaAunqueSuUnicoAtaqueAturdaYTodosYaEstenAturdidos()
+    {
+        var stunner = Skill(TargetKind.OneEnemy, 1f, EffectKind.Stun, duration: 1);
+        var hero = Unit(true, 1);
+        var foe = Unit(false, 9, 0, stunner);
+        var c = new Combat(new[] { hero }, new[] { foe }, () => _rolls.Count > 0 ? _rolls.Dequeue() : 0.99f);
+        c.Use(foe, stunner, hero);   // el héroe ya está aturdido
+
+        var choice = EnemyAI.Choose(c, foe);
+        Assert.AreSame(stunner, choice.ability);
+        Assert.AreSame(hero, choice.target);
+    }
 }

@@ -23,4 +23,4 @@ MonoBehaviour:
     duration: 0
     cooldown: 2
   icon: {fileID: 21300000, guid: 0e86d623daa35de40acca65a84806a03, type: 3}
-  animationState: Jugador2_Attack
+  animationState: Arpon_Vendaje

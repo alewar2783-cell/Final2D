@@ -11483,7 +11483,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -12119,6 +12119,7 @@ MonoBehaviour:
   - {fileID: 1766987658}
   _combat: {fileID: 1546859331}
   _hud: {fileID: 1346660600}
+  _transition: {fileID: 2054292857}
   _length: 140
   _zoneStarts:
   - 0
@@ -15273,7 +15274,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -15576,7 +15577,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -15896,8 +15897,8 @@ MonoBehaviour:
   m_fontSizeBase: 23
   m_fontWeight: 400
   m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMin: 14
+  m_fontSizeMax: 23
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -16230,7 +16231,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -16510,6 +16511,9 @@ MonoBehaviour:
   - 112
   - 130
   _torchNumberOnly: 1
+  _unknownColor: {r: 0.22, g: 0.2, b: 0.2, a: 1}
+  _questionColor: {r: 0.82, g: 0.68, b: 0.38, a: 1}
+  _revealMargin: 3
 --- !u!224 &1346660601
 RectTransform:
   m_ObjectHideFlags: 0
@@ -17114,6 +17118,8 @@ MonoBehaviour:
   _ringWidth: 1.15
   _barGap: 34
   _barMinY: 480
+  _tooltipMaxWidth: 520
+  _tooltipFontSize: 26
 --- !u!224 &1388373276
 RectTransform:
   m_ObjectHideFlags: 0
@@ -17129,8 +17135,8 @@ RectTransform:
   - {fileID: 941593042}
   - {fileID: 196380987}
   - {fileID: 2060620293}
-  - {fileID: 742869390}
   - {fileID: 312413621}
+  - {fileID: 742869390}
   - {fileID: 1807276043}
   - {fileID: 244358110}
   - {fileID: 1226825621}
@@ -17338,7 +17344,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -19046,7 +19052,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -19935,7 +19941,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -20387,7 +20393,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -24712,7 +24718,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -25161,6 +25167,60 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &2054292856
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2054292858}
+  - component: {fileID: 2054292857}
+  m_Layer: 0
+  m_Name: TransicionSalas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2054292857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2054292856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c44e9f97b4dd4549a8a793b57b0baef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FinalDiseno2D::RoomTransition
+  _roomSprites:
+  - {fileID: 21300000, guid: 6d611280b9fa8d64e847ab0cb8a4f4a7, type: 3}
+  - {fileID: 21300000, guid: d347528c83efa8345b078a450c215fe8, type: 3}
+  - {fileID: 21300000, guid: 3169df55f35f9d845a39a93f279fe90b, type: 3}
+  _roomTint: {r: 0.62, g: 0.62, b: 0.62, a: 1}
+  _roomSortingOrder: 130
+  _coverMargin: 1.25
+  _fadeOut: 0.4
+  _hold: 0.25
+  _fadeIn: 0.5
+--- !u!4 &2054292858
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2054292856}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2057316210
 GameObject:
   m_ObjectHideFlags: 0
@@ -26714,6 +26774,10 @@ PrefabInstance:
     - target: {fileID: 2965198670402200667, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       propertyPath: m_TextWrappingMode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2965198670402200667, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4289649648
       objectReference: {fileID: 0}
     - target: {fileID: 2992533039283000055, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       propertyPath: m_Sprite
@@ -28738,3 +28802,4 @@ SceneRoots:
   - {fileID: 30699009}
   - {fileID: 1956018801}
   - {fileID: 1113565099}
+  - {fileID: 2054292858}

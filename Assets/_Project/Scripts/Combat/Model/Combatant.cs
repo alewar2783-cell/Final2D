@@ -33,6 +33,9 @@ public class Combatant
         Hp = stats.maxHp;
     }
 
+    /// <summary>Turnos propios que faltan para volver a poder usar la habilidad (0 = lista).</summary>
+    public int CooldownLeft(Ability ability) => Cooldowns.TryGetValue(ability, out int left) ? left : 0;
+
     /// <summary>Fija la vida al cargar una partida.</summary>
     public void SetHp(int hp) => Hp = Math.Max(0, Math.Min(Stats.maxHp, hp));
 
