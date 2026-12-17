@@ -107,7 +107,7 @@ Put $p "$S\UI\Logo.png" 1020 330 1800 900 "" $false
 $fmt = New-Object System.Drawing.StringFormat; $fmt.Alignment = 'Center'
 Texto $p "Láminas de assets 2D" (F $fTit 90 1) $crema 0 1330 $W 140 "Center" "Portada" "sombra"
 Texto $p "Trabajo final  ·  Diseño y Animación 2D  ·  UAI" (F $fTxt 54 2) $gris 0 1480 $W 100 "Center" "Portada"
-Texto $p "Tamara  ·  Alejo Warner" (F $fTxt 60) $crema 0 1620 $W 100 "Center" "Portada"
+Texto $p "Alejo Nicolas Warner" (F $fTxt 60) $crema 0 1620 $W 100 "Center" "Portada"
 Save $p "00_Portada"
 
 # 2. Héroes
@@ -131,14 +131,8 @@ Put $p "$L\Planidera.png" 1370 340 1100 1500 "La Plañidera"
 Put $p "$L\Jefe.png" 2620 340 1100 1500 "Señor de la Cripta (jefe)"
 Save $p "02_Enemigos"
 
-# 4. Bocetos
-if (Test-Path "$Root\Arte\Enemigos\Concepts\Comparativa_concepts.png") {
-  $p = New-Lamina "Bocetos de enemigos" "Exploración de conceptos antes de elegir los diseños finales"
-  Put $p "$Root\Arte\Enemigos\Concepts\Comparativa_concepts.png" 120 340 ($W - 240) 1600 ""
-  Save $p "03_Bocetos"
-}
 
-# 5. Escenarios
+# 4. Escenarios
 $tmp = "$Root\Logs\laminas"
 foreach ($z in "Bosque", "BosqueProfundo", "Cripta") {
   Compose @("$S\Fondos\${z}_Cielo.png", "$S\Fondos\${z}_Medio.png", "$S\Fondos\${z}_Suelo.png", "$S\Fondos\${z}_Frente.png") "$tmp\zona_$z.png"
@@ -149,18 +143,18 @@ Put $p "$tmp\zona_BosqueProfundo.png" 1960 330 1760 900 "Bosque Profundo"
 Put $p "$tmp\zona_Cripta.png" 120 1320 1180 620 "Cripta"
 Put $p "$S\Fondos\Sala_Cripta.png" 1360 1320 1180 620 "Sala de pelea de la Cripta"
 Put $p "$S\Fondos\Bosque_Medio.png" 2600 1320 1120 620 "Capa Medio (transparente)"
-Save $p "04_Escenarios"
+Save $p "03_Escenarios"
 
-# 6. Capas de un escenario
+# 5. Capas de un escenario
 $p = New-Lamina "Capas del Bosque Profundo" "Cada zona se arma con 4 PNG de 1920×1080 que se mueven juntos al caminar"
 $i = 0
 foreach ($c in "Cielo", "Medio", "Suelo", "Frente") {
   $x = 120 + ($i % 2) * 1840; $y = 330 + [Math]::Floor($i / 2) * 900
   Put $p "$S\Fondos\BosqueProfundo_$c.png" $x $y 1760 800 $c; $i++
 }
-Save $p "05_Capas_Escenario"
+Save $p "04_Capas_Escenario"
 
-# 7. Objetos interactuables
+# 6. Objetos interactuables
 $p = New-Lamina "Objetos interactuables" "Dos estados cada uno: sin usar y usado. Se activan con E al pasar cerca"
 $i = 0
 foreach ($o in @(@("Cofre", "Cofre"), @("Altar", "Altar"), @("Fogata", "Fogata"))) {
@@ -172,9 +166,9 @@ $i = 0
 foreach ($m in "Posicion", "Cofre", "Pelea", "Altar", "Fogata", "Jefe") { Put $p "$S\UI\Mapa\$m.png" (120 + $i * 310) 1260 260 260 $m; $i++ }
 Put $p "$S\sprite_sheet_fuego.png" 2040 1260 1680 560 "Fuego animado (hoja de sprites)"
 Texto $p "Iconos del mapa" (F $fTxt 40) $gris 120 1190 0 0 "Near" "Iconos del mapa"
-Save $p "06_Objetos"
+Save $p "05_Objetos"
 
-# 8. Interfaz (kit)
+# 7. Interfaz (kit)
 $p = New-Lamina "Interfaz: kit de UI" "Botones con 4 estados, paneles con 9-slice, barras, deslizador, casilla y marcadores de combate"
 $x = 120
 foreach ($b in "normal", "encima", "presionado", "deshabilitado") { Put $p "$S\UI\Boton_$b.png" $x 340 820 300 "Botón $b"; $x += 880 }
@@ -195,9 +189,9 @@ Put $p "$S\UI\HUD\Habilidad_Oscurecido.png" 480 1560 300 300 "En recarga"
 Put $p "$S\UI\HUD\Mapa_Seleccion.png" 840 1560 300 300 "Mapa"
 Put $p "$S\UI\HUD\Estadisticas.png" 1200 1560 1000 300 "Estadísticas"
 Put $p "$S\UI\HUD\Panel.png" 2260 1560 1460 300 "Panel de combate"
-Save $p "07_Interfaz_Kit"
+Save $p "06_Interfaz_Kit"
 
-# 9. Pantallas
+# 8. Pantallas
 $p = New-Lamina "Pantallas" "Menú principal, victoria y derrota"
 Put $p "$S\UI\Pantallas\Menu_Fondo.png" 120 340 1760 990 "Fondo del menú"
 Put $p "$S\UI\Logo.png" 1960 340 1760 990 "Logo"
@@ -205,4 +199,4 @@ Put $p "$S\UI\Pantallas\Victoria.png" 120 1420 1180 560 "Victoria"
 Put $p "$S\UI\Pantallas\Derrota.png" 1360 1420 1180 560 "Derrota"
 Put $p "$S\UI\Retratos\Jefe.png" 2600 1420 560 560 "Retrato del jefe"
 Put $p "$S\UI\Retratos\Planidera.png" 3200 1420 520 560 "Retrato Plañidera"
-Save $p "08_Pantallas"
+Save $p "07_Pantallas"

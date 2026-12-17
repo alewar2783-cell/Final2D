@@ -683,7 +683,7 @@ public static class IntegrarArte
         var pie = Hijo(p, "Pie");
         Px(pie.transform, 1000, 1024, 1890, 1066);
         var pieTxt = Txt(pie, _lora, 22, Crema, TextAlignmentOptions.Right, true, FontStyles.Italic,
-            "Tamara · Alejo Warner   ·   Diseño y Animación 2D · UAI");
+            "Alejo Nicolas Warner   ·   Diseño y Animación 2D · UAI");
 
         // Vida del menú: entrada animada, brasas, niebla, luz de la puerta y selector.
         var vivo = p.GetComponent<MenuPrincipalVivo>();

@@ -17667,8 +17667,8 @@ RectTransform:
   - {fileID: 941593042}
   - {fileID: 196380987}
   - {fileID: 2060620293}
-  - {fileID: 742869390}
   - {fileID: 312413621}
+  - {fileID: 742869390}
   - {fileID: 1807276043}
   - {fileID: 244358110}
   - {fileID: 1226825621}
@@ -20814,7 +20814,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Tamara \xB7 Alejo Warner   \xB7   Dise\xF1o y Animaci\xF3n 2D \xB7 UAI"
+  m_text: "Alejo Nicolas Warner   \xB7   Dise\xF1o y Animaci\xF3n 2D \xB7 UAI"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b68b83cce2b22bf44b3a9ec098d1d2a5, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 6c19caf66bb662647b040c712ca9ff10, type: 2}

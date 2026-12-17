@@ -1,7 +1,7 @@
 # La Cripta del Bosque: entrega final
 
 **Materia:** Diseño y Animación 2D (UAI)
-**Grupo:** Tamara y Alejo Warner
+**Autor:** Alejo Nicolas Warner
 **Motor:** Unity 6000.3.14f1, URP 2D, 2D Animation y PSD Importer
 
 Juego por turnos de exploración y combate. Dos héroes, el Arponero y el Mangual, cruzan el Bosque, el Bosque Profundo y la Cripta hasta enfrentar al Señor de la Cripta. El arte es un collage fotográfico pasado por filtros.
@@ -10,8 +10,8 @@ Juego por turnos de exploración y combate. Dos héroes, el Arponero y el Mangua
 
 | Archivo | Qué es |
 |---|---|
-| `Video_Demo_Gameplay.mp4` | Demo de 1:13, 1920×1080 a 30 fps, grabada desde el juego con Unity Recorder. |
-| `Laminas/` | Nueve láminas en 4K con todos los assets 2D, en PNG. |
+| `Video_Demo_Gameplay.mp4` | Demo de 1:08, 1920×1080 a 30 fps, grabada desde el juego con Unity Recorder. |
+| `Laminas/` | Ocho láminas en 4K con todos los assets 2D, en PNG. |
 | `Laminas/PSD/` | Las mismas láminas en PSD: un grupo por asset, con la caja, la imagen y el epígrafe en capas separadas, y las sombras como estilos de capa. |
 | `PSD/` | Todos los archivos fuente en PSD, con sus capas, ajustes y estilos. Ver `PSD/LEEME.md`. |
 | `Creditos/` | Autores y licencias de las fotos del collage y de las tipografías. |
@@ -36,12 +36,11 @@ Para que entre en un minuto, la demo baja la vida de los enemigos. El resto del 
 | 00 Portada | Logo, fondo del menú y equipo. |
 | 01 Héroes | Arponero y Mangual con retratos y los 12 iconos de habilidad. |
 | 02 Enemigos | Ciervo Hueco, Plañidera y Señor de la Cripta. |
-| 03 Bocetos | Conceptos de enemigos explorados antes del diseño final. |
-| 04 Escenarios | Las tres zonas armadas y la sala de pelea de la Cripta. |
-| 05 Capas del escenario | Las cuatro capas de parallax por separado (Bosque Profundo). |
-| 06 Objetos | Cofre, altar y fogata en sus dos estados, iconos del mapa y el fuego animado. |
-| 07 Interfaz | Kit de UI: botones en 4 estados, paneles, barras, deslizador, casilla y marcadores. |
-| 08 Pantallas | Menú, logo, victoria, derrota y retratos de enemigos. |
+| 03 Escenarios | Las tres zonas armadas y la sala de pelea de la Cripta. |
+| 04 Capas del escenario | Las cuatro capas de parallax por separado (Bosque Profundo). |
+| 05 Objetos | Cofre, altar y fogata en sus dos estados, iconos del mapa y el fuego animado. |
+| 06 Interfaz | Kit de UI: botones en 4 estados, paneles, barras, deslizador, casilla y marcadores. |
+| 07 Pantallas | Menú, logo, victoria, derrota y retratos de enemigos. |
 
 ## Animación y game feel
 
