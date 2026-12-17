@@ -188,6 +188,7 @@ public static class IntegrarArte
         Objetos(scene);
         OrdenEnemigos();
         Fondos(scene);
+        SalaDePelea();
 
         // UI_Canvas es una instancia de prefab: sin esto, los cambios hechos por código no se guardan como overrides.
         foreach (var root in scene.GetRootGameObjects())
@@ -808,6 +809,21 @@ public static class IntegrarArte
         // El grupo "UI" del parcial (HUD viejo y una copia de la cripta en x=0) ya no se usa.
         var viejo = scene.GetRootGameObjects().FirstOrDefault(g => g.name == "UI");
         if (viejo != null) viejo.SetActive(false);
+    }
+
+    // ---------------------------------------------------------------- sala de pelea (RoomTransition de Alejo)
+    // En el Bosque y el Bosque Profundo la pelea se ve sobre el collage de la zona: sin foto de sala.
+    // En la Cripta queda la foto provisoria, dibujada por encima de todo el recorrido (fondos hasta 170)
+    // y por debajo de objetos (250) y personajes (300).
+    static void SalaDePelea()
+    {
+        var sala = Object.FindObjectsByType<RoomTransition>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault();
+        if (sala == null) return;
+        var so = new SerializedObject(sala);
+        var sprites = so.FindProperty("_roomSprites");
+        for (int i = 0; i < sprites.arraySize && i < 2; i++) sprites.GetArrayElementAtIndex(i).objectReferenceValue = null;
+        so.FindProperty("_roomSortingOrder").intValue = 200;
+        so.ApplyModifiedPropertiesWithoutUndo();
     }
 
     // ---------------------------------------------------------------- objetos del nivel
