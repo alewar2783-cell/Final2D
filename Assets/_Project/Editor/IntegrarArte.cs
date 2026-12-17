@@ -26,7 +26,7 @@ public static class IntegrarArte
     static readonly Color Rojo = new Color32(0xE8, 0x4A, 0x3C, 0xFF);
 
     static TMP_FontAsset _cinzel, _lora;
-    static Material _cinzelContorno, _loraContorno;
+    static Material _cinzelContorno, _loraContorno, _cinzelDanio;
 
     [MenuItem("Herramientas/Integrar arte de Photoshop")]
     public static void Build()
@@ -96,6 +96,31 @@ public static class IntegrarArte
         _lora = Fuente("Lora-Regular.ttf", "Lora SDF");
         _cinzelContorno = Contorno(_cinzel, "Cinzel SDF Contorno");
         _loraContorno = Contorno(_lora, "Lora SDF Contorno");
+        _cinzelDanio = Danio(_cinzel, "Cinzel SDF Danio");
+    }
+
+    // Números de daño: contorno grueso marrón muy oscuro y sombra corrida, para que se lean sobre cualquier fondo.
+    static Material Danio(TMP_FontAsset fa, string name)
+    {
+        string path = FUENTES + name + ".mat";
+        var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (m == null)
+        {
+            m = new Material(fa.material) { name = name };
+            AssetDatabase.CreateAsset(m, path);
+        }
+        m.SetFloat("_FaceDilate", 0.12f);
+        m.SetFloat("_OutlineWidth", 0.32f);
+        m.SetColor("_OutlineColor", new Color(0.12f, 0.03f, 0.02f, 1f));
+        m.SetFloat("_OutlineSoftness", 0.02f);
+        m.EnableKeyword("UNDERLAY_ON");
+        m.SetColor("_UnderlayColor", new Color(0f, 0f, 0f, 0.85f));
+        m.SetFloat("_UnderlayOffsetX", 0.9f);
+        m.SetFloat("_UnderlayOffsetY", -0.9f);
+        m.SetFloat("_UnderlayDilate", 0.35f);
+        m.SetFloat("_UnderlaySoftness", 0.5f);
+        EditorUtility.SetDirty(m);
+        return m;
     }
 
     static TMP_FontAsset Fuente(string ttf, string name)
@@ -186,6 +211,7 @@ public static class IntegrarArte
         Caja(c.Find("Panel_ConfirmNewGame/Caja"));
         Derrota(c.Find("Panel_GameOver"));
         Victoria(c.Find("Panel_GameWin"));
+        Numeros();
         Objetos(scene);
         OrdenEnemigos();
         Fondos(scene);
@@ -199,6 +225,18 @@ public static class IntegrarArte
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
+    }
+
+    // Números de daño con la tipografía del juego.
+    static void Numeros()
+    {
+        foreach (var fb in Object.FindObjectsByType<CombatFeedback>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            var so = new SerializedObject(fb);
+            so.FindProperty("_numberFont").objectReferenceValue = _cinzel;
+            so.FindProperty("_numberMaterial").objectReferenceValue = _cinzelDanio;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
     }
 
     static GameObject Root(Scene scene, string name) => scene.GetRootGameObjects().First(g => g.name == name);
@@ -608,15 +646,38 @@ public static class IntegrarArte
     // ---------------------------------------------------------------- menús
     static void MenuPrincipal(Transform p)
     {
-        var im = Img(p.gameObject, S("UI/Pantallas/Menu_Fondo"), true);
+        // El panel queda negro y el fondo pasa a un hijo propio, para poder moverlo sin mover los botones.
+        var im = Img(p.gameObject, null, true);
+        im.color = Color.black;
+        var fondo = Hijo(p, "Fondo");
+        Img(fondo, S("UI/Pantallas/Menu_Fondo"));
+        Px(fondo.transform, 0, 0, W, H);
+        fondo.transform.SetSiblingIndex(0);
         var logo = Hijo(p, "Logo");
         Img(logo, S("UI/Logo"));
         Px(logo.transform, 0, 0, 1205, 807);
-        logo.transform.SetSiblingIndex(0);
+        logo.transform.SetSiblingIndex(1);
         BotonPx(p.Find("Btn_Continue"), "Continuar", 309, 519, 811, 631);
         BotonPx(p.Find("Btn_Play"), "Nueva Partida", 309, 649, 811, 761);
         BotonPx(p.Find("Btn_Options"), "Configuración", 309, 779, 811, 891);
         BotonPx(p.Find("Btn_Exit"), "Salir", 309, 909, 811, 1021);
+
+        var pie = Hijo(p, "Pie");
+        Px(pie.transform, 1000, 1024, 1890, 1066);
+        var pieTxt = Txt(pie, _lora, 22, Crema, TextAlignmentOptions.Right, true, FontStyles.Italic,
+            "Tamara · Alejo Warner   ·   Diseño y Animación 2D · UAI");
+
+        // Vida del menú: entrada animada, brasas, niebla, luz de la puerta y selector.
+        var vivo = p.GetComponent<MenuPrincipalVivo>();
+        if (vivo == null) vivo = p.gameObject.AddComponent<MenuPrincipalVivo>();
+        var so = new SerializedObject(vivo);
+        so.FindProperty("_fondo").objectReferenceValue = fondo.transform;
+        so.FindProperty("_logo").objectReferenceValue = logo.transform;
+        so.FindProperty("_pie").objectReferenceValue = pieTxt;
+        var botones = new[] { "Btn_Continue", "Btn_Play", "Btn_Options", "Btn_Exit" }
+            .Select(n => p.Find(n)).Where(t => t != null).Select(t => (Object)t).ToArray();
+        Lista(so, "_botones", botones);
+        so.ApplyModifiedPropertiesWithoutUndo();
     }
 
     static void Panel(GameObject go, float l, float t, float r, float b)
@@ -764,9 +825,11 @@ public static class IntegrarArte
         var esc = Root(scene, "Escenario").transform;
         // [nombre del PNG, inicio, fin] en unidades del mundo (coinciden con _zoneStarts del LevelController).
         var zonas = new (string png, float desde, float hasta)[] { ("Bosque", -60f, 40f), ("BosqueProfundo", 40f, 100f), ("Cripta", 100f, 170f) };
-        var capas = new (string nombre, int orden)[] { ("Cielo", 140), ("Medio", 150), ("Suelo", 160), ("Frente", 400) };
-        foreach (var z in zonas)
+        // Parallax: 1 = quieto respecto de la cámara (lejos), 0 = con el mundo (el piso), negativo = adelante.
+        var capas = new (string nombre, int orden, float factor)[] { ("Cielo", 140, 0.9f), ("Medio", 150, 0.55f), ("Suelo", 160, 0f), ("Frente", 400, -0.25f) };
+        for (int iz = 0; iz < zonas.Length; iz++)
         {
+            var z = zonas[iz];
             var raiz = esc.Find("Zona_" + z.png);
             if (raiz == null) { raiz = new GameObject("Zona_" + z.png).transform; raiz.SetParent(esc, false); }
             foreach (var c in capas)
@@ -779,7 +842,8 @@ public static class IntegrarArte
                 var sr = t.GetComponent<SpriteRenderer>();
                 sr.sprite = sp;
                 sr.color = Color.white;
-                sr.sortingOrder = c.orden;
+                // Cada zona un orden más arriba: al cruzar el borde, la siguiente se funde por encima.
+                sr.sortingOrder = c.orden + iz;
                 sr.drawMode = SpriteDrawMode.Tiled;
                 sr.tileMode = SpriteTileMode.Continuous;
                 float alto = sp.bounds.size.y;
@@ -787,6 +851,10 @@ public static class IntegrarArte
                 // Pivot abajo al centro: el piso del lienzo queda a la altura del piso de la cripta.
                 float piso = (sp.rect.height - SUELO_PSD) / sp.pixelsPerUnit;
                 t.position = new Vector3((z.desde + z.hasta) / 2f, SUELO_Y - piso, -0.73f);
+                var px = t.GetComponent<ParallaxCapa>();
+                if (px == null) px = t.gameObject.AddComponent<ParallaxCapa>();
+                px.Configurar(c.factor, z.desde, z.hasta, 10f, c.nombre == "Cielo", iz == 0, iz == zonas.Length - 1);
+                EditorUtility.SetDirty(px);
             }
         }
         // Fundido oscuro en cada cambio de zona, para que el corte entre fondos no sea seco.

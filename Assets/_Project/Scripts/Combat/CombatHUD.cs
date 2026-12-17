@@ -80,9 +80,12 @@ public class CombatHUD : MonoBehaviour
     public event Action<Combatant, bool> TargetHovered;
 
     private TargetHoverRelay[] _hoverRelays;
+    private RectTransform _ringLayer;
+    private CanvasGroup _turnMarkerGroup;
 
     private void Awake()
     {
+        MoveRingsBehindHud();
         for (int i = 0; i < _skillButtons.Length; i++)
         {
             int index = i;
@@ -124,6 +127,58 @@ public class CombatHUD : MonoBehaviour
         }
     }
 
+    // Los aros del piso se dibujaban encima del panel de abajo y de las barras. Pasan a una capa propia,
+    // primera del panel de juego: quedan detrás de todo el arte del HUD y siguen a su zona de clic por código.
+    private void MoveRingsBehindHud()
+    {
+        var parent = transform.parent as RectTransform;
+        if (parent == null || _targetRings == null || _targetRings.Length == 0) return;
+        _ringLayer = new GameObject("Aros_Piso", typeof(RectTransform)).GetComponent<RectTransform>();
+        _ringLayer.SetParent(parent, false);
+        _ringLayer.anchorMin = Vector2.zero;
+        _ringLayer.anchorMax = Vector2.one;
+        _ringLayer.offsetMin = _ringLayer.offsetMax = Vector2.zero;
+        _ringLayer.SetAsFirstSibling();
+        foreach (var ring in _targetRings)
+        {
+            if (ring == null) continue;
+            var rt = (RectTransform)ring.transform;
+            rt.SetParent(_ringLayer, false);
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+        }
+        if (_turnMarker != null)
+        {
+            _turnMarker.SetParent(_ringLayer, false);
+            _turnMarker.anchorMin = _turnMarker.anchorMax = new Vector2(0.5f, 0.5f);
+            _turnMarkerGroup = _turnMarker.GetComponent<CanvasGroup>();
+            if (_turnMarkerGroup == null) _turnMarkerGroup = _turnMarker.gameObject.AddComponent<CanvasGroup>();
+            _turnMarkerGroup.blocksRaycasts = false;
+        }
+    }
+
+    // Punto bajo los pies de una zona de clic, en el espacio de la capa de aros.
+    private Vector3 Feet(RectTransform target)
+    {
+        Vector3 world = target.TransformPoint(new Vector3(target.rect.center.x, target.rect.yMin, 0f));
+        return _ringLayer.InverseTransformPoint(world);
+    }
+
+    private void PlaceRings()
+    {
+        if (_ringLayer == null) return;
+        for (int i = 0; i < _targetRings.Length && i < _targets.Length; i++)
+        {
+            if (_targetRings[i] == null || !_targetRings[i].activeSelf) continue;
+            // Antes era hijo de la zona de clic y se apagaba con ella.
+            if (!_targets[i].gameObject.activeInHierarchy) { _targetRings[i].SetActive(false); continue; }
+            var target = (RectTransform)_targets[i].transform;
+            var rt = (RectTransform)_targetRings[i].transform;
+            rt.localPosition = Feet(target);
+            rt.sizeDelta = new Vector2(target.rect.width * 1.16f, rt.sizeDelta.y);
+        }
+    }
+
     /// <summary>Muestra u oculta todo lo que es propio de la pelea.</summary>
     public void SetFighting(bool fighting)
     {
@@ -141,6 +196,7 @@ public class CombatHUD : MonoBehaviour
         if (fighting) return;
         foreach (var bar in _bars) bar.gameObject.SetActive(false);
         foreach (var target in _targets) target.gameObject.SetActive(false);
+        if (_targetRings != null) foreach (var ring in _targetRings) if (ring != null) ring.SetActive(false);
         _turnMarker.gameObject.SetActive(false);
         _camera = null;
         _turnIndex = -1;
@@ -227,6 +283,14 @@ public class CombatHUD : MonoBehaviour
     private void LateUpdate()
     {
         if (_camera != null && ScreenKey != _screen) Layout();
+        PlaceRings();
+        // El aro del turno respira apenas: se nota de quién es el turno sin tapar nada.
+        if (_turnMarkerGroup != null && _turnMarker.gameObject.activeSelf)
+        {
+            float k = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 3f);
+            _turnMarkerGroup.alpha = Mathf.Lerp(0.7f, 1f, k);
+            _turnMarker.localScale = Vector3.one * Mathf.Lerp(0.97f, 1.03f, k);
+        }
     }
 
     private void Layout()
@@ -259,7 +323,8 @@ public class CombatHUD : MonoBehaviour
             // Con arte de aros: el del turno va en el piso, bajo los pies.
             float w = target.sizeDelta.x * _ringWidth;
             _turnMarker.sizeDelta = new Vector2(w, w * 0.4f);
-            _turnMarker.localPosition = target.localPosition + Vector3.down * (target.sizeDelta.y / 2f);
+            _turnMarker.localPosition = _ringLayer != null ? Feet(target)
+                : target.localPosition + Vector3.down * (target.sizeDelta.y / 2f);
         }
         else
             _turnMarker.localPosition = target.localPosition + Vector3.up * (target.sizeDelta.y / 2f + 24f);

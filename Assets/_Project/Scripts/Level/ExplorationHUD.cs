@@ -29,6 +29,12 @@ public class ExplorationHUD : MonoBehaviour
     [SerializeField] private RectTransform[] _mapSlots;
     [Tooltip("Posición en el mundo (x) de cada casilla.")]
     [SerializeField] private float[] _mapSlotX;
+    [Tooltip("Duración del fundido del marcador al pasar a otra casilla (sale y entra).")]
+    [SerializeField] private float _markerFade = 0.2f;
+    [Tooltip("Cuánto se agranda el marcador al aparecer en la casilla nueva.")]
+    [SerializeField] private float _markerPop = 1.25f;
+    [Tooltip("Respiración del marcador quieto: alfa mínimo.")]
+    [SerializeField, Range(0f, 1f)] private float _markerPulseMin = 0.65f;
     [Tooltip("Si está, la antorcha muestra solo el número.")]
     [SerializeField] private bool _torchNumberOnly;
 
@@ -44,6 +50,10 @@ public class ExplorationHUD : MonoBehaviour
     private Color[] _slotColors;
     private TMP_Text[] _slotQuestions;
     private bool[] _slotRevealed;
+    private int _markerSlot = -1;
+    private CanvasGroup _markerGroup;
+    private Coroutine _markerRoutine;
+    private bool _markerMoving;
 
     public event Action Interact;
 
@@ -103,7 +113,17 @@ public class ExplorationHUD : MonoBehaviour
     }
 
     // Al pausar se corta la corrutina: el mensaje no debe quedar colgado.
-    private void OnDisable() => _message.text = string.Empty;
+    private void OnDisable()
+    {
+        _message.text = string.Empty;
+        _markerMoving = false;
+        _markerRoutine = null;
+        if (_markerGroup != null && _markerSlot >= 0)
+        {
+            _mapMarker.localPosition = _mapSlots[_markerSlot].localPosition;
+            _mapMarker.localScale = Vector3.one;
+        }
+    }
 
     public static string ZoneName(int zone) => zone == 0 ? "Bosque" : zone == 1 ? "Bosque Profundo" : "Cripta";
 
@@ -114,7 +134,7 @@ public class ExplorationHUD : MonoBehaviour
         _torch.text = _torchNumberOnly ? $"{Mathf.CeilToInt(progress.Torch)}" : $"Antorcha {Mathf.CeilToInt(progress.Torch)}";
         _torchBar.localScale = new Vector3(progress.Torch / 100f, 1f, 1f);
         if (_mapSlots != null && _mapSlots.Length > 1 && _mapSlotX != null && _mapSlotX.Length == _mapSlots.Length)
-            _mapMarker.localPosition = MapPosition(progress.Position);
+            ShowMarkerAt(CurrentSlot(progress.Position));
         else
             _mapMarker.anchoredPosition = _mapPositions[progress.Zone];
         UpdateSlots(progress.Furthest);
@@ -127,21 +147,77 @@ public class ExplorationHUD : MonoBehaviour
                 : usable.kind == PointKind.Altar ? "Usar altar" : "Encender fogata");
     }
 
-    /// <summary>Ubica el marcador entre las casillas según cuánto avanzó el grupo.</summary>
-    private Vector2 MapPosition(float x)
+    /// <summary>La casilla en la que está el grupo: la última a la que llegó.</summary>
+    private int CurrentSlot(float x)
     {
-        // Posición local: las casillas y el marcador comparten el mismo padre.
-        Vector2 P(int i) => _mapSlots[i].localPosition;
-        // Antes de la primera casilla: entra desde el pasillo de la izquierda.
-        if (x <= _mapSlotX[0])
+        int slot = 0;
+        for (int i = 0; i < _mapSlots.Length && i < _mapSlotX.Length; i++)
+            if (x >= _mapSlotX[i] - _revealMargin) slot = i;
+        return slot;
+    }
+
+    // El marcador no se desliza entre casillas: se apaga, cambia de casilla y aparece con un pequeño golpe.
+    private void ShowMarkerAt(int slot)
+    {
+        if (slot == _markerSlot) return;
+        if (_markerGroup == null)
         {
-            Vector2 start = P(0) - (P(1) - P(0)) * 0.5f;
-            return Vector2.Lerp(start, P(0), _mapSlotX[0] > 0f ? x / _mapSlotX[0] : 1f);
+            _markerGroup = _mapMarker.GetComponent<CanvasGroup>();
+            if (_markerGroup == null) _markerGroup = _mapMarker.gameObject.AddComponent<CanvasGroup>();
+            _markerGroup.blocksRaycasts = false;
+            _markerGroup.interactable = false;
         }
-        for (int i = 1; i < _mapSlots.Length; i++)
-            if (x <= _mapSlotX[i])
-                return Vector2.Lerp(P(i - 1), P(i), Mathf.InverseLerp(_mapSlotX[i - 1], _mapSlotX[i], x));
-        return P(_mapSlots.Length - 1);
+        bool first = _markerSlot < 0;
+        _markerSlot = slot;
+        if (_markerRoutine != null) StopCoroutine(_markerRoutine);
+        if (!isActiveAndEnabled)
+        {
+            _mapMarker.localPosition = _mapSlots[slot].localPosition;
+            _markerGroup.alpha = 1f;
+            _mapMarker.localScale = Vector3.one;
+            _markerMoving = false;
+            return;
+        }
+        _markerRoutine = StartCoroutine(MoveMarker(_mapSlots[slot].localPosition, first));
+    }
+
+    private IEnumerator MoveMarker(Vector3 target, bool first)
+    {
+        _markerMoving = true;
+        float fade = Mathf.Max(0.01f, _markerFade);
+        if (!first)
+        {
+            float from = _markerGroup.alpha;
+            for (float t = 0f; t < fade; t += Time.unscaledDeltaTime)
+            {
+                _markerGroup.alpha = Mathf.Lerp(from, 0f, t / fade);
+                yield return null;
+            }
+        }
+        _markerGroup.alpha = 0f;
+        _mapMarker.localPosition = target;
+        float inTime = fade * 1.6f;
+        for (float t = 0f; t < inTime; t += Time.unscaledDeltaTime)
+        {
+            float k = t / inTime;
+            _markerGroup.alpha = Mathf.SmoothStep(0f, 1f, k);
+            // Arranca más grande y se asienta (ease out).
+            float e = 1f - (1f - k) * (1f - k);
+            _mapMarker.localScale = Vector3.one * Mathf.Lerp(_markerPop, 1f, e);
+            yield return null;
+        }
+        _markerGroup.alpha = 1f;
+        _mapMarker.localScale = Vector3.one;
+        _markerMoving = false;
+        _markerRoutine = null;
+    }
+
+    // Quieto, el marcador respira despacio para que se note sin distraer.
+    private void Update()
+    {
+        if (_markerGroup == null || _markerMoving) return;
+        float k = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 2.4f);
+        _markerGroup.alpha = Mathf.Lerp(_markerPulseMin, 1f, k);
     }
 
     /// <summary>Oculta lo que no va durante una pelea.</summary>

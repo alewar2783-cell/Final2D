@@ -618,6 +618,7 @@ GameObject:
   m_Component:
   - component: {fileID: 66989554}
   - component: {fileID: 66989555}
+  - component: {fileID: 66989556}
   m_Layer: 0
   m_Name: Medio
   m_TagString: Untagged
@@ -687,7 +688,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 150
+  m_SortingOrder: 152
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 9a04adae5c1847c4a90912a60a90dc33, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -699,6 +700,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &66989556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 66989553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2f33e38d3b691648b30e05d96cba35b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FinalDiseno2D::ParallaxCapa
+  _factor: 0.55
+  _desde: 100
+  _hasta: 170
+  _fundido: 10
+  _opaca: 0
+  _sinFundidoAlEntrar: 0
+  _sinFundidoAlSalir: 1
 --- !u!1 &85823956
 GameObject:
   m_ObjectHideFlags: 0
@@ -1629,6 +1649,7 @@ GameObject:
   m_Component:
   - component: {fileID: 175749107}
   - component: {fileID: 175749108}
+  - component: {fileID: 175749109}
   m_Layer: 0
   m_Name: Suelo
   m_TagString: Untagged
@@ -1698,7 +1719,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 160
+  m_SortingOrder: 161
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 4c188baba0ab5d84c8833812289533ea, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1710,6 +1731,100 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &175749109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 175749106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2f33e38d3b691648b30e05d96cba35b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FinalDiseno2D::ParallaxCapa
+  _factor: 0
+  _desde: 40
+  _hasta: 100
+  _fundido: 10
+  _opaca: 0
+  _sinFundidoAlEntrar: 0
+  _sinFundidoAlSalir: 0
+--- !u!1 &177023215
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 177023216}
+  - component: {fileID: 177023218}
+  - component: {fileID: 177023217}
+  m_Layer: 5
+  m_Name: Fondo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &177023216
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 177023215}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2099763154}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &177023217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 177023215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: f2097a15d03ea6943acfe33fa4ce9453, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &177023218
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 177023215}
+  m_CullTransparentMesh: 1
 --- !u!1001 &177593522
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3016,6 +3131,7 @@ GameObject:
   m_Component:
   - component: {fileID: 232801764}
   - component: {fileID: 232801765}
+  - component: {fileID: 232801766}
   m_Layer: 0
   m_Name: Frente
   m_TagString: Untagged
@@ -3085,7 +3201,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 400
+  m_SortingOrder: 402
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: cd5c2338e64c7c64e8c4e186772393ae, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3097,6 +3213,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &232801766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 232801763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2f33e38d3b691648b30e05d96cba35b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FinalDiseno2D::ParallaxCapa
+  _factor: -0.25
+  _desde: 100
+  _hasta: 170
+  _fundido: 10
+  _opaca: 0
+  _sinFundidoAlEntrar: 0
+  _sinFundidoAlSalir: 1
 --- !u!1 &244358109
 GameObject:
   m_ObjectHideFlags: 0
@@ -5061,6 +5196,7 @@ GameObject:
   m_Component:
   - component: {fileID: 401087009}
   - component: {fileID: 401087010}
+  - component: {fileID: 401087011}
   m_Layer: 0
   m_Name: Suelo
   m_TagString: Untagged
@@ -5142,6 +5278,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &401087011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 401087008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2f33e38d3b691648b30e05d96cba35b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FinalDiseno2D::ParallaxCapa
+  _factor: 0
+  _desde: -60
+  _hasta: 40
+  _fundido: 10
+  _opaca: 0
+  _sinFundidoAlEntrar: 1
+  _sinFundidoAlSalir: 0
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -7219,6 +7374,7 @@ GameObject:
   m_Component:
   - component: {fileID: 649008546}
   - component: {fileID: 649008547}
+  - component: {fileID: 649008548}
   m_Layer: 0
   m_Name: Cielo
   m_TagString: Untagged
@@ -7300,6 +7456,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &649008548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 649008545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2f33e38d3b691648b30e05d96cba35b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FinalDiseno2D::ParallaxCapa
+  _factor: 0.9
+  _desde: -60
+  _hasta: 40
+  _fundido: 10
+  _opaca: 1
+  _sinFundidoAlEntrar: 1
+  _sinFundidoAlSalir: 0
 --- !u!1 &654096420 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5179849162721121149, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
@@ -9771,6 +9946,7 @@ GameObject:
   m_Component:
   - component: {fileID: 838973466}
   - component: {fileID: 838973467}
+  - component: {fileID: 838973468}
   m_Layer: 0
   m_Name: Suelo
   m_TagString: Untagged
@@ -9840,7 +10016,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 160
+  m_SortingOrder: 162
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: bb4ba6f1f68a3ba48a3bda5986f8dd79, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -9852,6 +10028,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &838973468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 838973465}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2f33e38d3b691648b30e05d96cba35b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FinalDiseno2D::ParallaxCapa
+  _factor: 0
+  _desde: 100
+  _hasta: 170
+  _fundido: 10
+  _opaca: 0
+  _sinFundidoAlEntrar: 0
+  _sinFundidoAlSalir: 1
 --- !u!1 &842196721
 GameObject:
   m_ObjectHideFlags: 0
@@ -15616,6 +15811,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1305816936}
   - component: {fileID: 1305816937}
+  - component: {fileID: 1305816938}
   m_Layer: 0
   m_Name: Frente
   m_TagString: Untagged
@@ -15685,7 +15881,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 400
+  m_SortingOrder: 401
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 83f6d1f0e2217a741be10e4382693b93, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -15697,6 +15893,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1305816938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1305816935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2f33e38d3b691648b30e05d96cba35b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FinalDiseno2D::ParallaxCapa
+  _factor: -0.25
+  _desde: 40
+  _hasta: 100
+  _fundido: 10
+  _opaca: 0
+  _sinFundidoAlEntrar: 0
+  _sinFundidoAlSalir: 0
 --- !u!1 &1308038509
 GameObject:
   m_ObjectHideFlags: 0
@@ -16784,6 +16999,9 @@ MonoBehaviour:
   - 85
   - 112
   - 130
+  _markerFade: 0.2
+  _markerPop: 1.25
+  _markerPulseMin: 0.65
   _torchNumberOnly: 1
   _unknownColor: {r: 0.22, g: 0.2, b: 0.2, a: 1}
   _questionColor: {r: 0.82, g: 0.68, b: 0.38, a: 1}
@@ -17059,6 +17277,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1367491654}
   - component: {fileID: 1367491655}
+  - component: {fileID: 1367491656}
   m_Layer: 0
   m_Name: Medio
   m_TagString: Untagged
@@ -17128,7 +17347,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 150
+  m_SortingOrder: 151
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 19d27a3f92b10e1469bae7cb96490bd7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -17140,6 +17359,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1367491656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1367491653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2f33e38d3b691648b30e05d96cba35b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FinalDiseno2D::ParallaxCapa
+  _factor: 0.55
+  _desde: 40
+  _hasta: 100
+  _fundido: 10
+  _opaca: 0
+  _sinFundidoAlEntrar: 0
+  _sinFundidoAlSalir: 0
 --- !u!1 &1372136396
 GameObject:
   m_ObjectHideFlags: 0
@@ -17409,8 +17647,8 @@ RectTransform:
   - {fileID: 941593042}
   - {fileID: 196380987}
   - {fileID: 2060620293}
-  - {fileID: 742869390}
   - {fileID: 312413621}
+  - {fileID: 742869390}
   - {fileID: 1807276043}
   - {fileID: 244358110}
   - {fileID: 1226825621}
@@ -17686,6 +17924,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1410063497}
   - component: {fileID: 1410063498}
+  - component: {fileID: 1410063499}
   m_Layer: 0
   m_Name: Frente
   m_TagString: Untagged
@@ -17767,6 +18006,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1410063499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1410063496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2f33e38d3b691648b30e05d96cba35b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FinalDiseno2D::ParallaxCapa
+  _factor: -0.25
+  _desde: -60
+  _hasta: 40
+  _fundido: 10
+  _opaca: 0
+  _sinFundidoAlEntrar: 1
+  _sinFundidoAlSalir: 0
 --- !u!1 &1411900103
 GameObject:
   m_ObjectHideFlags: 0
@@ -18184,6 +18442,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1444916481}
   - component: {fileID: 1444916482}
+  - component: {fileID: 1444916483}
   m_Layer: 0
   m_Name: Cielo
   m_TagString: Untagged
@@ -18253,7 +18512,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 140
+  m_SortingOrder: 142
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 31b04083d4cd9614f91b2ca17426f322, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -18265,6 +18524,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1444916483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1444916480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2f33e38d3b691648b30e05d96cba35b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FinalDiseno2D::ParallaxCapa
+  _factor: 0.9
+  _desde: 100
+  _hasta: 170
+  _fundido: 10
+  _opaca: 1
+  _sinFundidoAlEntrar: 0
+  _sinFundidoAlSalir: 1
 --- !u!1 &1445720403
 GameObject:
   m_ObjectHideFlags: 0
@@ -19936,6 +20214,10 @@ MonoBehaviour:
   _shakeMax: 0.65
   _critShakeBonus: 0.25
   _killShakeBonus: 0.15
+  _numberFont: {fileID: 11400000, guid: fe9a13a4a3282cf4f87978cd220344d8, type: 2}
+  _numberMaterial: {fileID: 2100000, guid: 5d57c10b41bdd5744a6f29035f34f36b, type: 2}
+  _numberShine: 0.5
+  _numberTilt: 7
   _numberSize: 56
   _critNumberSize: 92
   _damageColor: {r: 1, g: 0.9, b: 0.25, a: 1}
@@ -20474,6 +20756,143 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1614198259}
   m_CullTransparentMesh: 1
+--- !u!1 &1636142164
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1636142167}
+  - component: {fileID: 1636142166}
+  - component: {fileID: 1636142165}
+  m_Layer: 5
+  m_Name: Pie
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1636142165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1636142164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "Tamara \xB7 Alejo Warner   \xB7   Dise\xF1o y Animaci\xF3n 2D \xB7 UAI"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: b68b83cce2b22bf44b3a9ec098d1d2a5, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 6c19caf66bb662647b040c712ca9ff10, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 0.9411765, g: 0.85882354, b: 0.68235296, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: 0
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 22
+  m_fontSizeBase: 22
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 0
+  m_fontSizeMax: 0
+  m_fontStyle: 2
+  m_HorizontalAlignment: 4
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 00000000
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 0
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1636142166
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1636142164}
+  m_CullTransparentMesh: 1
+--- !u!224 &1636142167
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1636142164}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2099763154}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5208333, y: 0.0129629625}
+  m_AnchorMax: {x: 0.984375, y: 0.05185185}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1638380045
 GameObject:
   m_ObjectHideFlags: 0
@@ -21027,6 +21446,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1688089922}
   - component: {fileID: 1688089923}
+  - component: {fileID: 1688089924}
   m_Layer: 0
   m_Name: Medio
   m_TagString: Untagged
@@ -21108,6 +21528,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1688089924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1688089921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2f33e38d3b691648b30e05d96cba35b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FinalDiseno2D::ParallaxCapa
+  _factor: 0.55
+  _desde: -60
+  _hasta: 40
+  _fundido: 10
+  _opaca: 0
+  _sinFundidoAlEntrar: 1
+  _sinFundidoAlSalir: 0
 --- !u!1 &1703705219
 GameObject:
   m_ObjectHideFlags: 0
@@ -21366,6 +21805,26 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!224 &1716473055 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3483269429029820507, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
+  m_PrefabInstance: {fileID: 2099763151}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1716473056 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7693496072963965722, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
+  m_PrefabInstance: {fileID: 2099763151}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &1716473057 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3877508283526627200, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
+  m_PrefabInstance: {fileID: 2099763151}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &1716473058 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 8600902996404218177, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
+  m_PrefabInstance: {fileID: 2099763151}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1718953787
 GameObject:
   m_ObjectHideFlags: 0
@@ -24792,6 +25251,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2000718005}
   - component: {fileID: 2000718006}
+  - component: {fileID: 2000718007}
   m_Layer: 0
   m_Name: Cielo
   m_TagString: Untagged
@@ -24861,7 +25321,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 140
+  m_SortingOrder: 141
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 22e875a1d36fed8478bedb998b43f95e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -24873,6 +25333,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &2000718007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000718004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2f33e38d3b691648b30e05d96cba35b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FinalDiseno2D::ParallaxCapa
+  _factor: 0.9
+  _desde: 40
+  _hasta: 100
+  _fundido: 10
+  _opaca: 1
+  _sinFundidoAlEntrar: 0
+  _sinFundidoAlSalir: 0
 --- !u!1 &2001082258
 GameObject:
   m_ObjectHideFlags: 0
@@ -27766,18 +28245,18 @@ PrefabInstance:
     - target: {fileID: 5406639971636925413, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: f2097a15d03ea6943acfe33fa4ce9453, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 5406639971636925413, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       propertyPath: m_Color.b
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5406639971636925413, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       propertyPath: m_Color.g
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5406639971636925413, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       propertyPath: m_Color.r
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5490843659597599282, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       propertyPath: m_SizeDelta.x
@@ -28661,10 +29140,16 @@ PrefabInstance:
       addedObject: {fileID: 1197754741}
     - targetCorrespondingSourceObject: {fileID: 8129250343519692442, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       insertIndex: 0
+      addedObject: {fileID: 177023216}
+    - targetCorrespondingSourceObject: {fileID: 8129250343519692442, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
+      insertIndex: 1
       addedObject: {fileID: 253996146}
     - targetCorrespondingSourceObject: {fileID: 8129250343519692442, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
-      insertIndex: 3
+      insertIndex: 4
       addedObject: {fileID: 1207588087}
+    - targetCorrespondingSourceObject: {fileID: 8129250343519692442, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1636142167}
     - targetCorrespondingSourceObject: {fileID: 6632079474370685043, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       insertIndex: -1
       addedObject: {fileID: 803396876}
@@ -28675,6 +29160,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4576256965812333233, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       insertIndex: -1
       addedObject: {fileID: 43152949}
+    - targetCorrespondingSourceObject: {fileID: 7693496072963965722, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2099763157}
     - targetCorrespondingSourceObject: {fileID: 4597930653322641671, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
       insertIndex: -1
       addedObject: {fileID: 11691340}
@@ -28716,6 +29204,36 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5953470546422941189, guid: 2dbc96132dfd2b34aa88a2392a2ca153, type: 3}
   m_PrefabInstance: {fileID: 2099763151}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2099763157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1716473056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e3e6df57d3930f47a6890a66e227490, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FinalDiseno2D::MenuPrincipalVivo
+  _fondo: {fileID: 177023216}
+  _logo: {fileID: 253996146}
+  _botones:
+  - {fileID: 1716473055}
+  - {fileID: 1716473058}
+  - {fileID: 1207588087}
+  - {fileID: 1716473057}
+  _pie: {fileID: 1636142165}
+  _fundidoNegro: 1.2
+  _demoraLogo: 0.35
+  _demoraBotones: 0.9
+  _escalonBotones: 0.1
+  _zoomBase: 1.06
+  _parallaxMouse: 18
+  _brasas: 36
+  _colorBrasa: {r: 1, g: 0.55, b: 0.2, a: 1}
+  _puerta: {x: 1356, y: 750}
+  _luna: {x: 1560, y: 188}
 --- !u!1 &2105814013
 GameObject:
   m_ObjectHideFlags: 0

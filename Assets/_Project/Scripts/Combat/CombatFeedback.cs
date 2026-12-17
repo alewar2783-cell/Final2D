@@ -62,8 +62,16 @@ public class CombatFeedback : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float _killShakeBonus = 0.15f;
 
     [Header("Números flotantes")]
-    [SerializeField] private float _numberSize = 56f;
-    [SerializeField] private float _critNumberSize = 92f;
+    [Tooltip("Tipografía de los números (Cinzel). Vacío: la de TextMesh Pro por defecto.")]
+    [SerializeField] private TMP_FontAsset _numberFont;
+    [Tooltip("Material de la tipografía con contorno grueso y sombra.")]
+    [SerializeField] private Material _numberMaterial;
+    [Tooltip("Cuánto se aclara la parte de arriba de cada letra (degradado vertical).")]
+    [SerializeField, Range(0f, 1f)] private float _numberShine = 0.5f;
+    [Tooltip("Inclinación máxima al azar, en grados.")]
+    [SerializeField] private float _numberTilt = 7f;
+    [SerializeField] private float _numberSize = 64f;
+    [SerializeField] private float _critNumberSize = 104f;
     [SerializeField] private Color _damageColor = new Color(1f, 0.9f, 0.25f);
     [SerializeField] private Color _critColor = new Color(1f, 0.38f, 0.08f);
     [SerializeField] private Color _missColor = new Color(0.7f, 0.7f, 0.7f);
@@ -232,11 +240,27 @@ public class CombatFeedback : MonoBehaviour
         label.rectTransform.anchoredPosition = origin;
         label.rectTransform.sizeDelta = new Vector2(400f, 120f);
         label.alignment = TextAlignmentOptions.Center;
-        label.fontStyle = FontStyles.Bold;
         label.fontSize = size;
-        label.color = color;
-        label.outlineWidth = 0.2f;
-        label.outlineColor = new Color32(0, 0, 0, 220);
+        if (_numberFont != null)
+        {
+            label.font = _numberFont;
+            if (_numberMaterial != null) label.fontSharedMaterial = _numberMaterial;
+            label.fontStyle = FontStyles.Bold;
+            label.characterSpacing = 2f;
+        }
+        else
+        {
+            label.fontStyle = FontStyles.Bold;
+            label.outlineWidth = 0.2f;
+            label.outlineColor = new Color32(0, 0, 0, 220);
+        }
+        // Degradado: arriba más claro, abajo el color pleno y un poco más oscuro, como metal al rojo.
+        label.color = Color.white;
+        label.enableVertexGradient = true;
+        Color top = Color.Lerp(color, Color.white, _numberShine);
+        Color bottom = new Color(color.r * 0.8f, color.g * 0.7f, color.b * 0.7f, color.a);
+        label.colorGradient = new VertexGradient(top, top, bottom, bottom);
+        label.rectTransform.localRotation = Quaternion.Euler(0f, 0f, Random.Range(-_numberTilt, _numberTilt));
         label.raycastTarget = false;
         label.text = text;
 
