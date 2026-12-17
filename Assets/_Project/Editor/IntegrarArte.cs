@@ -187,6 +187,7 @@ public static class IntegrarArte
         Victoria(c.Find("Panel_GameWin"));
         Objetos(scene);
         OrdenEnemigos();
+        Fondos(scene);
 
         // UI_Canvas es una instancia de prefab: sin esto, los cambios hechos por código no se guardan como overrides.
         foreach (var root in scene.GetRootGameObjects())
@@ -747,6 +748,66 @@ public static class IntegrarArte
             if (changed) PrefabUtility.SaveAsPrefabAsset(root, path);
             PrefabUtility.UnloadPrefabContents(root);
         }
+    }
+
+    // ---------------------------------------------------------------- fondos de las zonas
+    // Cada zona del bosque es una tira por capa (Cielo, Medio, Suelo, Frente) con el sprite repetido
+    // exactamente a lo largo de su tramo, así termina justo donde empieza la zona siguiente.
+    // Se dibuja por encima de las baldosas de la cripta (que siguen debajo y solo se ven desde x=100).
+    const float SUELO_Y = 1.46f;      // altura del piso de la cripta en el mundo
+    const float SUELO_PSD = 488f;     // altura del piso en el lienzo de los fondos (desde arriba)
+
+    static void Fondos(Scene scene)
+    {
+        var esc = Root(scene, "Escenario").transform;
+        // [nombre del PNG, inicio, fin] en unidades del mundo (coinciden con _zoneStarts del LevelController).
+        var zonas = new (string png, float desde, float hasta)[] { ("Bosque", -60f, 40f), ("BosqueProfundo", 40f, 100f) };
+        var capas = new (string nombre, int orden)[] { ("Cielo", 140), ("Medio", 150), ("Suelo", 160), ("Frente", 400) };
+        foreach (var z in zonas)
+        {
+            var raiz = esc.Find("Zona_" + z.png);
+            if (raiz == null) { raiz = new GameObject("Zona_" + z.png).transform; raiz.SetParent(esc, false); }
+            foreach (var c in capas)
+            {
+                var sp = S("Fondos/" + z.png + "_" + c.nombre);
+                var t = raiz.Find(c.nombre);
+                if (sp == null) { if (t != null) t.gameObject.SetActive(false); continue; }
+                if (t == null) { t = new GameObject(c.nombre, typeof(SpriteRenderer)).transform; t.SetParent(raiz, false); }
+                t.gameObject.SetActive(true);
+                var sr = t.GetComponent<SpriteRenderer>();
+                sr.sprite = sp;
+                sr.color = Color.white;
+                sr.sortingOrder = c.orden;
+                sr.drawMode = SpriteDrawMode.Tiled;
+                sr.tileMode = SpriteTileMode.Continuous;
+                float alto = sp.bounds.size.y;
+                sr.size = new Vector2(z.hasta - z.desde, alto);
+                // Pivot abajo al centro: el piso del lienzo queda a la altura del piso de la cripta.
+                float piso = (sp.rect.height - SUELO_PSD) / sp.pixelsPerUnit;
+                t.position = new Vector3((z.desde + z.hasta) / 2f, SUELO_Y - piso, -0.73f);
+            }
+        }
+        // Fundido oscuro en cada cambio de zona, para que el corte entre fondos no sea seco.
+        var fundido = S("Fondos/Transicion");
+        foreach (float x in new[] { 40f, 100f })
+        {
+            string nombre = "Transicion_" + x.ToString("0");
+            var t = esc.Find(nombre);
+            if (t == null) { t = new GameObject(nombre, typeof(SpriteRenderer)).transform; t.SetParent(esc, false); }
+            var sr = t.GetComponent<SpriteRenderer>();
+            sr.sprite = fundido;
+            sr.sortingOrder = 170;
+            if (fundido == null) continue;
+            var tam = fundido.bounds.size;
+            t.localScale = new Vector3(7f / tam.x, 13f / tam.y, 1f);
+            t.position = new Vector3(x, -5.5f, -0.73f);
+        }
+        // Las baldosas de la cripta traían tintes por zona; desde x=100 solo se ve la cripta, sin tinte.
+        foreach (var sr in esc.GetComponentsInChildren<SpriteRenderer>(true))
+            if (sr.transform.parent == esc && sr.name.Contains("_") && !sr.name.StartsWith("Transicion")) sr.color = Color.white;
+        // El grupo "UI" del parcial (HUD viejo y una copia de la cripta en x=0) ya no se usa.
+        var viejo = scene.GetRootGameObjects().FirstOrDefault(g => g.name == "UI");
+        if (viejo != null) viejo.SetActive(false);
     }
 
     // ---------------------------------------------------------------- objetos del nivel

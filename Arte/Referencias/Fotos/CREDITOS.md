@@ -27,3 +27,20 @@ Fotos de Wikimedia Commons usadas como material de collage para los enemigos. To
 | `tierra_agrietada.jpg` | [Drought.jpg](https://commons.wikimedia.org/wiki/File:Drought.jpg) | Tomas Castelazo | CC BY 3.0 |
 | `fuego.jpg` | [FIRE 01.JPG](https://commons.wikimedia.org/wiki/File:FIRE_01.JPG) | MarcusObal | CC BY-SA 3.0 |
 | `vendas.jpg` | [Two medical bandages.jpg](https://commons.wikimedia.org/wiki/File:Two_medical_bandages.jpg) | Alexander Davronov | CC BY-SA 4.0 |
+
+## Fondos (Bosque y Bosque Profundo)
+
+| Archivo | Original | Autor | Licencia |
+|---|---|---|---|
+| `luna_nubes.jpg` | [Full moon behind clouds 1.JPG](https://commons.wikimedia.org/wiki/File:Full_moon_behind_clouds_1.JPG) | Jakec | CC BY-SA 4.0 |
+| `cielo_nubes.jpg` | [Sky Clouds and Atmosphere.jpg](https://commons.wikimedia.org/wiki/File:Sky_Clouds_and_Atmosphere.jpg) | Autor desconocido | CC0 |
+| `pinos_niebla.jpg` | [Fog descending on a pine forest (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Fog_descending_on_a_pine_forest_(Unsplash).jpg) | Pacific Austin | CC0 |
+| `abetos_contraluz.jpg` | [Spruce trees silhouetted.jpg](https://commons.wikimedia.org/wiki/File:Spruce_trees_silhouetted.jpg) | BLM Alaska | CC BY 2.0 |
+| `arbol_seco_nubes.jpg` | [Dead tree in silhouette against a cloudy sky - geograph.org.uk - 4369456.jpg](https://commons.wikimedia.org/wiki/File:Dead_tree_in_silhouette_against_a_cloudy_sky_-_geograph.org.uk_-_4369456.jpg) | Adrian S Pye | CC BY-SA 2.0 |
+| `arbol_seco_atardecer.jpg` | [Dead Tree Silhouette with Sunset.JPG](https://commons.wikimedia.org/wiki/File:Dead_Tree_Silhouette_with_Sunset.JPG) | ShadowShift | Dominio público |
+| `troncos_muertos.jpg` | [Dead trees silhouetted against cloudy sky. (8c8556be7c9e4c7ba294e6f2c7d871f0).JPG](https://commons.wikimedia.org/wiki/File:Dead_trees_silhouetted_against_cloudy_sky._(8c8556be7c9e4c7ba294e6f2c7d871f0).JPG) | Steve Redman (MORA) | Dominio público |
+| `roble_dragon.jpg` | ["Dragon Tree", a twisted oak tree, Brighstone, Isle of Wight, England.jpg](https://commons.wikimedia.org/wiki/File:%22Dragon_Tree%22,_a_twisted_oak_tree,_Brighstone,_Isle_of_Wight,_England.jpg) | ITookSomePhotos | CC BY-SA 4.0 |
+| `raices_rio.jpg` | [Exposed tree roots along Clearwater River.jpg](https://commons.wikimedia.org/wiki/File:Exposed_tree_roots_along_Clearwater_River.jpg) | PinchyCC | CC BY 4.0 |
+| `raices_musgo.jpg` | [Moss-covered tree roots.jpg](https://commons.wikimedia.org/wiki/File:Moss-covered_tree_roots.jpg) | Mar Mkrtchyan | CC0 |
+| `suelo_musgo.jpg` | [Moss and forest floor (54896355461).jpg](https://commons.wikimedia.org/wiki/File:Moss_and_forest_floor_(54896355461).jpg) | AS Photography from Poland | CC BY 4.0 |
+| `sendero.jpg` | [Forest path surrounded by green trees.jpg](https://commons.wikimedia.org/wiki/File:Forest_path_surrounded_by_green_trees.jpg) | Zed Can77 | CC0 |
