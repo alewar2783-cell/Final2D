@@ -10,6 +10,7 @@ Juego por turnos de exploración y combate. Dos héroes, el Arponero y el Mangua
 
 | Archivo | Qué es |
 |---|---|
+| `Juego_WebGL/` | El juego completo para jugar en el navegador (build WebGL). Ver "Jugar en el navegador". |
 | `Video_Demo_Gameplay.mp4` | Demo de 1:08, 1920×1080 a 30 fps, grabada desde el juego con Unity Recorder. |
 | `Laminas/` | Ocho láminas en 4K con todos los assets 2D, en PNG. |
 | `Laminas/PSD/` | Las mismas láminas en PSD: un grupo por asset, con la caja, la imagen y el epígrafe en capas separadas, y las sombras como estilos de capa. |
@@ -64,9 +65,17 @@ Para que entre en un minuto, la demo baja la vida de los enemigos. El resto del 
 | Habilidades | 1 a 6, después clic sobre el objetivo |
 | Pausa | Esc |
 
+## Jugar en el navegador
+
+`Juego_WebGL/` es la build WebGL del juego completo (sin la vida reducida de la demo). Se abre con `index.html`, pero **el navegador no la carga con doble clic** (desde `file://` bloquea los archivos del juego): hay que servirla.
+
+- **En la computadora:** abrir una terminal dentro de `Juego_WebGL/` y correr `python -m http.server 8000`. Después entrar a `http://localhost:8000` en Chrome, Edge o Firefox.
+- **En internet:** subir la carpeta entera a itch.io (proyecto HTML, como .zip) o a GitHub Pages. Está comprimida con Gzip y trae descompresión de respaldo, así que funciona sin configurar el servidor.
+- Google Drive no sirve para jugarla: solo guarda los archivos.
+
 ## Proyecto y build
 
-El repositorio es github.com/alewar2783-cell/Final2D. Los pasos para compilar están en `docs/BUILD.md`. Los archivos fuente de arte (PSD) están en `Arte/`.
+El repositorio es github.com/alewar2783-cell/Final2D. Los pasos para compilar están en `docs/BUILD.md`. La build WebGL se rehace con **Herramientas → Build WebGL** en el Editor. Los archivos fuente de arte (PSD) están en `Arte/`.
 
 ## Licencias
 
